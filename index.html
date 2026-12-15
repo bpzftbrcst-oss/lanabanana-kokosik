@@ -22,7 +22,7 @@
       --border-ink: rgba(29, 22, 20, 0.22);
       --radius-lg: 20px;
       --radius-md: 14px;
-      --shadow-card: 0 12px 28px rgba(18, 4, 7, 0.24);
+      --shadow-card: 0 12px 28px rgba(18, 4, 7, 0.26);
     }
 
     *, *::before, *::after {
@@ -37,21 +37,21 @@
       overflow-x: clip;
       background-color: var(--wine-dark);
       background-image:
-        linear-gradient(156deg, transparent 0%, transparent 38%, rgba(104, 115, 91, 0.42) 38%, rgba(104, 115, 91, 0.42) 56%, transparent 56%),
-        radial-gradient(circle at 15% 12%, rgba(155, 27, 46, 0.55) 0%, transparent 45%),
+        linear-gradient(156deg, transparent 0%, transparent 36%, rgba(104, 115, 91, 0.44) 36%, rgba(104, 115, 91, 0.44) 58%, transparent 58%),
+        radial-gradient(circle at 15% 12%, rgba(155, 27, 46, 0.56) 0%, transparent 45%),
         radial-gradient(circle at 86% 24%, rgba(230, 199, 156, 0.14) 0%, transparent 42%),
         linear-gradient(180deg, #580b17 0%, #3d060e 52%, #290409 100%);
       color: var(--ink-dark);
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
       scroll-behavior: smooth;
-      transition: filter 0.25s ease;
+      transition: background-image 0.25s ease;
     }
 
     body.grinch-chaos {
       background-image:
-        linear-gradient(156deg, transparent 0%, transparent 34%, rgba(47, 82, 51, 0.65) 34%, rgba(47, 82, 51, 0.65) 62%, transparent 62%),
-        radial-gradient(circle at 20% 15%, rgba(184, 29, 36, 0.55) 0%, transparent 45%),
+        linear-gradient(156deg, transparent 0%, transparent 32%, rgba(47, 82, 51, 0.68) 32%, rgba(47, 82, 51, 0.68) 64%, transparent 64%),
+        radial-gradient(circle at 20% 15%, rgba(184, 29, 36, 0.58) 0%, transparent 45%),
         linear-gradient(180deg, #1b381e 0%, #3d060e 55%, #162918 100%);
     }
 
@@ -238,7 +238,7 @@
     .btn-primary {
       background: var(--crimson-acc);
       color: var(--paper-cream);
-      padding: 12px 20px;
+      padding: 11px 18px;
       font-size: 13px;
       box-shadow: 0 5px 0 var(--ink-dark);
     }
@@ -286,18 +286,37 @@
       font-weight: 800;
     }
 
-    /* Главный постер */
+    /* Главный постер с фоновой референс-вставкой */
     .hero {
-      padding: 26px 0 18px;
+      padding: 24px 0 14px;
       text-align: center;
     }
 
     .hero-poster {
+      position: relative;
+      overflow: hidden;
       background: var(--paper-cream);
       border: 2px solid var(--ink-dark);
       border-radius: var(--radius-lg);
       padding: 24px 18px;
       box-shadow: var(--shadow-card);
+    }
+
+    .poster-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+      pointer-events: none;
+      z-index: 0;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    .hero-poster > *:not(.poster-bg-art) {
+      position: relative;
+      z-index: 1;
     }
 
     .edition-strip {
@@ -307,7 +326,7 @@
       justify-content: space-between;
       gap: 8px;
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1.5px solid var(--ink-dark);
       font-size: 11px;
       font-weight: 800;
@@ -318,7 +337,7 @@
 
     .hero-display {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(38px, 8.8vw, 74px);
+      font-size: clamp(36px, 8.6vw, 72px);
       font-weight: 700;
       line-height: 0.96;
       text-transform: uppercase;
@@ -326,20 +345,20 @@
       margin: 0;
     }
 
-    .hero-script-sub {
+    .hero-cod-sub {
       font-family: 'Caveat', cursive;
-      font-size: clamp(24px, 5.5vw, 36px);
+      font-size: clamp(22px, 5vw, 34px);
       font-weight: 700;
       color: var(--crimson-acc);
-      margin: 8px 0 10px;
-      line-height: 1.1;
+      margin: 8px 0 8px;
+      line-height: 1.15;
     }
 
     .hero-lead {
       max-width: 640px;
-      margin: 0 auto 18px;
-      font-size: clamp(14px, 3.5vw, 16px);
-      line-height: 1.55;
+      margin: 0 auto 16px;
+      font-size: clamp(13px, 3.4vw, 15px);
+      line-height: 1.5;
       color: var(--ink-muted);
     }
 
@@ -348,107 +367,102 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .section-divider {
+    /* Три плашки в одну строчку: таймер, заказ напитков, букетики */
+    .triple-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .triple-tile {
+      background: var(--paper-cream);
+      border: 1.5px solid var(--ink-dark);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      min-width: 0;
+    }
+
+    .triple-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson-acc);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .triple-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(17px, 4.4vw, 24px);
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .triple-sub {
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Разделители с референс-картинками */
+    .visual-divider {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 26px 0 6px;
+      margin: 24px 0 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(244, 234, 216, 0.35);
+      background: rgba(29, 8, 12, 0.65);
       color: var(--gold-warm);
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .section-divider::before,
-    .section-divider::after {
-      content: "";
-      flex: 1;
-      max-width: 240px;
-      height: 1px;
-      background: rgba(244, 234, 216, 0.35);
+    .visual-divider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      pointer-events: none;
     }
 
-    /* Счётчики и таймер */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .paper-card {
-      background: var(--paper-cream);
-      border: 1.5px solid var(--ink-dark);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-      text-align: left;
-    }
-
-    .card-kicker {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--crimson-acc);
-      margin-bottom: 6px;
-    }
-
-    .stat-value {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--ink-dark);
-      line-height: 1.15;
-    }
-
-    .stat-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 5px;
-      line-height: 1.4;
-    }
-
-    .timer-pills {
-      display: flex;
-      gap: 7px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .timer-pill {
-      background: var(--paper-warm);
-      border: 1px solid var(--border-ink);
-      border-radius: 10px;
-      padding: 6px 9px;
-      text-align: center;
-      min-width: 54px;
-    }
-
-    .timer-pill strong {
-      display: block;
-      font-size: 15px;
-      color: var(--crimson-acc);
-    }
-
-    .timer-pill span {
-      font-size: 10px;
-      color: var(--ink-muted);
-      font-weight: 700;
+    .visual-divider span {
+      position: relative;
+      z-index: 1;
     }
 
     section.block-section {
-      padding: 18px 0 10px;
+      padding: 16px 0 8px;
     }
 
     .section-head {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       color: var(--paper-cream);
     }
 
@@ -467,18 +481,63 @@
 
     .section-title-light {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(32px, 6.5vw, 48px);
+      font-size: clamp(30px, 6.2vw, 46px);
       font-weight: 700;
       line-height: 1.05;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       text-transform: uppercase;
     }
 
     .section-desc-light {
       max-width: 640px;
       margin: 0 auto;
-      font-size: 14px;
+      font-size: 13px;
       color: rgba(244, 234, 216, 0.85);
+    }
+
+    .paper-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-cream);
+      border: 1.5px solid var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      text-align: left;
+    }
+
+    .paper-card > *:not(.card-bg-thumb) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-bg-thumb {
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      width: 115px;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 16px;
+      opacity: 0.16;
+      pointer-events: none;
+      transform: rotate(-8deg);
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson-acc);
+      margin-bottom: 6px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      line-height: 1.4;
     }
 
     /* Фильтры и коктейли */
@@ -488,14 +547,14 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .filter-btn {
       background: var(--paper-cream);
       color: var(--ink-dark);
       border: 1.5px solid var(--ink-dark);
-      padding: 9px 16px;
+      padding: 9px 15px;
       font-size: 13px;
     }
 
@@ -507,20 +566,20 @@
 
     .drinks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
     }
 
     .drink-card {
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .drink-top {
@@ -531,14 +590,14 @@
     }
 
     .drink-icon {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: var(--paper-warm);
       border: 1px solid var(--border-ink);
       display: grid;
       place-items: center;
-      font-size: 22px;
+      font-size: 21px;
       flex-shrink: 0;
     }
 
@@ -554,7 +613,7 @@
 
     .drink-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       margin: 0;
       color: var(--ink-dark);
@@ -582,10 +641,9 @@
       color: var(--crimson-acc);
     }
 
-    /* Кастомный заказ в чек */
     .custom-order-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -595,18 +653,18 @@
       background: var(--paper-cream);
       border: 2px solid var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
+      padding: 20px 16px;
       box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 20px;
       align-items: center;
     }
 
     .wheel-stage {
       position: relative;
-      width: 240px;
-      height: 240px;
+      width: 230px;
+      height: 230px;
       max-width: 100%;
       margin: 0 auto;
       display: grid;
@@ -646,8 +704,8 @@
 
     .wheel-center {
       position: absolute;
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: var(--paper-cream);
       border: 2px solid var(--ink-dark);
@@ -662,36 +720,43 @@
     .roulette-result {
       background: var(--paper-warm);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 15px;
       border: 1px solid var(--border-ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .roulette-drink-name {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--crimson-acc);
       margin: 4px 0;
     }
 
-    /* Приколы */
+    /* Мемы, приколы и стикеры */
     .pranks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .prank-card {
+      position: relative;
+      overflow: hidden;
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .prank-card > *:not(.card-bg-thumb) {
+      position: relative;
+      z-index: 1;
     }
 
     .prank-banner {
@@ -704,16 +769,34 @@
       line-height: 1.15;
     }
 
-    .prank-banner.goat { background: #f9e4e2; color: var(--crimson-acc); }
-    .prank-banner.grinch { background: #e2ede3; color: var(--pine-acc); }
-    .prank-banner.alone { background: #fff1e6; color: #8f161c; }
+    .prank-banner.goat { background: rgba(249, 228, 226, 0.92); color: var(--crimson-acc); }
+    .prank-banner.grinch { background: rgba(226, 237, 227, 0.92); color: var(--pine-acc); }
+    .prank-banner.alone { background: rgba(255, 241, 230, 0.92); color: #8f161c; }
 
-    /* Мини-игра «Поймай шарик / Анти-будильник Гринча» */
+    .sticker-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sticker-chip {
+      background: var(--paper-warm);
+      border: 1px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    /* Мини-игра */
     .game-card {
       background: var(--paper-cream);
       border: 2px solid var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: var(--shadow-card);
     }
 
@@ -726,7 +809,7 @@
       background: var(--paper-warm);
       border: 1px solid var(--border-ink);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 11px 14px;
       margin-bottom: 14px;
     }
 
@@ -745,7 +828,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      max-width: 420px;
+      max-width: 400px;
       margin: 0 auto 14px;
     }
 
@@ -755,7 +838,7 @@
       border-radius: 16px;
       border: 1.5px solid var(--ink-dark);
       background: var(--paper-warm);
-      font-size: 30px;
+      font-size: 28px;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -782,16 +865,16 @@
     /* Букетики, записки, моменты */
     .love-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
     }
 
     .bouquet-count {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
       color: var(--crimson-acc);
-      margin: 6px 0 12px;
+      margin: 4px 0 12px;
     }
 
     .btn-row {
@@ -809,7 +892,7 @@
       background: var(--paper-warm);
       border-radius: var(--radius-md);
       padding: 14px;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
       border: 1px solid var(--border-ink);
       color: var(--ink-dark);
     }
@@ -818,7 +901,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .moment-card {
@@ -831,7 +914,7 @@
 
     .moment-card img {
       width: 100%;
-      height: 170px;
+      height: 165px;
       object-fit: cover;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-ink);
@@ -841,9 +924,9 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .input-field {
@@ -943,9 +1026,17 @@
 
     footer {
       text-align: center;
-      padding: 30px 16px 42px;
-      color: rgba(244, 234, 216, 0.75);
+      padding: 26px 16px 38px;
+      color: rgba(244, 234, 216, 0.78);
       font-size: 12px;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
   </style>
 </head>
@@ -953,15 +1044,15 @@
   <div class="page-shell" id="top">
     <!-- Бегущая строка -->
     <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-track">
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
         <span>ВМЕСТЕ С 28.12.2025 🎄</span>
-        <span>ПУСТЬ ЖИЗНЬ БУДЕТ КАК ИГРИСТОЕ ✨</span>
-        <span>ПРИКОЛЫ • КОКТЕЙЛИ • МИНИ-ИГРА • ЧЕКИ ★</span>
+        <span>ТОЧКА ЭВАКУАЦИИ — ДИВАН И БАР 🎯</span>
+        <span>ПРИКОЛЫ • МЕМЫ • МИНИ-ИГРА • ЧЕКИ ★</span>
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
         <span>ВМЕСТЕ С 28.12.2025 🎄</span>
-        <span>ПУСТЬ ЖИЗНЬ БУДЕТ КАК ИГРИСТОЕ ✨</span>
-        <span>ПРИКОЛЫ • КОКТЕЙЛИ • МИНИ-ИГРА • ЧЕКИ ★</span>
+        <span>ТОЧКА ЭВАКУАЦИИ — ДИВАН И БАР 🎯</span>
+        <span>ПРИКОЛЫ • МЕМЫ • МИНИ-ИГРА • ЧЕКИ ★</span>
       </div>
     </div>
 
@@ -975,7 +1066,7 @@
           </div>
           <div class="brand-meta">
             <div class="brand-title">Ланабанана и Кокосик</div>
-            <div class="brand-handle">Holiday &amp; Love Edition</div>
+            <div class="brand-handle">Holiday &amp; Love Bar</div>
           </div>
         </div>
 
@@ -995,64 +1086,73 @@
     <main class="container">
       <section class="hero">
         <div class="hero-poster">
+          <img
+            class="poster-bg-art"
+            src="https://i.ibb.co/7x6wJ1b/christmas-news-ref.jpg"
+            alt=""
+            aria-hidden="true"
+            onerror="this.style.display='none'"
+          />
           <div class="edition-strip">
             <span>VOL. 28.12.2025</span>
-            <span>SPECIAL HOLIDAY EDITION</span>
+            <span>SQUAD HUNT: ОБНИМАШКИ</span>
             <span>LOVE BAR</span>
           </div>
 
           <h1 class="hero-display">Ланабанана &amp; Кокосик</h1>
-          <div class="hero-script-sub">Пусть всё будет как игристое — лёгким и бьющим через край ✨</div>
+          <div class="hero-cod-sub">Контракт выполнен: без перестрелок и дропа лута — только поцелуи, игристое и респавн у бара 🎯</div>
           <p class="hero-lead">
-            Праздничный бар, домашние приколы, свой заказ в чек и мини-игра на скорость.
+            Праздничный бар для двоих: коктейли, рулетка, свежие мемы и приколы, стикеры и мини-игра на скорость.
           </p>
 
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary" id="scrollMenuBtn">Меню 🍸</button>
             <button type="button" class="btn btn-paper" id="scrollRouletteBtn">Рулетка 🎡</button>
-            <button type="button" class="btn btn-paper" id="scrollPranksBtn">Приколы 🐐</button>
+            <button type="button" class="btn btn-paper" id="scrollPranksBtn">Мемы и приколы 🐐</button>
             <button type="button" class="btn btn-paper" id="scrollGameBtn">Мини-игра 🎮</button>
             <button type="button" class="btn btn-pine" id="grinchModeBtn">Вредный режим 🎄</button>
-            <button type="button" class="btn btn-paper" id="openBackupBtn">💾 JSON</button>
           </div>
         </div>
 
-        <!-- Таймер и счётчики -->
-        <div class="stats-grid">
-          <div class="paper-card">
-            <div class="card-kicker">Таймер с 28.12.2025</div>
-            <div class="stat-value" id="daysTogetherValue">0 дн.</div>
-            <div class="timer-pills" id="timerPills">
-              <div class="timer-pill"><strong id="tDays">0</strong><span>дней</span></div>
-              <div class="timer-pill"><strong id="tHours">00</strong><span>часов</span></div>
-              <div class="timer-pill"><strong id="tMins">00</strong><span>мин</span></div>
-              <div class="timer-pill"><strong id="tSecs">00</strong><span>сек</span></div>
-            </div>
+        <!-- Три плашки в одну строчку -->
+        <div class="triple-row">
+          <div class="triple-tile">
+            <div class="triple-label">Таймер с 28.12</div>
+            <div class="triple-val" id="daysTogetherValue">0 дн.</div>
+            <div class="triple-sub" id="clockCompact">00ч 00м 00с</div>
           </div>
 
-          <div class="paper-card">
-            <div class="card-kicker">Заказано напитков и штук</div>
-            <div class="stat-value" id="totalOrdersCount">0</div>
-            <div class="stat-sub" id="lastOrderSummary">Пока заказов нет — выбери коктейль ниже</div>
+          <div class="triple-tile">
+            <div class="triple-label">Заказ напитков</div>
+            <div class="triple-val" id="totalOrdersCount">0</div>
+            <div class="triple-sub" id="lastOrderSummary">Ждёт заказа</div>
           </div>
 
-          <div class="paper-card">
-            <div class="card-kicker">Букетики без повода</div>
-            <div class="stat-value" id="bouquetsStatValue">0 🌷</div>
-            <div class="stat-sub">Можно накидывать и быстро обнулять</div>
+          <div class="triple-tile">
+            <div class="triple-label">Букетики</div>
+            <div class="triple-val" id="bouquetsStatValue">0 🌷</div>
+            <div class="triple-sub">Без повода</div>
           </div>
         </div>
       </section>
 
-      <div class="section-divider">✦ МЕНЮ БАРА ✦</div>
+      <div class="visual-divider">
+        <img
+          src="https://i.ibb.co/3mK9Z7P/happy-new-year-tree-ref.jpg"
+          alt=""
+          aria-hidden="true"
+          onerror="this.style.display='none'"
+        />
+        <span>✦ МЕНЮ БАРА MIDNIGHT ✦</span>
+      </div>
 
-      <!-- Меню коктейлей MIDNIGHT -->
+      <!-- Меню коктейлей -->
       <section class="block-section" id="menuSection">
         <div class="section-head">
           <span class="section-kicker-light">MIDNIGHT • Новогодний коктейльный бар</span>
           <h2 class="section-title-light">Коктейльное меню</h2>
           <p class="section-desc-light">
-            Основная коллекция и коллекция с игристым — плюс можно собрать свой заказ прямо в чек.
+            Основная коллекция и коллекция с игристым — плюс свой заказ прямо в чек.
           </p>
         </div>
 
@@ -1064,8 +1164,8 @@
 
         <div class="drinks-grid" id="drinksGrid"></div>
 
-        <!-- Конструктор своего заказа в чек -->
-        <div class="paper-card" style="margin-top:16px;">
+        <!-- Свой заказ в чек -->
+        <div class="paper-card" style="margin-top:14px;">
           <div class="card-kicker">Свой заказ в чек</div>
           <div class="custom-order-grid">
             <input type="text" class="input-field" id="customOrderTitle" placeholder="Название (например, Тёплый мандарин)" />
@@ -1075,7 +1175,15 @@
         </div>
       </section>
 
-      <div class="section-divider">✦ РУЛЕТКА НАСТРОЕНИЯ ✦</div>
+      <div class="visual-divider">
+        <img
+          src="https://i.ibb.co/0jV4m2L/goat-ornaments-ref.jpg"
+          alt=""
+          aria-hidden="true"
+          onerror="this.style.display='none'"
+        />
+        <span>✦ РУЛЕТКА НАСТРОЕНИЯ ✦</span>
+      </div>
 
       <!-- Рулетка бармена -->
       <section class="block-section" id="rouletteSection">
@@ -1107,54 +1215,103 @@
         </div>
       </section>
 
-      <div class="section-divider">✦ ПРИКОЛЫ И ПОСТЕР-ШТУКИ ✦</div>
+      <div class="visual-divider">
+        <img
+          src="https://i.ibb.co/9G8q5nR/grinch-poster-ref.jpg"
+          alt=""
+          aria-hidden="true"
+          onerror="this.style.display='none'"
+        />
+        <span>✦ МЕМЫ, ПРИКОЛЫ И СТИКЕРЫ ✦</span>
+      </div>
 
-      <!-- Блок приколов -->
+      <!-- Мемы, приколы и стикеры -->
       <section class="block-section" id="pranksSection">
         <div class="section-head">
-          <span class="section-kicker-light">Праздничный угар и вайб</span>
-          <h2 class="section-title-light">Приколы</h2>
+          <span class="section-kicker-light">Живые мемы и праздничный угар</span>
+          <h2 class="section-title-light">Мемы и приколы</h2>
         </div>
 
         <div class="pranks-grid">
           <article class="prank-card">
+            <img
+              class="card-bg-thumb"
+              src="https://i.ibb.co/0jV4m2L/goat-ornaments-ref.jpg"
+              alt=""
+              aria-hidden="true"
+              onerror="this.style.display='none'"
+            />
             <div>
-              <div class="card-kicker">Талисман в шарах</div>
-              <div class="prank-banner goat" id="goatPrankBanner">Козлёнок дня: «Я просто пришёл за мандаринами» 🐐🔴</div>
-              <p class="stat-sub" id="goatPrankSub">Выдаётся за самый честный вид с утра.</p>
+              <div class="card-kicker">Козлёнок в шарах • Мем</div>
+              <div class="prank-banner goat" id="goatPrankBanner">Козлёнок: «Ну ты лупилка ❤️, а мандарины где?» 🐐🔴</div>
+              <p class="stat-sub" id="goatPrankSub">Выдаётся за самый честный вид в кадре.</p>
             </div>
-            <button type="button" class="btn btn-paper btn-sm" id="nextGoatBtn">Сменить прикол 🐐</button>
+            <button type="button" class="btn btn-paper btn-sm" id="nextGoatBtn">Сменить мем 🐐</button>
           </article>
 
           <article class="prank-card">
+            <img
+              class="card-bg-thumb"
+              src="https://i.ibb.co/9G8q5nR/grinch-poster-ref.jpg"
+              alt=""
+              aria-hidden="true"
+              onerror="this.style.display='none'"
+            />
             <div>
-              <div class="card-kicker">Режим Гринча</div>
-              <div class="prank-banner grinch" id="grinchPrankBanner">Гринч одобряет: «Будильник — это выдумка» 🎄😒</div>
-              <p class="stat-sub" id="grinchPrankSub">Зелёный анти-ворчливый протокол для двоих.</p>
+              <div class="card-kicker">Гринч-протокол • Мем</div>
+              <div class="prank-banner grinch" id="grinchPrankBanner">Гринч: «План был лечь пораньше, но открылся бар» 🎄😒</div>
+              <p class="stat-sub" id="grinchPrankSub">Классика «ожидание против реальности».</p>
             </div>
-            <button type="button" class="btn btn-pine btn-sm" id="nextGrinchBtn">Ещё от Гринча 🎄</button>
+            <button type="button" class="btn btn-pine btn-sm" id="nextGrinchBtn">Ещё мем 🎄</button>
           </article>
 
           <article class="prank-card">
+            <img
+              class="card-bg-thumb"
+              src="https://i.ibb.co/4W6k2xP/home-alone-ref.jpg"
+              alt=""
+              aria-hidden="true"
+              onerror="this.style.display='none'"
+            />
             <div>
-              <div class="card-kicker">Один дома / Кипиш</div>
-              <div class="prank-banner alone" id="alonePrankBanner">Официальный приказ: «Никаких дел, только плед и вкусняшки» ⭐</div>
-              <p class="stat-sub" id="alonePrankSub">Уровень тревоги: нулевой. Уровень уюта: максимальный.</p>
+              <div class="card-kicker">Один дома • Катка и чилл</div>
+              <div class="prank-banner alone" id="alonePrankBanner">«Враг не пройдёт: периметр занят пледом и коктейлями» ⭐</div>
+              <p class="stat-sub" id="alonePrankSub">Уровень тревоги: нулевой. Уровень уюта: 100%.</p>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="nextAloneBtn">Новый прикол ⭐</button>
           </article>
         </div>
+
+        <!-- Стикер-пак для быстрого копирования -->
+        <div class="paper-card" style="margin-top:14px;">
+          <div class="card-kicker">Стикеры на выбор (тапни, чтобы скопировать в чат)</div>
+          <div class="sticker-strip" id="stickerStrip">
+            <button type="button" class="sticker-chip" data-sticker="🍌🥥 Ланабанана &amp; Кокосик APPROVED">🍌🥥 APPROVED</button>
+            <button type="button" class="sticker-chip" data-sticker="🐐🔴 Ну ты лупилка ❤️">🐐🔴 Ну ты лупилка ❤️</button>
+            <button type="button" class="sticker-chip" data-sticker="🎄😒 Режим Гринча: не трогать">🎄😒 Режим Гринча</button>
+            <button type="button" class="sticker-chip" data-sticker="🎯🥂 Точка эвакуации — бар и диван">🎯🥂 Эвакуация в бар</button>
+            <button type="button" class="sticker-chip" data-sticker="⭐🎬 Один дома: план выполнен">⭐🎬 Один дома</button>
+          </div>
+        </div>
       </section>
 
-      <div class="section-divider">✦ МИНИ-ИГРА: ПОЙМАЙ ШАРИК ✦</div>
+      <div class="visual-divider">
+        <img
+          src="https://i.ibb.co/4W6k2xP/home-alone-ref.jpg"
+          alt=""
+          aria-hidden="true"
+          onerror="this.style.display='none'"
+        />
+        <span>✦ МИНИ-ИГРА: ПОЙМАЙ ШАРИК ✦</span>
+      </div>
 
-      <!-- Мини-игра «Поймай шарик / Не задень будильник» -->
+      <!-- Мини-игра -->
       <section class="block-section" id="gameSection">
         <div class="section-head">
           <span class="section-kicker-light">Быстрый раунд на 20 секунд</span>
           <h2 class="section-title-light">Лови шарики и игристое</h2>
           <p class="section-desc-light">
-            Жми по 🔴, 🥂 и 🐐 за очки, а будильник ⏰ не трогай — он сбивает серию.
+            Жми по 🔴, 🥂 и 🐐 за очки, а будильник ⏰ не трогай — он снимает 2 очка.
           </p>
         </div>
 
@@ -1178,7 +1335,7 @@
           </div>
 
           <div class="btn-row" style="justify-content:space-between;">
-            <div class="stat-sub" id="gameVerdict">Нажми «Старт» и набей комбо!</div>
+            <div class="stat-sub" id="gameVerdict">Нажми «Старт» и набей рекорд!</div>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-sm" id="startGameBtn">Старт раунда ▶</button>
               <button type="button" class="btn btn-paper btn-sm" id="claimPrizeBtn">Приз в чек 🎁</button>
@@ -1187,7 +1344,15 @@
         </div>
       </section>
 
-      <div class="section-divider">✦ ЦВЕТОЧКИ, ЗАПИСКИ И МОМЕНТЫ ✦</div>
+      <div class="visual-divider">
+        <img
+          src="https://i.ibb.co/7x6wJ1b/christmas-news-ref.jpg"
+          alt=""
+          aria-hidden="true"
+          onerror="this.style.display='none'"
+        />
+        <span>✦ ЦВЕТОЧКИ, ЗАПИСКИ И МОМЕНТЫ ✦</span>
+      </div>
 
       <!-- Букетики и записки -->
       <section class="block-section" id="loveSection">
@@ -1238,7 +1403,10 @@
     </main>
 
     <footer>
-      Ланабанана &amp; Кокосик Holiday Edition • Сделано с любовью ❤️
+      <div>Ланабанана &amp; Кокосик Holiday Edition • Сделано с любовью ❤️</div>
+      <div class="footer-links">
+        <button type="button" class="btn btn-paper btn-sm" id="openBackupBtn">💾 Бэкап / JSON</button>
+      </div>
     </footer>
   </div>
 
@@ -1282,7 +1450,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'lanabanana_kokosik_holiday_all_v4';
+      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v5';
       const START_DATE = new Date('2025-12-28T00:00:00');
 
       const COCKTAILS = [
@@ -1297,28 +1465,28 @@
       ];
 
       const GOAT_PRANKS = [
-        { title: 'Козлёнок дня: «Я просто пришёл за мандаринами» 🐐🔴', sub: 'Выдаётся за самый честный вид с утра.' },
-        { title: 'Козлёнок в шарах: «Опять красные шары вместо вкусняшек?» 🐐✨', sub: 'Имеет право на внеочередной поцелуйчик.' },
-        { title: 'Козлёнок-эксперт: «Настроение — 10 из 10 по шкале уюта» 🐐❤️', sub: 'Подтверждено праздничной редакцией.' }
+        { title: 'Козлёнок: «Ну ты лупилка ❤️, а мандарины где?» 🐐🔴', sub: 'Выдаётся за самый честный вид в кадре.' },
+        { title: 'Козлёнок в шарах: «Снова красные шары вместо вкусняшек?» 🐐✨', sub: 'Имеет право на внеочередной поцелуйчик.' },
+        { title: 'Козлёнок-эксперт: «Настроение — 10 из 10 по шкале уюта» 🐐❤️', sub: 'Подтверждено редакцией бара.' }
       ];
 
       const GRINCH_PRANKS = [
-        { title: 'Гринч одобряет: «Будильник — это выдумка» 🎄😒', sub: 'Зелёный анти-ворчливый протокол для двоих.' },
-        { title: 'Гринч на связи: «Срочные задачи отложены до следующего года» 🎄🌿', sub: 'Разрешено только отдыхать и пить коктейли.' },
-        { title: 'Гринч предупреждает: «Если не обнимешь — украду плед» 🎄🤗', sub: 'Действует на всей территории бара.' }
+        { title: 'Гринч: «План был лечь пораньше, но открылся бар» 🎄😒', sub: 'Классика «ожидание против реальности».' },
+        { title: 'Гринч на связи: «Срочные дела отложены до следующей катки» 🎄🌿', sub: 'Разрешено только чиллить и пить коктейли.' },
+        { title: 'Гринч предупреждает: «Не поделишься игристым — украду плед» 🎄🤗', sub: 'Ультиматум в силе весь вечер.' }
       ];
 
       const ALONE_PRANKS = [
-        { title: 'Официальный приказ: «Никаких дел, только плед и вкусняшки» ⭐', sub: 'Уровень тревоги: нулевой. Уровень уюта: максимальный.' },
-        { title: 'Спецвыпуск «Один дома»: «План захвата дивана выполнен» ⭐🎬', sub: 'Включаем кино и заказываем ещё один коктейль.' },
-        { title: 'Срочно в номер: «Обнаружен избыток милоты на квадратный метр» ⭐💥', sub: 'Немедленно выписать порцию обнимашек.' }
+        { title: '«Враг не пройдёт: периметр занят пледом и коктейлями» ⭐', sub: 'Уровень тревоги: нулевой. Уровень уюта: 100%.' },
+        { title: '«Один дома»: «Операция “Плед и вкусняшки” прошла успешно» ⭐🎬', sub: 'Точка сбора — мягкий тыл.' },
+        { title: 'Срочно: «Обнаружен избыток милоты в зоне респавна» ⭐💥', sub: 'Выписать порцию обнимашек.' }
       ];
 
       const LOVE_NOTES = [
         'Ланабанана и Кокосик — лучшая команда с 28.12.2025 ❤️',
-        'Пусть каждое решение ведёт к счастливому будущему вместе ✨',
+        'Никакого лута не надо, когда рядом свой человек ✨',
         'Спасибо за каждую улыбку, бананчик и кокосик 🍌🥥',
-        'В этом баре главный ингредиент — любовь без срока годности 🎄'
+        'Точка эвакуации — там, где мы вдвоём 🎄'
       ];
 
       const GOOD_ICONS = ['🔴', '🥂', '🐐', '✨'];
@@ -1349,7 +1517,6 @@
       let pendingPhotoData = '';
       let grinchChaosActive = false;
 
-      // Состояние мини-игры
       let gameRunning = false;
       let gameScore = 0;
       let gameTimeLeft = 20;
@@ -1411,17 +1578,11 @@
         const secs = totalSecs % 60;
 
         const daysEl = document.getElementById('daysTogetherValue');
+        const clockEl = document.getElementById('clockCompact');
         if (daysEl) daysEl.textContent = `${days} дн.`;
-
-        const dPill = document.getElementById('tDays');
-        const hPill = document.getElementById('tHours');
-        const mPill = document.getElementById('tMins');
-        const sPill = document.getElementById('tSecs');
-
-        if (dPill) dPill.textContent = String(days);
-        if (hPill) hPill.textContent = String(hours).padStart(2, '0');
-        if (mPill) mPill.textContent = String(mins).padStart(2, '0');
-        if (sPill) sPill.textContent = String(secs).padStart(2, '0');
+        if (clockEl) {
+          clockEl.textContent = `${String(hours).padStart(2, '0')}ч ${String(mins).padStart(2, '0')}м ${String(secs).padStart(2, '0')}с`;
+        }
       }
 
       function renderMenu() {
@@ -1509,10 +1670,9 @@
 
         if (lastEl) {
           if (state.orders.length > 0) {
-            const last = state.orders[0];
-            lastEl.textContent = `Последний: ${last.name} (${last.price})`;
+            lastEl.textContent = state.orders[0].name;
           } else {
-            lastEl.textContent = 'Пока заказов нет — выбери коктейль ниже';
+            lastEl.textContent = 'Ждёт заказа';
           }
         }
 
@@ -1598,7 +1758,6 @@
         }, 3250);
       }
 
-      // Мини-игра
       function clearHoles() {
         activeHole = -1;
         activeIsBad = false;
@@ -1644,7 +1803,7 @@
         const verdictEl = document.getElementById('gameVerdict');
         if (scoreEl) scoreEl.textContent = '0';
         if (timeEl) timeEl.textContent = '20';
-        if (verdictEl) verdictEl.textContent = 'Раунд пошёл! Лови шарики и коктейли!';
+        if (verdictEl) verdictEl.textContent = 'Раунд пошёл! Лови шарики и игристое!';
 
         spawnNextTarget();
         holeSpawnTimer = setInterval(spawnNextTarget, 760);
@@ -1682,6 +1841,18 @@
         showToast(`Раунд окончен: ${gameScore} очков!`);
       }
 
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => {
+            showToast(text);
+          });
+        } else {
+          showToast(text);
+        }
+      }
+
       function openModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('open');
@@ -1693,7 +1864,6 @@
       }
 
       function bindEvents() {
-        // Вредный режим Гринча
         const grinchModeBtn = document.getElementById('grinchModeBtn');
         if (grinchModeBtn) {
           grinchModeBtn.addEventListener('click', () => {
@@ -1704,7 +1874,6 @@
           });
         }
 
-        // Навигация
         const navMap = [
           ['scrollMenuBtn', 'menuSection'],
           ['scrollRouletteBtn', 'rouletteSection'],
@@ -1721,7 +1890,6 @@
           }
         });
 
-        // Фильтры и заказ коктейлей
         const filterBar = document.getElementById('menuFilters');
         if (filterBar) {
           filterBar.addEventListener('click', (e) => {
@@ -1744,7 +1912,6 @@
           });
         }
 
-        // Свой заказ в чек
         const addCustomOrderBtn = document.getElementById('addCustomOrderBtn');
         if (addCustomOrderBtn) {
           addCustomOrderBtn.addEventListener('click', () => {
@@ -1758,7 +1925,6 @@
           });
         }
 
-        // Рулетка
         const spinBtn = document.getElementById('spinWheelBtn');
         if (spinBtn) spinBtn.addEventListener('click', spinWheel);
 
@@ -1769,7 +1935,6 @@
           });
         }
 
-        // Приколы
         const nextGoatBtn = document.getElementById('nextGoatBtn');
         if (nextGoatBtn) {
           nextGoatBtn.addEventListener('click', () => {
@@ -1797,7 +1962,16 @@
           });
         }
 
-        // Мини-игра
+        const stickerStrip = document.getElementById('stickerStrip');
+        if (stickerStrip) {
+          stickerStrip.addEventListener('click', (e) => {
+            const chip = e.target.closest('[data-sticker]');
+            if (!chip) return;
+            const sticker = chip.getAttribute('data-sticker') || '';
+            if (sticker) copyText(sticker, `Стикер скопирован: ${sticker}`);
+          });
+        }
+
         const startGameBtn = document.getElementById('startGameBtn');
         if (startGameBtn) startGameBtn.addEventListener('click', startMiniGame);
 
@@ -1830,7 +2004,6 @@
           });
         }
 
-        // Букетики и записки
         const addBouquetBtn = document.getElementById('addBouquetBtn');
         if (addBouquetBtn) {
           addBouquetBtn.addEventListener('click', () => {
@@ -1864,19 +2037,10 @@
         if (copyLoveNoteBtn) {
           copyLoveNoteBtn.addEventListener('click', () => {
             const text = LOVE_NOTES[Math.abs(state.noteIndex) % LOVE_NOTES.length];
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(() => {
-                showToast('Записка скопирована 📋');
-              }).catch(() => {
-                showToast(text);
-              });
-            } else {
-              showToast(text);
-            }
+            copyText(text, 'Записка скопирована 📋');
           });
         }
 
-        // Моменты
         const photoInput = document.getElementById('momentPhotoInput');
         if (photoInput) {
           photoInput.addEventListener('change', (e) => {
@@ -1919,7 +2083,6 @@
           });
         }
 
-        // Чеки
         const openReceiptsBtn = document.getElementById('openReceiptsBtn');
         if (openReceiptsBtn) {
           openReceiptsBtn.addEventListener('click', () => {
@@ -1957,7 +2120,6 @@
           });
         }
 
-        // Бэкап JSON
         const openBackupBtn = document.getElementById('openBackupBtn');
         if (openBackupBtn) {
           openBackupBtn.addEventListener('click', () => {
