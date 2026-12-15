@@ -1,1 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ланабанана и Кокосик • Love Bar 🍌🥥❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            bubble: ['Fredoka', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            popPink: '#FF2E93',
+            popHot: '#FF5CA8',
+            popSoft: '#FFE3F1',
+            canvasBg: '#F5F5F7',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F5F5F7;
+      color: #111113;
+      overflow-x: hidden;
+    }
 
+    /* Лучи на фоне как в референсе */
+    .sunburst-bg {
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(245, 245, 247, 0.85) 55%, #EBEBEF 100%),
+        repeating-conic-gradient(from 0deg at 50% 22%, rgba(255, 46, 147, 0.03) 0deg 10deg, transparent 10deg 20deg);
+    }
+
+    /* Бегущая строка (Marquee) */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 3D Глянцевые надувные розовые буквы (Y2K Bubble 3D) */
+    .glossy-3d-text {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+      font-weight: 700;
+      color: #FF2E93;
+      background: linear-gradient(180deg, #FF94C8 0%, #FF2E93 48%, #C90D6B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0px 4px 0px #A80756)
+        drop-shadow(0px 10px 16px rgba(255, 46, 147, 0.38));
+      letter-spacing: -0.02em;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Глянцевая розовая 3D-кнопка-пилюля */
+    .glossy-pill-btn {
+      background: linear-gradient(180deg, #FF7AB8 0%, #FF2E93 52%, #D61372 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(138, 6, 70, 0.5),
+        0 12px 24px -6px rgba(255, 46, 147, 0.55);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .glossy-pill-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.8),
+        inset 0 -4px 8px rgba(138, 6, 70, 0.5),
+        0 16px 30px -4px rgba(255, 46, 147, 0.68);
+    }
+    .glossy-pill-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Серебристые 3D-цифры как в нумерованном списке референса */
+    .chrome-num {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 45%, #71717A 85%, #E4E4E7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
+    }
+
+    /* Плавающая анимация для 3D-декора */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .float-3d {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .float-3d-delay {
+      animation: floatSlow 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Карточки в белом Y2K стиле */
+    .y2k-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E4E4E7;
+      box-shadow: 0 12px 30px -12px rgba(17, 17, 19, 0.08);
+      transition: all 0.25s ease;
+    }
+    .y2k-card:hover {
+      border-color: #FF2E93;
+      box-shadow: 0 16px 36px -10px rgba(255, 46, 147, 0.16);
+    }
+
+    /* Стикеры с белой обводкой */
+    .sticker-wrap {
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 10px;
+      border: 2px solid #F4F4F5;
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.16);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sticker-wrap:hover {
+      transform: scale(1.03) rotate(-1.5deg);
+    }
+
+    /* Анимация вылетающих лепестков и сердечек */
+    @keyframes flyUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-110px) scale(1.4) rotate(25deg); }
+    }
+    .floating-emoji {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 24px;
+      animation: flyUp 1.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="sunburst-bg font-sans antialiased selection:bg-[#FF2E93] selection:text-white">
+
+  <!-- Canvas для конфетти -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 1. ВЕРХНЯЯ БЕГУЩАЯ СТРОКА (MARQUEE) -->
+  <div class="bg-[#FF2E93] text-white py-2 overflow-hidden border-b-2 border-black/10 relative z-40">
+    <div class="marquee-track font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center gap-6">
+      <span>ЛЮБЛЮ ЛАНАБАНАНУ 🍌❤️</span>
+      <span>•</span>
+      <span>КОКОСИК + ЛАНАБАНАНА = ♾️</span>
+      <span>•</span>
+      <span>ЦВЕТОЧКИ БЕЗ ПОВОДА 🌷</span>
+      <span>•</span>
+      <span>ТВОЙ ЛИЧНЫЙ БАРМЕН НА СМЕНЕ 24/7 🍸</span>
+      <span>•</span>
+      <span>ВМЕСТЕ С 28.12.2025 ✨</span>
+      <span>•</span>
+      <span>ПОЦЕЛУЙЧИКИ И ОБНИМАШКИ БЕЗ ОГРАНИЧЕНИЙ 💋🤗</span>
+      <span>•</span>
+      <!-- Дубликат для бесшовной прокрутки -->
+      <span>ЛЮБЛЮ ЛАНАБАНАНУ 🍌❤️</span>
+      <span>•</span>
+      <span>КОКОСИК + ЛАНАБАНАНА = ♾️</span>
+      <span>•</span>
+      <span>ЦВЕТОЧКИ БЕЗ ПОВОДА 🌷</span>
+      <span>•</span>
+      <span>ТВОЙ ЛИЧНЫЙ БАРМЕН НА СМЕНЕ 24/7 🍸</span>
+      <span>•</span>
+      <span>ВМЕСТЕ С 28.12.2025 ✨</span>
+      <span>•</span>
+      <span>ПОЦЕЛУЙЧИКИ И ОБНИМАШКИ БЕЗ ОГРАНИЧЕНИЙ 💋🤗</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- ШАПКА НАВИГАЦИИ В СТИЛЕ РЕФЕРЕНСА -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Мини-профиль пары слева как в референсе -->
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#FF2E93] to-[#FF85C0] p-0.5 shadow-sm">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-sm">
+            🍌🥥
+          </div>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-xs sm:text-sm text-zinc-900">Ланабанана и Кокосик</div>
+          <div class="text-[11px] text-zinc-500 font-medium">@lanabanana_kokosik</div>
+        </div>
+      </a>
+
+      <!-- Розовая плашка по центру -->
+      <div class="hidden md:flex items-center gap-1 bg-zinc-100 p-1 rounded-full border border-zinc-200">
+        <a href="#why-us" class="px-3.5 py-1 rounded-full text-xs font-semibold text-zinc-700 hover:bg-white hover:text-[#FF2E93] transition">О нас</a>
+        <a href="#timer-section" class="px-3.5 py-1 rounded-full text-xs font-semibold text-zinc-700 hover:bg-white hover:text-[#FF2E93] transition">Таймер</a>
+        <a href="#menu-section" class="px-3.5 py-1 rounded-full text-xs font-semibold text-zinc-700 hover:bg-white hover:text-[#FF2E93] transition">Меню</a>
+        <a href="#wheel-section" class="px-3.5 py-1 rounded-full text-xs font-semibold text-zinc-700 hover:bg-white hover:text-[#FF2E93] transition">Рулетка</a>
+        <a href="#timeline-section" class="px-3.5 py-1 rounded-full text-xs font-semibold text-zinc-700 hover:bg-white hover:text-[#FF2E93] transition">Моменты</a>
+      </div>
+
+      <!-- Кнопки справа -->
+      <div class="flex items-center gap-2">
+        <button onclick="openGuideModal()" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-full bg-pink-100 hover:bg-[#FF2E93] text-[#FF2E93] hover:text-white text-xs font-bold transition">
+          <span>🌐 Как сайт</span>
+        </button>
+        <button onclick="openCloudModal()" title="Синхронизация для двоих" class="px-3 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center gap-1.5 text-xs font-bold text-zinc-800 transition">
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="cloudStatusLabel">Облако</span>
+        </button>
+        <button onclick="toggleSound()" id="soundBtn" title="Звук" class="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-sm transition">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button onclick="openOrdersDrawer()" class="px-3.5 py-2 rounded-full bg-zinc-900 hover:bg-[#FF2E93] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+          <span>🧾 Чеки</span>
+          <span id="ordersBadge" class="bg-[#FF2E93] text-white px-1.5 py-0.2 rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-24 space-y-20 sm:space-y-24">
+
+    <!-- 2. HERO-БЛОК В СТИЛЕ РЕФЕРЕНСА (3D-ЗАГОЛОВОК, СЕРЕБРЯНЫЕ 3D-ЗВЕЗДА И СЕРДЦЕ, РОЗОВАЯ ПИЛЮЛЯ) -->
+    <section class="pt-8 sm:pt-12 relative">
+      <!-- Плашка сверху по центру как в референсе -->
+      <div class="flex justify-center mb-6">
+        <div class="bg-[#FF2E93] text-white px-5 py-1.5 rounded-b-2xl rounded-t-md text-xs font-bold tracking-wide shadow-md shadow-pink-500/20">
+          Вместе с 28.12.2025 • VIP Lounge для двоих
+        </div>
+      </div>
+
+      <!-- Главная композиция заголовка с наложением 3D-букв -->
+      <div class="relative text-center max-w-3xl mx-auto py-4 sm:py-6">
+        <!-- Серебристая 3D-звёздочка справа сверху -->
+        <div class="absolute -top-2 right-2 sm:right-8 w-14 h-14 sm:w-20 sm:h-20 float-3d pointer-events-none select-none">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)]">
+            <defs>
+              <linearGradient id="chromeStar" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="35%" stop-color="#E4E4E7" />
+                <stop offset="70%" stop-color="#71717A" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+            </defs>
+            <path d="M50 5 L63 35 L95 38 L71 59 L78 91 L50 74 L22 91 L29 59 L5 38 L37 35 Z" fill="url(#chromeStar)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Серебристое 3D-сердечко слева снизу -->
+        <div class="absolute bottom-2 left-1 sm:left-6 w-14 h-14 sm:w-20 sm:h-20 float-3d-delay pointer-events-none select-none">
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]">
+            <defs>
+              <radialGradient id="chromeHeart" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#D4D4D8" />
+                <stop offset="85%" stop-color="#71717A" />
+                <stop offset="100%" stop-color="#E4E4E7" />
+              </radialGradient>
+            </defs>
+            <path d="M50 86 C20 66 8 48 8 31 C8 17 19 8 32 8 C41 8 47 13 50 19 C53 13 59 8 68 8 C81 8 92 17 92 31 C92 48 80 66 50 86 Z" fill="url(#chromeHeart)" stroke="#FFFFFF" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Тонкий крупный чёрный текст на заднем плане -->
+        <div class="text-4xl sm:text-6xl md:text-7xl font-light tracking-tight text-zinc-900 leading-none select-none">
+          Ланабанана &amp; Кокосик
+        </div>
+
+        <!-- Наложенные поверх 3D-глянцевые розовые буквы -->
+        <div class="-mt-3 sm:-mt-5 md:-mt-7 relative z-10">
+          <span class="glossy-3d-text text-5xl sm:text-7xl md:text-8xl uppercase tracking-tight">
+            LOVE BAR 🍌🥥
+          </span>
+        </div>
+
+        <!-- Подписи по бокам от кнопки как в референсе -->
+        <div class="mt-6 sm:mt-8 grid sm:grid-cols-12 gap-4 items-center text-left sm:text-center max-w-2xl mx-auto px-2">
+          <p class="sm:col-span-4 text-xs text-zinc-600 leading-relaxed font-medium text-center sm:text-right">
+            Авторские коктейли от бармена Ланабананы для Кокосика (и наоборот) — оплата улыбками и поцелуями.
+          </p>
+
+          <div class="sm:col-span-4 flex justify-center">
+            <a href="#menu-section" class="glossy-pill-btn text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full whitespace-nowrap">
+              Открыть меню 🍸
+            </a>
+          </div>
+
+          <p class="sm:col-span-4 text-xs sm:text-sm font-bold text-zinc-900 leading-snug text-center sm:text-left">
+            Ланабанана и Кокосик — наш уютный Y2K-мир для двоих.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. БЛОК В СТИЛЕ РЕФЕРЕНСА: «ПОЧЕМУ У НАС ИДЕАЛЬНАЯ ПАРА» С НУМЕРОВАННЫМИ КАРТОЧКАМИ (1, 2, 3, 4) И РОЗОВОЙ ПЛАШКОЙ С ПЛЮСАМИ -->
+    <section id="why-us" class="space-y-8">
+      <div class="text-center">
+        <div class="text-3xl sm:text-5xl font-light text-zinc-900 tracking-tight">
+          Почему у нас
+        </div>
+        <div class="text-3xl sm:text-5xl font-medium text-zinc-900 tracking-tight -mt-1">
+          всё по любви <span class="text-[#FF2E93]">✦</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Левая колонка: стикеры пары + 3D-декор как левая колонка в референсе -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="relative">
+            <!-- Розовая 4-лучевая звезда-декор -->
+            <svg viewBox="0 0 100 100" class="w-14 h-14 absolute -top-5 -right-2 z-20 float-3d drop-shadow-[0_8px_14px_rgba(255,46,147,0.35)]">
+              <path d="M50 0 Q55 45 100 50 Q55 55 50 100 Q45 55 0 50 Q45 45 50 0 Z" fill="#FF2E93" />
+            </svg>
+
+            <div class="sticker-wrap">
+              <!-- Отрисованный стикер-иллюстрация «Ну ты дурилка ❤️» + возможность заменить своим фото -->
+              <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-pink-50 to-white p-4 text-center">
+                <img
+                  id="stickerImg1"
+                  src="GEM_PHOTO_1253A6BB-0E33-42C7-9FE8-7514BEF5E04E_L0_001_7DE4099F-CA82-4A23-9119-E95261FFCB28_Photoroom_20261116_151439.png"
+                  alt="Ну ты дурилка"
+                  class="w-full max-h-64 object-contain mx-auto"
+                  onerror="this.style.display='none'; document.getElementById('svgSticker1').classList.remove('hidden');"
+                />
+                <!-- Надёжный встроенный SVG-стикер на случай, если локальный файл недоступен -->
+                <div id="svgSticker1" class="hidden py-3">
+                  <svg viewBox="0 0 280 210" class="w-full max-w-[240px] mx-auto">
+                    <circle cx="105" cy="95" r="52" fill="#FFE4E6" stroke="#18181B" stroke-width="3"/>
+                    <circle cx="175" cy="95" r="52" fill="#E0E7FF" stroke="#18181B" stroke-width="3"/>
+                    <text x="105" y="102" text-anchor="middle" font-size="34">👩🏼‍💼</text>
+                    <text x="175" y="102" text-anchor="middle" font-size="34">🧑🏻🖤</text>
+                    <text x="42" y="65" font-size="20">💕</text>
+                    <text x="225" y="60" font-size="20">✨</text>
+                    <rect x="25" y="155" width="230" height="40" rx="20" fill="#18181B"/>
+                    <text x="140" y="181" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">НУ ТЫ ДУРИЛКА ❤️</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Второй стикер Call of Duty -->
+          <div class="sticker-wrap">
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-zinc-50 to-white p-4 text-center">
+              <img
+                id="stickerImg2"
+                src="GEM_PHOTO_1F3A4697-AAA6-42FE-87FC-A04CF67C62AE_L0_001_BF54A607-4B36-433B-873B-E77F51B1356A_Photoroom_20261116_151528.png"
+                alt="Call of Duty"
+                class="w-full max-h-60 object-contain mx-auto"
+                onerror="this.style.display='none'; document.getElementById('svgSticker2').classList.remove('hidden');"
+              />
+              <div id="svgSticker2" class="hidden py-3">
+                <svg viewBox="0 0 280 200" class="w-full max-w-[240px] mx-auto">
+                  <rect x="20" y="25" width="240" height="125" rx="24" fill="#F4F4F5" stroke="#18181B" stroke-width="3"/>
+                  <text x="95" y="95" text-anchor="middle" font-size="36">🎧😤</text>
+                  <text x="185" y="95" text-anchor="middle" font-size="36">🎧😅</text>
+                  <text x="235" y="55" font-size="13" font-weight="bold" fill="#FF2E93">pew pew!</text>
+                  <rect x="25" y="145" width="230" height="40" rx="20" fill="#FF2E93"/>
+                  <text x="140" y="171" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="17">«CALL OF DUTY 🎮»</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: нумерованные карточки 1, 2, 3, 4 как в референсе -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- Карточка 1: Всегда приносит цветочки просто так (с розовым блоком внутри как в референсе) -->
+          <div class="y2k-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-start gap-4">
+              <span class="chrome-num text-5xl sm:text-6xl font-black leading-none select-none">1</span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-zinc-900">
+                    Кокосик всегда дарит цветочки просто так 💐
+                  </h3>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-[#FF2E93]">
+                    Букетов: <span id="bouquetCount">19</span>
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1">
+                  Без повода, без напоминаний — просто чтобы увидеть улыбку Ланабананы и сделать день ярче.
+                </p>
+
+                <!-- Фирменная ярко-розовая плашка с плюсами как в референсе -->
+                <div class="mt-4 rounded-2xl bg-[#FF2E93] text-white p-4 space-y-2 shadow-md shadow-pink-500/20">
+                  <div class="flex items-start gap-2 text-xs sm:text-sm">
+                    <span class="font-bold">+</span>
+                    <span>Свежие цветы появляются ровно тогда, когда хочется тепла и красоты.</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs sm:text-sm">
+                    <span class="font-bold">+</span>
+                    <span>Каждый букет от Кокосика автоматически даёт +100% к настроению Ланабананы.</span>
+                  </div>
+                  <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/25">
+                    <span class="text-xs font-medium text-pink-100">Засчитать новый букет от Кокосика:</span>
+                    <button
+                      onclick="addBouquet(event)"
+                      class="px-3.5 py-1.5 rounded-full bg-white text-[#FF2E93] font-bold text-xs hover:scale-105 active:scale-95 transition shadow-sm"
+                    >
+                      +1 букетик 🌷
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка 2: Поддерживает 24/7 -->
+          <div class="y2k-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-start gap-4">
+              <span class="chrome-num text-5xl sm:text-6xl font-black leading-none select-none">2</span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-base sm:text-lg text-zinc-900">
+                    Всегда поддерживает и на связи 24/7 🤝
+                  </h3>
+                  <span class="text-zinc-400 text-lg">↗</span>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1 leading-relaxed">
+                  Выслушает, обнимет, подаст плед, принесёт вкусный напиток из бара и напомнит, что ты со всем справишься. Самая надёжная опора в любой день.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка 3: Постоянно говорит как любит + генератор комплиментов -->
+          <div class="y2k-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-start gap-4">
+              <span class="chrome-num text-5xl sm:text-6xl font-black leading-none select-none">3</span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-base sm:text-lg text-zinc-900">
+                    Постоянно говорит, как сильно любит ❤️
+                  </h3>
+                  <span class="text-zinc-400 text-lg">↗</span>
+                </div>
+                <p id="loveQuoteBox" class="text-xs sm:text-sm font-medium text-[#FF2E93] bg-pink-50 border border-pink-200/80 rounded-xl px-3.5 py-2.5 mt-2">
+                  «Люблю мою Ланабанану больше всех коктейлей и побед в мире 🍌🥥❤️»
+                </p>
+                <button
+                  onclick="generateLoveNote(event)"
+                  class="mt-2.5 text-xs font-bold text-zinc-900 hover:text-[#FF2E93] underline underline-offset-4 transition"
+                >
+                  ✨ Нажать, чтобы услышать ещё одно признание
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Карточка 4: Лучший напарник -->
+          <div class="y2k-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-start gap-4">
+              <span class="chrome-num text-5xl sm:text-6xl font-black leading-none select-none">4</span>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-base sm:text-lg text-zinc-900">
+                    Идеальный напарник в катке и в жизни 🎮
+                  </h3>
+                  <span class="text-zinc-400 text-lg">↗</span>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1 leading-relaxed">
+                  От напряжённых раундов в Call of Duty («pew pew!») до прогулок в красных пледах и фразы «Ну ты дурилка ❤️».
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ЖИВОЙ ТАЙМЕР С 28.12.2025 -->
+    <section id="timer-section">
+      <div class="y2k-card rounded-[2rem] p-6 sm:p-8 border-2 border-zinc-900/10 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-[#FF2E93] text-xs font-bold uppercase tracking-wider">
+              Наша хронология • Старт 28.12.2025
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-zinc-900 mt-1.5 tracking-tight">
+              Мы вместе уже:
+            </h2>
+          </div>
+          <div class="text-xs font-semibold text-zinc-500 bg-zinc-100 px-3.5 py-2 rounded-2xl">
+            И каждая секунда в кайф 🥥❤️
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+          <div class="rounded-2xl bg-zinc-900 text-white p-3.5 sm:p-5 shadow-md">
+            <div id="t-days" class="font-bubble text-2xl sm:text-5xl font-bold text-[#FF5CA8] tabular-nums">0</div>
+            <div id="t-days-label" class="text-[11px] sm:text-xs text-zinc-300 uppercase font-semibold mt-1">дней</div>
+          </div>
+          <div class="rounded-2xl bg-zinc-100 text-zinc-900 p-3.5 sm:p-5 border border-zinc-200">
+            <div id="t-hours" class="font-bubble text-2xl sm:text-5xl font-bold tabular-nums">00</div>
+            <div id="t-hours-label" class="text-[11px] sm:text-xs text-zinc-500 uppercase font-semibold mt-1">часов</div>
+          </div>
+          <div class="rounded-2xl bg-zinc-100 text-zinc-900 p-3.5 sm:p-5 border border-zinc-200">
+            <div id="t-minutes" class="font-bubble text-2xl sm:text-5xl font-bold tabular-nums">00</div>
+            <div id="t-minutes-label" class="text-[11px] sm:text-xs text-zinc-500 uppercase font-semibold mt-1">минут</div>
+          </div>
+          <div class="rounded-2xl bg-[#FF2E93] text-white p-3.5 sm:p-5 shadow-md shadow-pink-500/25">
+            <div id="t-seconds" class="font-bubble text-2xl sm:text-5xl font-bold tabular-nums">00</div>
+            <div id="t-seconds-label" class="text-[11px] sm:text-xs text-pink-100 uppercase font-semibold mt-1">секунд</div>
+          </div>
+        </div>
+
+        <!-- Весёлые счётчики пары -->
+        <div class="mt-4 grid grid-cols-3 gap-2.5 sm:gap-4 text-center">
+          <div class="rounded-2xl bg-pink-50 border border-pink-200/80 p-3">
+            <div id="stat-cod" class="font-bubble text-lg sm:text-2xl font-bold text-[#FF2E93]">0</div>
+            <div class="text-[11px] text-zinc-600 font-medium">каток в Call of Duty 🎮</div>
+          </div>
+          <div class="rounded-2xl bg-pink-50 border border-pink-200/80 p-3">
+            <div id="stat-drinks" class="font-bubble text-lg sm:text-2xl font-bold text-zinc-900">0</div>
+            <div class="text-[11px] text-zinc-600 font-medium">коктейлей смешано 🍸</div>
+          </div>
+          <div class="rounded-2xl bg-pink-50 border border-pink-200/80 p-3">
+            <div id="stat-durilka" class="font-bubble text-lg sm:text-2xl font-bold text-[#FF2E93]">0</div>
+            <div class="text-[11px] text-zinc-600 font-medium">раз «Ну ты дурилка» ❤️</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. БАРНОЕ МЕНЮ ОТ БАРМЕНА С МИЛЫМИ ЦЕНАМИ -->
+    <section id="menu-section" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-[#FF2E93] text-xs font-extrabold uppercase tracking-widest">Барная карта Ланабананы и Кокосика</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight mt-1">
+            Меню от бармена 🍸
+          </h2>
+          <p class="text-zinc-600 text-sm sm:text-base mt-1">
+            Валюта нашего бара: поцелуйчики, обнимашки, улыбки и милые задания для Ланабананы и Кокосика!
+          </p>
+        </div>
+
+        <button
+          onclick="openAddDrinkModal()"
+          class="self-start md:self-auto px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-[#FF2E93] text-white font-bold text-xs sm:text-sm transition shadow-sm"
+        >
+          + Добавить свой коктейль и цену
+        </button>
+      </div>
+
+      <!-- Фильтры категорий -->
+      <div class="flex flex-wrap gap-2" id="menuFilters">
+        <button data-cat="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FF2E93] text-white shadow-sm transition">
+          Все
+        </button>
+        <button data-cat="main" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-[#FF2E93] transition">
+          Основная коллекция
+        </button>
+        <button data-cat="sparkling" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-[#FF2E93] transition">
+          Коллекция с игристым
+        </button>
+        <button data-cat="custom" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-[#FF2E93] transition">
+          ✨ Свои спешлы
+        </button>
+      </div>
+
+      <!-- Сетка карточек напитков -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Карточки рендерятся из JS -->
+      </div>
+    </section>
+
+    <!-- 6. КОЛЕСО ВЫБОРА НАПИТКА (РУЛЕТКА БАРМЕНА) -->
+    <section id="wheel-section">
+      <div class="y2k-card rounded-[2rem] p-6 sm:p-10 border-2 border-zinc-900/10">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-[#FF2E93] text-xs font-bold uppercase tracking-wider">
+            Если глаза разбегаются
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900 mt-2 tracking-tight">
+            Рулетка бармена 🎡
+          </h2>
+          <p class="text-zinc-600 text-sm mt-1">
+            Крути колесо — оно само выберет напиток и назначит милую цену для Ланабананы и Кокосика!
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Колесо -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="relative w-full max-w-[330px] aspect-square flex items-center justify-center">
+              <!-- Указатель сверху -->
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+                <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px] border-t-zinc-900"></div>
+              </div>
+
+              <div id="wheelContainer" class="relative w-full h-full">
+                <canvas id="wheelCanvas" class="w-full h-full rounded-full shadow-xl border-4 border-zinc-900"></canvas>
+              </div>
+
+              <button
+                onclick="spinWheel()"
+                class="absolute z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-zinc-900 text-white font-bubble font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg border-4 border-white hover:bg-[#FF2E93] hover:scale-105 active:scale-95 transition flex items-center justify-center cursor-pointer"
+              >
+                КРУТИ!
+              </button>
+            </div>
+
+            <button
+              id="spinMainBtn"
+              onclick="spinWheel()"
+              class="glossy-pill-btn mt-6 px-8 py-3.5 rounded-full text-white font-bold text-sm sm:text-base"
+            >
+              🎲 Крутить колесо напитков
+            </button>
+          </div>
+
+          <!-- Результат + редактирование -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="rounded-3xl bg-pink-50/90 border-2 border-[#FF2E93]/30 p-5 sm:p-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF2E93]">Выбор рулетки</span>
+                <span id="wheelResultTag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-zinc-700 border border-zinc-200">Ждём запуск</span>
+              </div>
+              <h3 id="wheelResultTitle" class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-2">
+                Нажми «Крутить» 🍹
+              </h3>
+              <p id="wheelResultPrice" class="text-sm font-semibold text-[#FF2E93] mt-1">
+                Цена: определит фортуна ✨
+              </p>
+              <div id="wheelOrderAction" class="mt-4 hidden">
+                <button
+                  onclick="orderWheelDrink()"
+                  class="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-[#FF2E93] text-white font-bold text-xs sm:text-sm transition shadow-sm"
+                >
+                  🥂 Заказать этот напиток бармену!
+                </button>
+              </div>
+            </div>
+
+            <!-- Редактор секторов -->
+            <div class="rounded-3xl bg-zinc-50 border border-zinc-200 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-xs sm:text-sm text-zinc-900">Варианты на колесе (<span id="wheelCount">0</span>)</h4>
+                <button onclick="resetWheelItems()" class="text-xs font-semibold text-zinc-500 hover:text-[#FF2E93]">Сбросить</button>
+              </div>
+
+              <form onsubmit="addWheelItem(event)" class="flex gap-2">
+                <input
+                  id="newWheelInput"
+                  type="text"
+                  maxlength="30"
+                  placeholder="Добавить напиток в рулетку..."
+                  class="flex-1 bg-white border border-zinc-300 rounded-full px-4 py-2 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-[#FF2E93]"
+                />
+                <button type="submit" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF2E93] text-white font-bold text-sm transition">
+                  +
+                </button>
+              </form>
+
+              <div id="wheelTagsList" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                <!-- Теги -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ТАЙМЛАЙН НАШИХ МОМЕНТОВ -->
+    <section id="timeline-section" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-[#FF2E93] text-xs font-extrabold uppercase tracking-widest">Ланабанана и Кокосик • История</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-zinc-900 tracking-tight mt-1">
+            Таймлайн моментов 📸
+          </h2>
+          <p class="text-zinc-600 text-sm sm:text-base mt-1">
+            Наши любимые стикеры и фото — можешь загрузить сюда любые кадры с телефона прямо в карточки!
+          </p>
+        </div>
+
+        <button
+          onclick="openAddMomentModal()"
+          class="self-start md:self-auto px-5 py-2.5 rounded-full bg-[#FF2E93] hover:bg-zinc-900 text-white font-bold text-xs sm:text-sm transition shadow-sm"
+        >
+          + Добавить момент с фото
+        </button>
+      </div>
+
+      <div id="timelineGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Карточки таймлайна рендерятся из JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Футер -->
+  <footer class="bg-white border-t border-zinc-200 py-8 text-center">
+    <div class="max-w-5xl mx-auto px-4 space-y-2">
+      <p class="font-bold text-sm text-zinc-900">Ланабанана и Кокосик • LOVE BAR 🍌🥥❤️</p>
+      <p class="text-xs text-zinc-500">Работаем круглосуточно с 28.12.2025 • Цветочки без повода и обнимашки включены</p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+        <button onclick="openGuideModal()" class="text-[#FF2E93] hover:underline">🌐 Как открыть как сайт</button>
+        <span class="text-zinc-300">•</span>
+        <button onclick="openCloudModal()" class="text-zinc-800 hover:text-[#FF2E93]">☁️ Синхронизация и бэкап (.json)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО «КАК ОТКРЫТЬ КАК САЙТ» -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 border-2 border-zinc-900 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF2E93]">Инструкция для двоих</span>
+          <h3 class="text-xl font-bold text-zinc-900 mt-1">Как открыть это как настоящий сайт 🌐</h3>
+        </div>
+        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-zinc-700 leading-relaxed">
+        <div class="rounded-2xl bg-pink-50 border border-pink-200 p-4 space-y-1.5">
+          <div class="font-bold text-zinc-900">1. Быстрая публикация за 1 минуту — Netlify Drop</div>
+          <p>Сохрани код страницы в файл <code class="bg-white px-1.5 py-0.5 rounded border text-zinc-900 font-mono text-xs">index.html</code>, зайди на <span class="font-semibold text-[#FF2E93]">app.netlify.com/drop</span> и перетащи файл. Получишь готовую ссылку для двоих.</p>
+        </div>
+
+        <div class="rounded-2xl bg-zinc-50 border border-zinc-200 p-4 space-y-1.5">
+          <div class="font-bold text-zinc-900">2. Постоянная бесплатная ссылка — GitHub Pages</div>
+          <p>Создай репозиторий на GitHub, загрузи <code class="bg-white px-1.5 py-0.5 rounded border text-zinc-900 font-mono text-xs">index.html</code> и включи Pages в настройках ветки <code class="bg-white px-1.5 py-0.5 rounded border text-zinc-900 font-mono text-xs">main</code>.</p>
+        </div>
+
+        <div class="rounded-2xl bg-zinc-50 border border-zinc-200 p-4 space-y-1.5">
+          <div class="font-bold text-zinc-900">3. Иконка на экране телефона + облако на двоих</div>
+          <p>Открой ссылку в Safari/Chrome → <strong>«Поделиться» → «На экран „Домой“»</strong>. А чтобы чеки, напитки, букетики и моменты совпадали на двух устройствах — укажи один общий код пары в окне <strong>«Облако»</strong> или скачай бэкап <code class="bg-white px-1.5 py-0.5 rounded border text-zinc-900 font-mono text-xs">.json</code>.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeGuideModal(); openCloudModal();" class="px-4 py-2.5 rounded-full bg-zinc-900 text-white text-xs font-bold">Открыть «Облако и бэкап»</button>
+        <button onclick="closeGuideModal()" class="glossy-pill-btn px-5 py-2.5 rounded-full text-white text-xs font-bold">Понятно!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО СИНХРОНИЗАЦИИ ДЛЯ ДВОИХ И БЭКАПА (.JSON) -->
+  <div id="cloudModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 border-2 border-zinc-900 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF2E93]">Синхронизация на двоих</span>
+          <h3 class="text-xl font-bold text-zinc-900 mt-1">Облако и бэкап данных ☁️</h3>
+        </div>
+        <button onclick="closeCloudModal()" class="w-8 h-8 rounded-full bg-zinc-100 text-zinc-600 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="rounded-2xl bg-zinc-50 border border-zinc-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zinc-900">Общая комната пары</span>
+            <span id="modalCloudBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Локальный режим</span>
+          </div>
+          <p class="text-xs text-zinc-600">
+            Введите одинаковый ключ комнаты на обоих телефонах/браузерах (например, <code class="font-mono font-bold text-zinc-800">lanabanana-kokosik-2025</code>). Если подключена облачная база окружения — данные синхронизируются в реальном времени; если нет — надёжно сохраняются локально.
+          </p>
+          <div class="flex gap-2">
+            <input
+              id="coupleRoomInput"
+              type="text"
+              placeholder="Ключ комнаты пары..."
+              class="flex-1 bg-white border border-zinc-300 rounded-full px-4 py-2 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-[#FF2E93]"
+            />
+            <button onclick="applyCoupleRoom()" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF2E93] text-white text-xs font-bold transition">
+              Подключить
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-pink-50/70 border border-pink-200 p-4 space-y-2.5">
+          <div class="font-bold text-zinc-900">Резервная копия (.json)</div>
+          <p class="text-xs text-zinc-600">
+            Сохраните файл со всеми чеками, напитками, счётчиком букетов и моментами — или загрузите его на другом устройстве.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="exportBackupJson()" class="glossy-pill-btn px-4 py-2 rounded-full text-white text-xs font-bold">
+              ⬇️ Скачать бэкап (.json)
+            </button>
+            <label class="cursor-pointer px-4 py-2 rounded-full bg-white border border-zinc-300 hover:border-[#FF2E93] text-zinc-900 text-xs font-bold transition">
+              ⬆️ Загрузить бэкап (.json)
+              <input type="file" accept="application/json,.json" class="hidden" onchange="importBackupJson(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ЗАКАЗА БАРМЕНУ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_ROOM_ID = 'lanabanana-kokosik-2025';
+    let coupleRoomId = localStorage.getItem('lanabananaKokosikRoom') || DEFAULT_ROOM_ID;
+    let firestoreDb = null;
+    let firestoreAuth = null;
+    let isCloudReady = false;
+    let unsubscribeRoom = null;
+    let suppressRemoteWrite = false;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'lanabanana-kokosik-bar';
+
+    function setCloudStatus(connected, text) {
+      const dot = document.getElementById('cloudStatusDot');
+      const label = document.getElementById('cloudStatusLabel');
+      const badge = document.getElementById('modalCloudBadge');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-amber-400'}`;
+      if (label) label.textContent = text || (connected ? 'Онлайн' : 'Локально');
+      if (badge) {
+        badge.textContent = connected ? `Синхронизировано (${coupleRoomId})` : `Локально + ключ: ${coupleRoomId}`;
+        badge.className = connected
+          ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+          : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      }
+    }
+
+    function getSharedDocRef() {
+      if (!firestoreDb || !isCloudReady) return null;
+      const safeRoom = (coupleRoomId || DEFAULT_ROOM_ID).replace(/[^a-zA-Z0-9_-]/g, '_') || DEFAULT_ROOM_ID;
+      return doc(firestoreDb, 'artifacts', appId, 'public', 'data', `couple_lounge_${safeRoom}`);
+    }
+
+    function collectStateSnapshot() {
+      return {
+        bouquets: window.bouquets ?? 19,
+        menuItems: window.menuItems ?? [],
+        wheelItems: window.wheelItems ?? [],
+        ordersHistory: window.ordersHistory ?? [],
+        customMoments: window.customMoments ?? [],
+        savedPhotos: window.savedPhotos ?? {},
+        updatedAt: Date.now()
+      };
+    }
+
+    function applyRemoteStateSnapshot(data) {
+      if (!data) return;
+      suppressRemoteWrite = true;
+      try {
+        if (typeof data.bouquets === 'number') {
+          window.bouquets = data.bouquets;
+          localStorage.setItem('kokosinkaBouquets', String(data.bouquets));
+          const bEl = document.getElementById('bouquetCount');
+          if (bEl) bEl.textContent = data.bouquets;
+        }
+        if (Array.isArray(data.menuItems) && data.menuItems.length) {
+          window.menuItems = window.normalizeMenuItems ? window.normalizeMenuItems(data.menuItems) : data.menuItems;
+          localStorage.setItem('lanabananaKokosikMenu', JSON.stringify(window.menuItems));
+          if (typeof window.renderMenu === 'function') window.renderMenu();
+        }
+        if (Array.isArray(data.wheelItems) && data.wheelItems.length >= 2) {
+          window.wheelItems = window.normalizeWheelItems ? window.normalizeWheelItems(data.wheelItems) : data.wheelItems;
+          localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+          if (typeof window.renderWheelTags === 'function') window.renderWheelTags();
+          if (typeof window.drawWheel === 'function') window.drawWheel();
+        }
+        if (Array.isArray(data.ordersHistory)) {
+          window.ordersHistory = data.ordersHistory;
+          localStorage.setItem('y2kBarOrders', JSON.stringify(data.ordersHistory));
+          if (typeof window.updateOrdersUI === 'function') window.updateOrdersUI();
+        }
+        if (Array.isArray(data.customMoments)) {
+          window.customMoments = data.customMoments;
+          try { localStorage.setItem('y2kCustomMoments', JSON.stringify(data.customMoments)); } catch (e) {}
+        }
+        if (data.savedPhotos && typeof data.savedPhotos === 'object') {
+          window.savedPhotos = data.savedPhotos;
+          try { localStorage.setItem('y2kMomentPhotos', JSON.stringify(data.savedPhotos)); } catch (e) {}
+        }
+        if (typeof window.renderTimeline === 'function') window.renderTimeline();
+      } finally {
+        setTimeout(() => { suppressRemoteWrite = false; }, 120);
+      }
+    }
+
+    async function syncStateToCloud() {
+      if (suppressRemoteWrite) return;
+      const docRef = getSharedDocRef();
+      if (!docRef) return;
+      try {
+        await setDoc(docRef, collectStateSnapshot(), { merge: true });
+      } catch (err) {
+        console.warn('Cloud sync skipped:', err);
+      }
+    }
+
+    function subscribeToCoupleRoom() {
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+      const docRef = getSharedDocRef();
+      if (!docRef) {
+        setCloudStatus(false, 'Локально');
+        return;
+      }
+      setCloudStatus(true, 'Онлайн');
+      unsubscribeRoom = onSnapshot(
+        docRef,
+        (snap) => {
+          if (snap.exists()) {
+            applyRemoteStateSnapshot(snap.data());
+          } else {
+            setDoc(docRef, collectStateSnapshot(), { merge: true }).catch(() => {});
+          }
+        },
+        () => {
+          setCloudStatus(false, 'Локально');
+        }
+      );
+    }
+
+    window.applyCoupleRoom = function() {
+      const inp = document.getElementById('coupleRoomInput');
+      const val = (inp && inp.value.trim()) || DEFAULT_ROOM_ID;
+      coupleRoomId = val;
+      localStorage.setItem('lanabananaKokosikRoom', coupleRoomId);
+      subscribeToCoupleRoom();
+      syncStateToCloud();
+      if (typeof window.showToast === 'function') {
+        window.showToast({ time: 'Облако', title: `Комната: ${coupleRoomId}`, price: 'Настройки сохранены ☁️' });
+      }
+    };
+
+    window.exportBackupJson = function() {
+      const payload = {
+        app: 'Ланабанана и Кокосик • LOVE BAR',
+        exportedAt: new Date().toISOString(),
+        roomId: coupleRoomId,
+        data: collectStateSnapshot()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lanabanana-kokosik-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (typeof window.showToast === 'function') {
+        window.showToast({ time: 'Бэкап', title: 'Файл .json сохранён!', price: 'Все данные на месте 💾' });
+      }
+    };
+
+    window.importBackupJson = function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const snapshot = parsed.data || parsed;
+          applyRemoteStateSnapshot(snapshot);
+          syncStateToCloud();
+          if (typeof window.showToast === 'function') {
+            window.showToast({ time: 'Готово', title: 'Бэкап загружен!', price: 'Данные восстановлены ✨' });
+          }
+        } catch (err) {
+          if (typeof window.showToast === 'function') {
+            window.showToast({ time: 'Ошибка', title: 'Неверный формат .json', price: 'Проверьте файл бэкапа' });
+          }
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const roomInput = document.getElementById('coupleRoomInput');
+      if (roomInput) roomInput.value = coupleRoomId;
+      setCloudStatus(false, 'Локально');
+
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          const app = initializeApp(firebaseConfig);
+          firestoreAuth = getAuth(app);
+          firestoreDb = getFirestore(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(firestoreAuth, __initial_auth_token);
+          } else {
+            await signInAnonymously(firestoreAuth);
+          }
+          isCloudReady = true;
+          subscribeToCoupleRoom();
+        }
+      } catch (err) {
+        isCloudReady = false;
+        setCloudStatus(false, 'Локально');
+      }
+    });
+
+    window.triggerCloudSync = syncStateToCloud;
+  </script>
+
+  <script>
+    // ==========================================
+    // 4. БАРНОЕ МЕНЮ С МИЛЫМИ ЦЕНАМИ (MIDNIGHT НОВОГОДНИЙ КОКТЕЙЛЬНЫЙ БАР)
+    // ==========================================
+    const MIDNIGHT_VERSION = 'midnight_v1';
+
+    const defaultMenu = [
+      {
+        id: 'midnight-ruby-kiss',
+        title: 'RUBY KISS',
+        category: 'main',
+        collectionLabel: 'Основная коллекция',
+        price: '1 сладкий поцелуйчик 💋',
+        ingredients: 'джин, клюквенный морс, лимонный сок, сахарный сироп',
+        desc: 'Состав: джин, клюквенный морс, лимонный сок, сахарный сироп.',
+        tag: 'Основная коллекция'
+      },
+      {
+        id: 'midnight-golden-passion',
+        title: 'GOLDEN PASSION',
+        category: 'main',
+        collectionLabel: 'Основная коллекция',
+        price: 'Самая искренняя улыбка 😊',
+        ingredients: 'джин, манговый сок, апельсиновый сок, лимонный сок',
+        desc: 'Состав: джин, манговый сок, апельсиновый сок, лимонный сок.',
+        tag: 'Основная коллекция'
+      },
+      {
+        id: 'midnight-red-flame',
+        title: 'RED FLAME',
+        category: 'main',
+        collectionLabel: 'Основная коллекция',
+        price: '2 крепких обнимашки 🤗',
+        ingredients: 'водка, томатный сок, лимонный сок, табаско, вустерский сок, соль, перец',
+        desc: 'Состав: водка, томатный сок, лимонный сок, табаско, вустерский сок, соль, перец.',
+        tag: 'Основная коллекция'
+      },
+      {
+        id: 'midnight-velvet-snow',
+        title: 'VELVET SNOW',
+        category: 'main',
+        collectionLabel: 'Основная коллекция',
+        price: 'Поцелуй в носик + комплимент ✨',
+        ingredients: 'джин, ананасовый сок, кокосовое молоко, сливки, ваниль',
+        desc: 'Состав: джин, ананасовый сок, кокосовое молоко, сливки, ваниль.',
+        tag: 'Основная коллекция'
+      },
+      {
+        id: 'midnight-midnight-berry',
+        title: 'MIDNIGHT BERRY',
+        category: 'main',
+        collectionLabel: 'Основная коллекция',
+        price: 'Сказать «Люблю Ланабанану» 3 раза 🍌❤️',
+        ingredients: 'джин, вишнёвый сок, малина, лимонный сок, сахарный сироп',
+        desc: 'Состав: джин, вишнёвый сок, малина, лимонный сок, сахарный сироп.',
+        tag: 'Основная коллекция'
+      },
+      {
+        id: 'midnight-ruby-spark',
+        title: 'RUBY SPARK',
+        category: 'sparkling',
+        collectionLabel: 'Коллекция с игристым',
+        price: 'Обнимашки 30 секунд без перерыва 🥂🤗',
+        ingredients: 'игристое brut, клюквенный морс, джин, лимонный сок',
+        desc: 'Состав: игристое brut, клюквенный морс, джин, лимонный сок.',
+        tag: 'Коллекция с игристым'
+      },
+      {
+        id: 'midnight-golden-bubbles',
+        title: 'GOLDEN BUBBLES',
+        category: 'sparkling',
+        collectionLabel: 'Коллекция с игристым',
+        price: 'Улыбка на все 100% + поцелуйчик ✨💋',
+        ingredients: 'игристое brut, апельсиновый сок, джин',
+        desc: 'Состав: игристое brut, апельсиновый сок, джин.',
+        tag: 'Коллекция с игристым'
+      },
+      {
+        id: 'midnight-midnight-royale',
+        title: 'MIDNIGHT ROYALE',
+        category: 'sparkling',
+        collectionLabel: 'Коллекция с игристым',
+        price: 'Королевский поцелуй + цветочек без повода 🌷👑',
+        ingredients: 'игристое brut, вишнёвый сок, джин, сахарный сироп, малина',
+        desc: 'Состав: игристое brut, вишнёвый сок, джин, сахарный сироп, малина.',
+        tag: 'Коллекция с игристым'
+      }
+    ];
+
+    const defaultWheelItems = [
+      'RUBY KISS',
+      'GOLDEN PASSION',
+      'RED FLAME',
+      'VELVET SNOW',
+      'MIDNIGHT BERRY',
+      'RUBY SPARK',
+      'GOLDEN BUBBLES',
+      'MIDNIGHT ROYALE'
+    ];
+
+    function normalizeMenuItems(list) {
+      if (!Array.isArray(list) || !list.length) return defaultMenu.map(d => ({ ...d }));
+      const midnightTitles = new Set(defaultMenu.map(d => d.title));
+      const byTitle = new Map(list.map(item => [String(item.title || '').trim().toUpperCase(), item]));
+      const migratedMidnight = defaultMenu.map(base => {
+        const saved = byTitle.get(base.title);
+        return {
+          ...base,
+          price: saved && saved.price ? saved.price : base.price
+        };
+      });
+      const extraCustom = list
+        .filter(item => !midnightTitles.has(String(item.title || '').trim().toUpperCase()))
+        .map(item => ({
+          ...item,
+          category: item.category === 'sparkling' ? 'sparkling' : (item.category === 'main' ? 'main' : 'custom'),
+          tag: item.tag || (item.category === 'sparkling' ? 'Коллекция с игристым' : 'Свой спешл')
+        }));
+      return [...migratedMidnight, ...extraCustom];
+    }
+
+    function normalizeWheelItems(list) {
+      const migratedFlag = localStorage.getItem('midnightWheelMigrated') === MIDNIGHT_VERSION;
+      if (!migratedFlag) {
+        const customEntries = Array.isArray(list)
+          ? list.filter(item => !defaultWheelItems.includes(String(item).trim().toUpperCase()))
+          : [];
+        return [...defaultWheelItems, ...customEntries];
+      }
+      if (!Array.isArray(list) || list.length < 2) return [...defaultWheelItems];
+      return list;
+    }
+
+    const storedMenuRaw = JSON.parse(localStorage.getItem('lanabananaKokosikMenu') || 'null');
+    window.menuItems = normalizeMenuItems(storedMenuRaw);
+    localStorage.setItem('lanabananaKokosikMenu', JSON.stringify(window.menuItems));
+
+    let currentCat = 'all';
+    let currentOrderItem = null;
+    window.ordersHistory = JSON.parse(localStorage.getItem('y2kBarOrders')) || [];
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const items = currentCat === 'all' ? window.menuItems : window.menuItems.filter(i => i.category === currentCat);
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white border border-zinc-200 p-8 text-center space-y-2">
+            <div class="text-2xl">🍸</div>
+            <div class="font-bold text-sm text-zinc-900">В этом разделе пока пусто</div>
+            <p class="text-xs text-zinc-500">Нажми «+ Добавить свой коктейль и цену», чтобы создать авторский напиток.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const ingredientsLine = item.ingredients
+          ? `<p class="text-xs sm:text-sm text-zinc-700 mt-2 leading-relaxed"><span class="font-semibold text-zinc-900">Состав:</span> ${item.ingredients}</p>`
+          : `<p class="text-xs sm:text-sm text-zinc-600 mt-2 leading-relaxed">${item.desc || ''}</p>`;
+
+        return `
+          <div class="y2k-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-pink-100 text-[#FF2E93]">
+                  ${item.tag || 'MIDNIGHT BAR'}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-zinc-900 tracking-wide">${item.title}</h3>
+              ${ingredientsLine}
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-zinc-100 space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs bg-zinc-50 px-3 py-2 rounded-xl border border-zinc-200/80">
+                <span class="text-zinc-500 font-medium shrink-0">Цена:</span>
+                <span class="font-bold text-[#FF2E93] text-right">${item.price}</span>
+              </div>
+              <button
+                onclick="openOrderModal('${String(item.title).replace(/'/g, "\\'")}', '${String(item.price).replace(/'/g, "\\'")}')"
+                class="w-full py-2.5 rounded-full bg-zinc-900 hover:bg-[#FF2E93] text-white font-bold text-xs sm:text-sm transition shadow-sm"
+              >
+                Заказать бармену 🍸
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('menuFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-[#FF2E93]', 'text-white', 'font-bold', 'shadow-sm');
+        b.classList.add('bg-white', 'text-zinc-700', 'font-semibold', 'border', 'border-zinc-200');
+      });
+      btn.classList.remove('bg-white', 'text-zinc-700', 'font-semibold', 'border', 'border-zinc-200');
+      btn.classList.add('bg-[#FF2E93]', 'text-white', 'font-bold', 'shadow-sm');
+
+      renderMenu();
+    });
+
+    function openOrderModal(title, price) {
+      currentOrderItem = { title, price };
+      document.getElementById('modalDrinkName').textContent = title;
+      document.getElementById('modalDrinkPrice').textContent = `Цена: ${price}`;
+      document.getElementById('orderCommentInput').value = '';
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function appendOrderTag(tag) {
+      const input = document.getElementById('orderCommentInput');
+      input.value = input.value ? `${input.value}, ${tag}` : tag;
+    }
+
+    function confirmOrder() {
+      if (!currentOrderItem) return;
+      const comment = document.getElementById('orderCommentInput').value.trim() || 'Стандартная подача с любовью';
+      const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+      const order = {
+        id: Date.now(),
+        title: currentOrderItem.title,
+        price: currentOrderItem.price,
+        comment,
+        time
+      };
+
+      window.ordersHistory.unshift(order);
+      localStorage.setItem('y2kBarOrders', JSON.stringify(window.ordersHistory));
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      updateOrdersUI();
+      closeOrderModal();
+      showToast(order);
+      playChime();
+    }
+
+    let toastTimer = null;
+    function showToast(order) {
+      const toast = document.getElementById('receiptToast');
+      document.getElementById('toastTime').textContent = order.time;
+      document.getElementById('toastDrink').textContent = order.title;
+      document.getElementById('toastPrice').textContent = `Оплата: ${order.price}`;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4500);
+    }
+
+    function updateOrdersUI() {
+      document.getElementById('ordersBadge').textContent = window.ordersHistory.length;
+      const list = document.getElementById('ordersList');
+      if (window.ordersHistory.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-zinc-400 text-sm">Пока нет заказов. Выбери коктейль из меню! 🍸</div>`;
+        return;
+      }
+      list.innerHTML = window.ordersHistory.map((o, i) => `
+        <div class="rounded-2xl bg-zinc-50 border border-zinc-200 p-3.5">
+          <div class="flex justify-between text-xs font-bold text-[#FF2E93]">
+            <span>Чек #${window.ordersHistory.length - i}</span>
+            <span>${o.time}</span>
+          </div>
+          <div class="font-bold text-sm text-zinc-900 mt-0.5">${o.title}</div>
+          <div class="text-xs font-semibold text-zinc-700 mt-0.5">Цена: ${o.price}</div>
+          <div class="text-xs text-zinc-500 mt-1">💬 ${o.comment}</div>
+        </div>
+      `).join('');
+    }
+
+    function openOrdersDrawer() {
+      updateOrdersUI();
+      const d = document.getElementById('ordersDrawer');
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+    }
+
+    function closeOrdersDrawer() {
+      const d = document.getElementById('ordersDrawer');
+      d.classList.add('hidden');
+      d.classList.remove('flex');
+    }
+
+    function clearOrders() {
+      window.ordersHistory = [];
+      localStorage.setItem('y2kBarOrders', JSON.stringify(window.ordersHistory));
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      updateOrdersUI();
+    }
+
+    function copyAllOrders() {
+      if (!window.ordersHistory.length) return;
+      const text = '🧾 Заказы бармену:\n' + window.ordersHistory.map(o => `• [${o.time}] ${o.title} — Оплата: ${o.price} (${o.comment})`).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast({ time: 'Готово', title: 'Чеки скопированы!', price: 'Можно отправить бармену 💌' });
+    }
+
+    function openAddDrinkModal() {
+      const m = document.getElementById('addDrinkModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAddDrinkModal() {
+      const m = document.getElementById('addDrinkModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitNewDrink(e) {
+      e.preventDefault();
+      const title = document.getElementById('newDrinkTitle').value.trim();
+      const category = document.getElementById('newDrinkCat').value;
+      const price = document.getElementById('newDrinkPrice').value.trim();
+      const desc = document.getElementById('newDrinkDesc').value.trim();
+      const alsoWheel = document.getElementById('newDrinkAlsoWheel').checked;
+
+      if (!title || !price || !desc) return;
+
+      const tagMap = {
+        main: 'Основная коллекция',
+        sparkling: 'Коллекция с игристым',
+        custom: 'Свой спешл'
+      };
+
+      window.menuItems.push({
+        id: 'custom-' + Date.now(),
+        title,
+        category,
+        price,
+        ingredients: desc,
+        desc: `Состав: ${desc}.`,
+        tag: tagMap[category] || 'Свой спешл'
+      });
+      localStorage.setItem('lanabananaKokosikMenu', JSON.stringify(window.menuItems));
+      renderMenu();
+
+      if (alsoWheel && !window.wheelItems.includes(title)) {
+        window.wheelItems.push(title);
+        localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+        localStorage.setItem('midnightWheelMigrated', MIDNIGHT_VERSION);
+        renderWheelTags();
+        drawWheel();
+      }
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+
+      e.target.reset();
+      closeAddDrinkModal();
+      playChime();
+    }
+
+    // ==========================================
+    // 5. РУЛЕТКА БАРМЕНА (CANVAS)
+    // ==========================================
+    const cutePrices = [
+      '1 сладкий поцелуйчик 💋',
+      '2 крепких обнимашки 🤗',
+      'Самая искренняя улыбка 😊',
+      'Поцелуй в носик + комплимент ✨',
+      'Сказать «Люблю Ланабанану» 3 раза 🍌',
+      'Обнимашки 30 секунд без перерыва ❤️'
+    ];
+
+    const wheelColors = ['#FF2E93', '#18181B', '#FF7AB8', '#3F3F46', '#FF5CA8', '#27272A', '#F43F5E', '#52525B'];
+    const storedWheelRaw = JSON.parse(localStorage.getItem('lanabananaKokosikWheel') || 'null');
+    window.wheelItems = normalizeWheelItems(storedWheelRaw);
+    localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+    localStorage.setItem('midnightWheelMigrated', MIDNIGHT_VERSION);
+
+    let currentAngle = 0;
+    let spinning = false;
+    let wonDrink = null;
+    let wonPrice = null;
+
+    function renderWheelTags() {
+      document.getElementById('wheelCount').textContent = window.wheelItems.length;
+      document.getElementById('wheelTagsList').innerHTML = window.wheelItems.map((item, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-800">
+          <span>${item}</span>
+          ${window.wheelItems.length > 2 ? `<button onclick="removeWheelItem(${idx})" class="text-zinc-400 hover:text-[#FF2E93] font-bold">×</button>` : ''}
+        </span>
+      `).join('');
+    }
+
+    function addWheelItem(e) {
+      e.preventDefault();
+      const inp = document.getElementById('newWheelInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      window.wheelItems.push(val);
+      inp.value = '';
+      localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+      localStorage.setItem('midnightWheelMigrated', MIDNIGHT_VERSION);
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      renderWheelTags();
+      drawWheel();
+    }
+
+    function removeWheelItem(idx) {
+      if (window.wheelItems.length <= 2) return;
+      window.wheelItems.splice(idx, 1);
+      localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+      localStorage.setItem('midnightWheelMigrated', MIDNIGHT_VERSION);
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      renderWheelTags();
+      drawWheel();
+    }
+
+    function resetWheelItems() {
+      window.wheelItems = [...defaultWheelItems];
+      localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+      localStorage.setItem('midnightWheelMigrated', MIDNIGHT_VERSION);
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      renderWheelTags();
+      drawWheel();
+    }
+
+    function removeWheelItem(idx) {
+      if (window.wheelItems.length <= 2) return;
+      window.wheelItems.splice(idx, 1);
+      localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      renderWheelTags();
+      drawWheel();
+    }
+
+    function resetWheelItems() {
+      window.wheelItems = [...defaultWheelItems];
+      localStorage.setItem('lanabananaKokosikWheel', JSON.stringify(window.wheelItems));
+      if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+      renderWheelTags();
+      drawWheel();
+    }
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheelCanvas');
+      const box = document.getElementById('wheelContainer');
+      if (!canvas || !box) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const size = box.clientWidth || 300;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const center = size / 2;
+      const radius = center - 2;
+      const count = window.wheelItems.length;
+      const arc = (2 * Math.PI) / count;
+
+      ctx.clearRect(0, 0, size, size);
+
+      for (let i = 0; i < count; i++) {
+        const start = currentAngle + i * arc;
+        const end = start + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = wheelColors[i % wheelColors.length];
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 ${size < 290 ? '10px' : '12px'} Inter, sans-serif`;
+
+        let label = window.wheelItems[i];
+        if (label.length > 17) label = label.slice(0, 16) + '…';
+        ctx.fillText(label, radius - 14, 4);
+        ctx.restore();
+      }
+    }
+
+    function spinWheel() {
+      if (spinning || !window.wheelItems.length) return;
+      spinning = true;
+
+      document.getElementById('wheelResultTag').textContent = 'Крутится...';
+      document.getElementById('wheelResultTitle').textContent = 'Выбираем коктейль... 🎲';
+      document.getElementById('wheelOrderAction').classList.add('hidden');
+
+      const extraSpins = 5 + Math.random() * 4;
+      const targetAngle = currentAngle + extraSpins * 2 * Math.PI;
+      const duration = 3800;
+      const startTime = performance.now();
+      const startAngle = currentAngle;
+      const count = window.wheelItems.length;
+      const arc = (2 * Math.PI) / count;
+      let lastIdx = -1;
+
+      function step(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - p, 4);
+        currentAngle = startAngle + (targetAngle - startAngle) * ease;
+        drawWheel();
+
+        const ptr = (1.5 * Math.PI - (currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        const idx = Math.floor(ptr / arc) % count;
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          playNote(p > 0.7 ? 'E5' : 'C5');
+        }
+
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          spinning = false;
+          wonDrink = window.wheelItems[idx];
+          const foundInMenu = window.menuItems.find(m => m.title === wonDrink);
+          wonPrice = foundInMenu ? foundInMenu.price : cutePrices[Math.floor(Math.random() * cutePrices.length)];
+
+          document.getElementById('wheelResultTag').textContent = 'Выпало!';
+          document.getElementById('wheelResultTitle').textContent = wonDrink;
+          document.getElementById('wheelResultPrice').textContent = `Цена: ${wonPrice}`;
+          document.getElementById('wheelOrderAction').classList.remove('hidden');
+
+          playChime();
+          launchConfetti();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function orderWheelDrink() {
+      if (!wonDrink) return;
+      openOrderModal(wonDrink, wonPrice || '1 поцелуйчик 💋');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 80,
+        size: 6 + Math.random() * 6,
+        color: ['#FF2E93', '#FF7AB8', '#18181B', '#F43F5E', '#FBBF24'][Math.floor(Math.random() * 5)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * 360
+      }));
+
+      let f = 0;
+      function anim() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 5;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        f++;
+        if (f < 160) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(anim);
+    }
+
+    // ==========================================
+    // 6. ТАЙМЛАЙН НАШИХ МОМЕНТОВ (С ЗАГРУЗКОЙ ФОТО В КАРТОЧКУ)
+    // ==========================================
+    const defaultMoments = [
+      {
+        id: 'm1',
+        tag: 'Фирменный стикер ❤️',
+        title: '«Ну ты дурилка ❤️»',
+        text: 'Главная фраза Ланабананы и Кокосика, после которой невозможно не засмеяться.',
+        image: 'GEM_PHOTO_1253A6BB-0E33-42C7-9FE8-7514BEF5E04E_L0_001_7DE4099F-CA82-4A23-9119-E95261FFCB28_Photoroom_20261116_151439.png',
+        emojiFallback: '🍌❤️🥥'
+      },
+      {
+        id: 'm2',
+        tag: 'Ланабанана и Кокосик 🍌🥥',
+        title: 'Самый любимый контакт ❤️',
+        text: 'Когда на экране телефона появляется это имя — день сразу становится теплее и ярче.',
+        image: 'GEM_PHOTO_F166E1C9-8379-4016-8136-80B633461699_L0_001_D5C0FFD1-5A92-4050-B7A5-F3D8B72247DF_IMG_6961.png',
+        cropTop: true,
+        emojiFallback: '🍌🥥❤️📱'
+      },
+      {
+        id: 'm3',
+        tag: 'Прогулка по Неве 🚤',
+        title: 'Закат на воде и красные пледы',
+        text: 'Ветер с Невы, Петропавловка на фоне, красные пледы и наши самые смешные рожицы на память.',
+        image: 'GEM_PHOTO_E13C9C32-BCC2-4E61-B8F6-3BBE3D1EFC2A_L0_001_20AE48BA-E7FE-4D55-9B70-A19B19BF127A_IMG_5205.heic',
+        emojiFallback: '🚤🌅🧣'
+      },
+      {
+        id: 'm4',
+        tag: 'Солнечный день ☀️',
+        title: 'Дурачества под голубым небом',
+        text: 'Ни одной скучной фотографии без языка и хорошего настроения — золотое правило Ланабананы и Кокосика.',
+        image: 'GEM_PHOTO_E3C8A479-16C9-4E49-976B-EACA8F1E225E_L0_001_744ABA67-4460-4A10-9F37-F73BA6B4FB82_IMG_4648.heic',
+        emojiFallback: '☀️😜📸'
+      }
+    ];
+
+    window.savedPhotos = JSON.parse(localStorage.getItem('y2kMomentPhotos')) || {};
+    window.customMoments = JSON.parse(localStorage.getItem('y2kCustomMoments')) || [];
+
+    function renderTimeline() {
+      const grid = document.getElementById('timelineGrid');
+      const all = [...defaultMoments, ...window.customMoments];
+
+      grid.innerHTML = all.map(m => {
+        const imgSrc = window.savedPhotos[m.id] || m.image;
+        return `
+          <div class="y2k-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="relative h-64 bg-gradient-to-br from-pink-100 via-zinc-100 to-pink-50 overflow-hidden flex items-center justify-center group">
+              <img
+                src="${imgSrc}"
+                alt="${m.title}"
+                class="w-full h-full ${m.cropTop ? 'object-cover object-top scale-125' : 'object-cover'}"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Аккуратная стильная заглушка с кнопкой подгрузки фото с телефона -->
+              <div class="hidden text-center p-6 space-y-2">
+                <div class="text-4xl">${m.emojiFallback || '📸❤️'}</div>
+                <div class="font-bold text-sm text-zinc-800">${m.title}</div>
+                <label class="inline-block cursor-pointer px-3.5 py-1.5 rounded-full bg-white border border-zinc-300 text-xs font-bold text-[#FF2E93] hover:bg-[#FF2E93] hover:text-white transition shadow-sm">
+                  📎 Вставить фото с телефона
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadMomentPhoto(event, '${m.id}')" />
+                </label>
+              </div>
+
+              <!-- Кнопка быстрой замены фото поверх карточки -->
+              <label title="Заменить фото" class="cursor-pointer absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#FF2E93] text-zinc-900 hover:text-white text-xs font-bold shadow-md transition">
+                📷 Фото
+                <input type="file" accept="image/*" class="hidden" onchange="uploadMomentPhoto(event, '${m.id}')" />
+              </label>
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-[#FF2E93] text-xs font-bold mb-2">
+                  ${m.tag}
+                </span>
+                <h3 class="text-xl font-bold text-zinc-900">${m.title}</h3>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">${m.text}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function uploadMomentPhoto(e, id) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        window.savedPhotos[id] = ev.target.result;
+        try {
+          localStorage.setItem('y2kMomentPhotos', JSON.stringify(window.savedPhotos));
+        } catch (err) {}
+        if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+        renderTimeline();
+        playChime();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openAddMomentModal() {
+      const m = document.getElementById('addMomentModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAddMomentModal() {
+      const m = document.getElementById('addMomentModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitNewMoment(e) {
+      e.preventDefault();
+      const title = document.getElementById('newMomentTitle').value.trim();
+      const tag = document.getElementById('newMomentDate').value.trim() || 'Наш день ✨';
+      const text = document.getElementById('newMomentText').value.trim();
+      const fileInput = document.getElementById('newMomentFile');
+
+      if (!title || !text) return;
+
+      const id = 'custom_' + Date.now();
+      const finishSave = (imgData) => {
+        if (imgData) {
+          window.savedPhotos[id] = imgData;
+          try { localStorage.setItem('y2kMomentPhotos', JSON.stringify(window.savedPhotos)); } catch (err) {}
+        }
+        window.customMoments.push({ id, tag, title, text, image: '', emojiFallback: '💐❤️' });
+        try { localStorage.setItem('y2kCustomMoments', JSON.stringify(window.customMoments)); } catch (err) {}
+        if (typeof window.triggerCloudSync === 'function') window.triggerCloudSync();
+        renderTimeline();
+        e.target.reset();
+        closeAddMomentModal();
+        playChime();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => finishSave(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finishSave(null);
+      }
+    }
+
+    function openGuideModal() {
+      const m = document.getElementById('guideModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeGuideModal() {
+      const m = document.getElementById('guideModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openCloudModal() {
+      const m = document.getElementById('cloudModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCloudModal() {
+      const m = document.getElementById('cloudModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    window.renderMenu = renderMenu;
+    window.updateOrdersUI = updateOrdersUI;
+    window.renderWheelTags = renderWheelTags;
+    window.drawWheel = drawWheel;
+    window.renderTimeline = renderTimeline;
+    window.showToast = showToast;
+    window.normalizeMenuItems = normalizeMenuItems;
+    window.normalizeWheelItems = normalizeWheelItems;
+
+    // Инициализация
+    window.addEventListener('load', () => {
+      renderMenu();
+      updateOrdersUI();
+      renderWheelTags();
+      drawWheel();
+      renderTimeline();
+    });
+
+    window.addEventListener('resize', drawWheel);
+  </script>
+</body>
+</html>
