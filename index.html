@@ -710,39 +710,13 @@
       margin: 4px 0;
     }
 
-    /* Блок мемов с реальными картинками котов и стикерами */
+    /* Чистый блок мемов и стикеров без рамки-заглушки */
     .meme-line-box {
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: var(--shadow-card);
-    }
-
-    .meme-stage {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      align-items: center;
-      margin: 10px 0 12px;
-    }
-
-    .meme-photo-frame {
-      background: var(--paper-warm);
-      border: 1.5px solid var(--ink-dark);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      max-width: 320px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .meme-photo-frame img {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
     }
 
     .meme-quote {
@@ -755,7 +729,7 @@
       border: 1px solid var(--border-ink);
       border-radius: var(--radius-md);
       padding: 14px 16px;
-      margin-bottom: 10px;
+      margin: 8px 0 12px;
     }
 
     .sticker-strip {
@@ -1080,13 +1054,13 @@
           <h1 class="hero-display">Ланабанана &amp; Кокосик</h1>
           <div class="hero-cod-sub">Контракт выполнен: без перестрелок и дропа лута — только поцелуи, игристое и респавн у бара 🎯</div>
           <p class="hero-lead">
-            Уютный бар для двоих: коктейли, рулетка, мемы с котами, стикеры и мини-игра на скорость.
+            Уютный бар для двоих: коктейли, рулетка, мемы, стикеры и мини-игра на скорость.
           </p>
 
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary" id="scrollMenuBtn">Меню 🍸</button>
             <button type="button" class="btn btn-paper" id="scrollRouletteBtn">Рулетка 🎡</button>
-            <button type="button" class="btn btn-paper" id="scrollPranksBtn">Мемы и коты 🐱</button>
+            <button type="button" class="btn btn-paper" id="scrollPranksBtn">Мемы и стикеры ✨</button>
             <button type="button" class="btn btn-paper" id="scrollGameBtn">Мини-игра 🎮</button>
             <button type="button" class="btn btn-pine" id="grinchModeBtn">Вредный режим 🎄</button>
           </div>
@@ -1201,28 +1175,21 @@
         </div>
       </section>
 
-      <div class="clean-divider">✦ МЕМЫ С КОТАМИ И СТИКЕРЫ ✦</div>
+      <div class="clean-divider">✦ МЕМЫ И СТИКЕРЫ ✦</div>
 
-      <!-- Блок мемов с картинками котов и стикерами -->
+      <!-- Блок мемов и стикеров без рамки-заглушки -->
       <section class="block-section" id="pranksSection">
         <div class="section-head">
-          <span class="section-kicker-light">Коты в деле</span>
+          <span class="section-kicker-light">Короткие приколы и стикеры</span>
           <h2 class="section-title-light">Мемы и стикеры</h2>
         </div>
 
         <div class="meme-line-box">
-          <div class="card-kicker" id="memeCategoryLabel">Кот #1</div>
-          <div class="meme-stage">
-            <div class="meme-photo-frame">
-              <img id="memeImageEl" src="./IMG_8072.jpeg" alt="На носу уже новый год" />
-            </div>
-            <div>
-              <div class="meme-quote" id="memeQuoteText">На носу уже новый год</div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-primary btn-sm" id="nextMemeBtn">Следующий кот 🐱</button>
-                <button type="button" class="btn btn-paper btn-sm" id="copyMemeBtn">Скопировать фразу 📋</button>
-              </div>
-            </div>
+          <div class="card-kicker" id="memeCategoryLabel">Мем дня • IMG_8072.jpeg</div>
+          <div class="meme-quote" id="memeQuoteText">«На носу уже новый год»</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="nextMemeBtn">Следующий мем ✨</button>
+            <button type="button" class="btn btn-paper btn-sm" id="copyMemeBtn">Скопировать 📋</button>
           </div>
 
           <div class="sticker-strip" id="stickerStrip">
@@ -1386,7 +1353,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v8';
+      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v9';
       const START_DATE = new Date('2025-12-28T00:00:00');
 
       const COCKTAILS = [
@@ -1400,15 +1367,13 @@
         { id: 'midnight-royale', name: 'MIDNIGHT ROYALE', collection: 'sparkling', collectionLabel: 'Коллекция с игристым', emoji: '🍇', ingredients: 'игристое brut, вишнёвый сок, джин, сахарный сироп, малина', price: '5 поцелуйчиков и признание ❤️' }
       ];
 
-      const CAT_MEMES = [
-        { src: './IMG_8072.jpeg', tag: 'Кот #1 • IMG_8072', text: 'На носу уже новый год' },
-        { src: './IMG_8073.jpeg', tag: 'Кот #2 • IMG_8073', text: 'Что-то я замотался в конце года' },
-        { src: './IMG_8074.jpeg', tag: 'Кот #3 • IMG_8074', text: 'С наступающим вас новым годом, мои дорогие смешнявчики' },
-        { src: './IMG_8075.jpeg', tag: 'Кот #4 • IMG_8075', text: 'А можно вопрос: что тут творится' },
-        { src: './IMG_8076.jpeg', tag: 'Кот #5 • IMG_8076', text: 'Праздничный бенгальский огонь' },
-        { src: './IMG_8077.jpeg', tag: 'Кот #6 • IMG_8077', text: 'Снежок идёт, настроение топ' },
-        { src: './IMG_8078.jpeg', tag: 'Кот #7 • IMG_8078', text: 'В колпаке на зимнем вайбе' },
-        { src: './IMG_8079.jpeg', tag: 'Кот #8 • IMG_8079', text: 'В шарфе и с колой наготове' }
+      const MEMES = [
+        { tag: 'Мем дня • IMG_8072.jpeg', text: '«На носу уже новый год»' },
+        { tag: 'Вайб конца года • IMG_8073.jpeg', text: '«Что-то я замотался в конце года»' },
+        { tag: 'Смешнявчики • IMG_8074.jpeg', text: '«С наступающим вас новым годом, мои дорогие смешнявчики»' },
+        { tag: 'Срочный вопрос • IMG_8075.jpeg', text: '«А можно вопрос: что тут творится»' },
+        { tag: 'Огни праздника • IMG_8076.jpeg', text: '«Бенгальский огонь и настроение 10 из 10»' },
+        { tag: 'Зимний вечер • IMG_8077.jpeg', text: '«Снежок падает, у нас всё по плану»' }
       ];
 
       const LOVE_NOTES = [
@@ -1561,17 +1526,11 @@
       }
 
       function renderMeme() {
-        const meme = CAT_MEMES[Math.abs(state.memeIndex) % CAT_MEMES.length];
+        const meme = MEMES[Math.abs(state.memeIndex) % MEMES.length];
         const catEl = document.getElementById('memeCategoryLabel');
         const txtEl = document.getElementById('memeQuoteText');
-        const imgEl = document.getElementById('memeImageEl');
-
         if (catEl) catEl.textContent = meme.tag;
         if (txtEl) txtEl.textContent = meme.text;
-        if (imgEl) {
-          imgEl.src = meme.src;
-          imgEl.alt = meme.text;
-        }
       }
 
       function renderStats() {
@@ -1853,7 +1812,7 @@
         const nextMemeBtn = document.getElementById('nextMemeBtn');
         if (nextMemeBtn) {
           nextMemeBtn.addEventListener('click', () => {
-            state.memeIndex = (state.memeIndex + 1) % CAT_MEMES.length;
+            state.memeIndex = (state.memeIndex + 1) % MEMES.length;
             saveState();
             renderMeme();
           });
@@ -1862,8 +1821,8 @@
         const copyMemeBtn = document.getElementById('copyMemeBtn');
         if (copyMemeBtn) {
           copyMemeBtn.addEventListener('click', () => {
-            const m = CAT_MEMES[Math.abs(state.memeIndex) % CAT_MEMES.length];
-            copyText(m.text, 'Фраза скопирована 📋');
+            const m = MEMES[Math.abs(state.memeIndex) % MEMES.length];
+            copyText(m.text, 'Мем скопирован 📋');
           });
         }
 
