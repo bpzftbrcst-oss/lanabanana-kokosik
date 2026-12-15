@@ -9,20 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --wine-dark: #4f0914;
-      --wine-mid: #6e101f;
-      --olive-band: #68735b;
-      --paper-cream: #f4ead8;
-      --paper-warm: #efe2c8;
-      --ink-dark: #1d1614;
-      --ink-muted: #574841;
+      --bg-base: #3b0a14;
+      --paper-cream: #f6ede0;
+      --paper-warm: #efe2cf;
+      --ink-dark: #1d1513;
+      --ink-muted: #5c4942;
       --crimson-acc: #b81d24;
       --pine-acc: #2f5233;
-      --gold-warm: #e6c79c;
-      --border-ink: rgba(29, 22, 20, 0.22);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow-card: 0 12px 28px rgba(18, 4, 7, 0.26);
+      --gold-warm: #ebd1a7;
+      --border-ink: rgba(29, 21, 19, 0.2);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --shadow-card: 0 12px 26px rgba(16, 4, 7, 0.24);
     }
 
     *, *::before, *::after {
@@ -35,24 +33,24 @@
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
-      background-color: var(--wine-dark);
+      background-color: var(--bg-base);
       background-image:
-        linear-gradient(156deg, transparent 0%, transparent 36%, rgba(104, 115, 91, 0.44) 36%, rgba(104, 115, 91, 0.44) 58%, transparent 58%),
-        radial-gradient(circle at 15% 12%, rgba(155, 27, 46, 0.56) 0%, transparent 45%),
-        radial-gradient(circle at 86% 24%, rgba(230, 199, 156, 0.14) 0%, transparent 42%),
-        linear-gradient(180deg, #580b17 0%, #3d060e 52%, #290409 100%);
+        radial-gradient(circle at 14% 12%, rgba(235, 209, 167, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(104, 115, 91, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 50% 80%, rgba(184, 29, 36, 0.26) 0%, transparent 50%),
+        linear-gradient(165deg, #4d0c19 0%, #340811 55%, #24050b 100%);
       color: var(--ink-dark);
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
       scroll-behavior: smooth;
-      transition: background-image 0.25s ease;
+      transition: background 0.25s ease;
     }
 
     body.grinch-chaos {
       background-image:
-        linear-gradient(156deg, transparent 0%, transparent 32%, rgba(47, 82, 51, 0.68) 32%, rgba(47, 82, 51, 0.68) 64%, transparent 64%),
-        radial-gradient(circle at 20% 15%, rgba(184, 29, 36, 0.58) 0%, transparent 45%),
-        linear-gradient(180deg, #1b381e 0%, #3d060e 55%, #162918 100%);
+        radial-gradient(circle at 18% 16%, rgba(122, 168, 126, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 30%, rgba(184, 29, 36, 0.25) 0%, transparent 45%),
+        linear-gradient(165deg, #1b361e 0%, #2c1318 55%, #152617 100%);
     }
 
     .page-shell {
@@ -69,25 +67,42 @@
       padding: 0 16px;
     }
 
-    /* Бегущая строка */
+    /* Бегущие строки */
     .marquee-wrap {
       width: 100%;
       max-width: 100%;
       overflow: hidden;
       background: var(--paper-cream);
       color: var(--crimson-acc);
-      border-top: 2px solid var(--ink-dark);
-      border-bottom: 2px solid var(--ink-dark);
+      border-bottom: 1.5px solid var(--ink-dark);
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 8px 0;
     }
 
+    .marquee-wrap.secondary {
+      background: var(--paper-warm);
+      color: var(--pine-acc);
+      border-top: 1.5px solid var(--ink-dark);
+      border-bottom: 1.5px solid var(--ink-dark);
+      margin-top: 16px;
+      font-size: 11px;
+    }
+
+    .marquee-wrap.gold-strip {
+      background: #22070d;
+      color: var(--gold-warm);
+      border-top: 1px solid rgba(235, 209, 167, 0.35);
+      border-bottom: 1px solid rgba(235, 209, 167, 0.35);
+      margin: 18px 0 4px;
+      font-size: 11px;
+    }
+
     body.grinch-chaos .marquee-wrap {
-      background: #e2ede3;
+      background: #e3eee4;
       color: var(--pine-acc);
     }
 
@@ -95,6 +110,14 @@
       display: flex;
       width: max-content;
       animation: marqueeScroll 25s linear infinite;
+    }
+
+    .marquee-track.reverse {
+      animation: marqueeScrollReverse 28s linear infinite;
+    }
+
+    .marquee-track.fast {
+      animation: marqueeScroll 18s linear infinite;
     }
 
     .marquee-track span {
@@ -107,6 +130,11 @@
       100% { transform: translateX(-50%); }
     }
 
+    @keyframes marqueeScrollReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
     /* Шапка */
     .topbar {
       position: sticky;
@@ -114,10 +142,10 @@
       z-index: 40;
       width: 100%;
       max-width: 100%;
-      background: rgba(244, 234, 216, 0.94);
+      background: rgba(246, 237, 224, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--ink-dark);
+      border-bottom: 1.5px solid var(--ink-dark);
     }
 
     .topbar-inner {
@@ -226,7 +254,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease;
       user-select: none;
     }
@@ -240,11 +268,11 @@
       color: var(--paper-cream);
       padding: 11px 18px;
       font-size: 13px;
-      box-shadow: 0 5px 0 var(--ink-dark);
+      box-shadow: 0 4px 0 var(--ink-dark);
     }
 
     .btn-primary:active {
-      transform: translateY(3px);
+      transform: translateY(2px);
       box-shadow: 0 2px 0 var(--ink-dark);
     }
 
@@ -253,7 +281,7 @@
       color: var(--ink-dark);
       padding: 10px 15px;
       font-size: 13px;
-      box-shadow: 0 4px 0 rgba(29, 22, 20, 0.35);
+      box-shadow: 0 3px 0 rgba(29, 21, 19, 0.3);
     }
 
     .btn-pine {
@@ -261,7 +289,7 @@
       color: var(--paper-cream);
       padding: 10px 15px;
       font-size: 13px;
-      box-shadow: 0 4px 0 var(--ink-dark);
+      box-shadow: 0 3px 0 var(--ink-dark);
     }
 
     .btn-sm {
@@ -286,37 +314,18 @@
       font-weight: 800;
     }
 
-    /* Главный постер с фоновой референс-вставкой */
+    /* Главный блок */
     .hero {
       padding: 24px 0 14px;
       text-align: center;
     }
 
     .hero-poster {
-      position: relative;
-      overflow: hidden;
       background: var(--paper-cream);
       border: 2px solid var(--ink-dark);
       border-radius: var(--radius-lg);
       padding: 24px 18px;
       box-shadow: var(--shadow-card);
-    }
-
-    .poster-bg-art {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.13;
-      pointer-events: none;
-      z-index: 0;
-      filter: saturate(0.85) contrast(1.05);
-    }
-
-    .hero-poster > *:not(.poster-bg-art) {
-      position: relative;
-      z-index: 1;
     }
 
     .edition-strip {
@@ -337,7 +346,7 @@
 
     .hero-display {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(36px, 8.6vw, 72px);
+      font-size: clamp(36px, 8.5vw, 70px);
       font-weight: 700;
       line-height: 0.96;
       text-transform: uppercase;
@@ -347,7 +356,7 @@
 
     .hero-cod-sub {
       font-family: 'Caveat', cursive;
-      font-size: clamp(22px, 5vw, 34px);
+      font-size: clamp(22px, 5vw, 33px);
       font-weight: 700;
       color: var(--crimson-acc);
       margin: 8px 0 8px;
@@ -355,7 +364,7 @@
     }
 
     .hero-lead {
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto 16px;
       font-size: clamp(13px, 3.4vw, 15px);
       line-height: 1.5;
@@ -370,7 +379,7 @@
       gap: 9px;
     }
 
-    /* Три плашки в одну строчку: таймер, заказ напитков, букетики */
+    /* Три плашки в одну строчку */
     .triple-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -382,7 +391,7 @@
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-md);
-      padding: 12px 10px;
+      padding: 12px 8px;
       box-shadow: var(--shadow-card);
       text-align: center;
       min-width: 0;
@@ -392,7 +401,7 @@
       font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--crimson-acc);
       white-space: nowrap;
       overflow: hidden;
@@ -402,7 +411,7 @@
 
     .triple-val {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(17px, 4.4vw, 24px);
+      font-size: clamp(16px, 4.2vw, 23px);
       font-weight: 800;
       color: var(--ink-dark);
       line-height: 1.15;
@@ -420,19 +429,13 @@
       text-overflow: ellipsis;
     }
 
-    /* Разделители с референс-картинками */
-    .visual-divider {
-      position: relative;
-      overflow: hidden;
+    /* Чистый текстовый разделитель */
+    .clean-divider {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 24px 0 8px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(244, 234, 216, 0.35);
-      background: rgba(29, 8, 12, 0.65);
+      margin: 22px 0 8px;
       color: var(--gold-warm);
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 12px;
@@ -441,19 +444,13 @@
       text-transform: uppercase;
     }
 
-    .visual-divider img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.24;
-      pointer-events: none;
-    }
-
-    .visual-divider span {
-      position: relative;
-      z-index: 1;
+    .clean-divider::before,
+    .clean-divider::after {
+      content: "";
+      flex: 1;
+      max-width: 220px;
+      height: 1px;
+      background: rgba(246, 237, 224, 0.3);
     }
 
     section.block-section {
@@ -473,7 +470,7 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--gold-warm);
-      border: 1px solid rgba(230, 199, 156, 0.45);
+      border: 1px solid rgba(235, 209, 167, 0.45);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
@@ -489,39 +486,19 @@
     }
 
     .section-desc-light {
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
       font-size: 13px;
-      color: rgba(244, 234, 216, 0.85);
+      color: rgba(246, 237, 224, 0.84);
     }
 
     .paper-card {
-      position: relative;
-      overflow: hidden;
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: var(--shadow-card);
       text-align: left;
-    }
-
-    .paper-card > *:not(.card-bg-thumb) {
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-bg-thumb {
-      position: absolute;
-      right: -10px;
-      bottom: -10px;
-      width: 115px;
-      height: 115px;
-      object-fit: cover;
-      border-radius: 16px;
-      opacity: 0.16;
-      pointer-events: none;
-      transform: rotate(-8deg);
     }
 
     .card-kicker {
@@ -663,8 +640,8 @@
 
     .wheel-stage {
       position: relative;
-      width: 230px;
-      height: 230px;
+      width: 228px;
+      height: 228px;
       max-width: 100%;
       margin: 0 auto;
       display: grid;
@@ -691,13 +668,13 @@
       border: 5px solid var(--ink-dark);
       background: conic-gradient(
         #b81d24 0deg 45deg,
-        #f4ead8 45deg 90deg,
+        #f6ede0 45deg 90deg,
         #2f5233 90deg 135deg,
-        #e6c79c 135deg 180deg,
+        #ebd1a7 135deg 180deg,
         #b81d24 180deg 225deg,
-        #f4ead8 225deg 270deg,
+        #f6ede0 225deg 270deg,
         #2f5233 270deg 315deg,
-        #e6c79c 315deg 360deg
+        #ebd1a7 315deg 360deg
       );
       transition: transform 3.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -733,51 +710,59 @@
       margin: 4px 0;
     }
 
-    /* Мемы, приколы и стикеры */
-    .pranks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .prank-card {
-      position: relative;
-      overflow: hidden;
+    /* Компактный блок мемов с картинками-котами и стикерами */
+    .meme-line-box {
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 18px;
       box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
     }
 
-    .prank-card > *:not(.card-bg-thumb) {
-      position: relative;
-      z-index: 1;
+    .meme-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: center;
+      margin: 10px 0 12px;
     }
 
-    .prank-banner {
+    .meme-photo-frame {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      border: 1px solid var(--ink-dark);
+      padding: 8px;
+      max-width: 280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .meme-photo-frame img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .meme-quote {
       font-family: 'Caveat', cursive;
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 700;
       line-height: 1.15;
+      color: var(--ink-dark);
+      background: var(--paper-warm);
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
     }
-
-    .prank-banner.goat { background: rgba(249, 228, 226, 0.92); color: var(--crimson-acc); }
-    .prank-banner.grinch { background: rgba(226, 237, 227, 0.92); color: var(--pine-acc); }
-    .prank-banner.alone { background: rgba(255, 241, 230, 0.92); color: #8f161c; }
 
     .sticker-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .sticker-chip {
@@ -828,7 +813,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      max-width: 400px;
+      max-width: 390px;
       margin: 0 auto 14px;
     }
 
@@ -1027,7 +1012,7 @@
     footer {
       text-align: center;
       padding: 26px 16px 38px;
-      color: rgba(244, 234, 216, 0.78);
+      color: rgba(246, 237, 224, 0.78);
       font-size: 12px;
     }
 
@@ -1042,17 +1027,17 @@
 </head>
 <body>
   <div class="page-shell" id="top">
-    <!-- Бегущая строка -->
+    <!-- Бегущая строка №1 (вверх) -->
     <div class="marquee-wrap" aria-hidden="true">
       <div class="marquee-track">
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
         <span>ВМЕСТЕ С 28.12.2025 🎄</span>
         <span>ТОЧКА ЭВАКУАЦИИ — ДИВАН И БАР 🎯</span>
-        <span>ПРИКОЛЫ • МЕМЫ • МИНИ-ИГРА • ЧЕКИ ★</span>
+        <span>МЕМЫ • КОКТЕЙЛИ • МИНИ-ИГРА • ЧЕКИ ★</span>
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
         <span>ВМЕСТЕ С 28.12.2025 🎄</span>
         <span>ТОЧКА ЭВАКУАЦИИ — ДИВАН И БАР 🎯</span>
-        <span>ПРИКОЛЫ • МЕМЫ • МИНИ-ИГРА • ЧЕКИ ★</span>
+        <span>МЕМЫ • КОКТЕЙЛИ • МИНИ-ИГРА • ЧЕКИ ★</span>
       </div>
     </div>
 
@@ -1062,7 +1047,7 @@
         <div class="brand-mini">
           <div class="brand-badge-pair">
             <span class="badge-seal">🎄</span>
-            <span class="badge-seal">🐐</span>
+            <span class="badge-seal">🐱</span>
           </div>
           <div class="brand-meta">
             <div class="brand-title">Ланабанана и Кокосик</div>
@@ -1082,17 +1067,10 @@
       </div>
     </header>
 
-    <!-- Главный постер -->
+    <!-- Главный экран -->
     <main class="container">
       <section class="hero">
         <div class="hero-poster">
-          <img
-            class="poster-bg-art"
-            src="https://i.ibb.co/7x6wJ1b/christmas-news-ref.jpg"
-            alt=""
-            aria-hidden="true"
-            onerror="this.style.display='none'"
-          />
           <div class="edition-strip">
             <span>VOL. 28.12.2025</span>
             <span>SQUAD HUNT: ОБНИМАШКИ</span>
@@ -1102,13 +1080,13 @@
           <h1 class="hero-display">Ланабанана &amp; Кокосик</h1>
           <div class="hero-cod-sub">Контракт выполнен: без перестрелок и дропа лута — только поцелуи, игристое и респавн у бара 🎯</div>
           <p class="hero-lead">
-            Праздничный бар для двоих: коктейли, рулетка, свежие мемы и приколы, стикеры и мини-игра на скорость.
+            Уютный бар для двоих: коктейли, рулетка, мемы с котами, стикеры и мини-игра на скорость.
           </p>
 
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary" id="scrollMenuBtn">Меню 🍸</button>
             <button type="button" class="btn btn-paper" id="scrollRouletteBtn">Рулетка 🎡</button>
-            <button type="button" class="btn btn-paper" id="scrollPranksBtn">Мемы и приколы 🐐</button>
+            <button type="button" class="btn btn-paper" id="scrollPranksBtn">Мемы и коты 🐱</button>
             <button type="button" class="btn btn-paper" id="scrollGameBtn">Мини-игра 🎮</button>
             <button type="button" class="btn btn-pine" id="grinchModeBtn">Вредный режим 🎄</button>
           </div>
@@ -1136,15 +1114,21 @@
         </div>
       </section>
 
-      <div class="visual-divider">
-        <img
-          src="https://i.ibb.co/3mK9Z7P/happy-new-year-tree-ref.jpg"
-          alt=""
-          aria-hidden="true"
-          onerror="this.style.display='none'"
-        />
-        <span>✦ МЕНЮ БАРА MIDNIGHT ✦</span>
+      <!-- Бегущая строка №2 (обратное направление) -->
+      <div class="marquee-wrap secondary" aria-hidden="true">
+        <div class="marquee-track reverse">
+          <span>🐱 НА НОСУ УЖЕ НОВЫЙ ГОД 🎄</span>
+          <span>✨ ЧТО-ТО Я ЗАМОТАЛСЯ В КОНЦЕ ГОДА ✨</span>
+          <span>🥂 БЕНГАЛЬСКИЙ ОГОНЬ И ИГРИСТОЕ 🎆</span>
+          <span>💬 А МОЖНО ВОПРОС: ЧТО ТУТ ТВОРИТСЯ? 🐾</span>
+          <span>🐱 НА НОСУ УЖЕ НОВЫЙ ГОД 🎄</span>
+          <span>✨ ЧТО-ТО Я ЗАМОТАЛСЯ В КОНЦЕ ГОДА ✨</span>
+          <span>🥂 БЕНГАЛЬСКИЙ ОГОНЬ И ИГРИСТОЕ 🎆</span>
+          <span>💬 А МОЖНО ВОПРОС: ЧТО ТУТ ТВОРИТСЯ? 🐾</span>
+        </div>
       </div>
+
+      <div class="clean-divider">✦ МЕНЮ БАРА MIDNIGHT ✦</div>
 
       <!-- Меню коктейлей -->
       <section class="block-section" id="menuSection">
@@ -1175,14 +1159,16 @@
         </div>
       </section>
 
-      <div class="visual-divider">
-        <img
-          src="https://i.ibb.co/0jV4m2L/goat-ornaments-ref.jpg"
-          alt=""
-          aria-hidden="true"
-          onerror="this.style.display='none'"
-        />
-        <span>✦ РУЛЕТКА НАСТРОЕНИЯ ✦</span>
+      <!-- Бегущая строка №3 (золотая быстрая) -->
+      <div class="marquee-wrap gold-strip" aria-hidden="true">
+        <div class="marquee-track fast">
+          <span>🎲 КРУТИ РУЛЕТКУ — ВЫБИРАЙ НАСТРОЕНИЕ 🍸</span>
+          <span>🍌 БАНАНЧИК + КОКОСИК = ТОП КОМАНДА 🥥</span>
+          <span>🔥 БЕЗ ПЕРЕСТРЕЛОК, ТОЛЬКО ПОЦЕЛУИ 🔥</span>
+          <span>🎲 КРУТИ РУЛЕТКУ — ВЫБИРАЙ НАСТРОЕНИЕ 🍸</span>
+          <span>🍌 БАНАНЧИК + КОКОСИК = ТОП КОМАНДА 🥥</span>
+          <span>🔥 БЕЗ ПЕРЕСТРЕЛОК, ТОЛЬКО ПОЦЕЛУИ 🔥</span>
+        </div>
       </div>
 
       <!-- Рулетка бармена -->
@@ -1215,95 +1201,41 @@
         </div>
       </section>
 
-      <div class="visual-divider">
-        <img
-          src="https://i.ibb.co/9G8q5nR/grinch-poster-ref.jpg"
-          alt=""
-          aria-hidden="true"
-          onerror="this.style.display='none'"
-        />
-        <span>✦ МЕМЫ, ПРИКОЛЫ И СТИКЕРЫ ✦</span>
-      </div>
+      <div class="clean-divider">✦ МЕМЫ С КОТАМИ И СТИКЕРЫ ✦</div>
 
-      <!-- Мемы, приколы и стикеры -->
+      <!-- Блок мемов с котами и стикерами -->
       <section class="block-section" id="pranksSection">
         <div class="section-head">
-          <span class="section-kicker-light">Живые мемы и праздничный угар</span>
-          <h2 class="section-title-light">Мемы и приколы</h2>
+          <span class="section-kicker-light">Коты в деле</span>
+          <h2 class="section-title-light">Мемы и стикеры</h2>
         </div>
 
-        <div class="pranks-grid">
-          <article class="prank-card">
-            <img
-              class="card-bg-thumb"
-              src="https://i.ibb.co/0jV4m2L/goat-ornaments-ref.jpg"
-              alt=""
-              aria-hidden="true"
-              onerror="this.style.display='none'"
-            />
-            <div>
-              <div class="card-kicker">Козлёнок в шарах • Мем</div>
-              <div class="prank-banner goat" id="goatPrankBanner">Козлёнок: «Ну ты лупилка ❤️, а мандарины где?» 🐐🔴</div>
-              <p class="stat-sub" id="goatPrankSub">Выдаётся за самый честный вид в кадре.</p>
+        <div class="meme-line-box">
+          <div class="card-kicker" id="memeCategoryLabel">Кот #1</div>
+          <div class="meme-stage">
+            <div class="meme-photo-frame">
+              <img id="memeImageEl" src="" alt="Мем с котом" />
             </div>
-            <button type="button" class="btn btn-paper btn-sm" id="nextGoatBtn">Сменить мем 🐐</button>
-          </article>
-
-          <article class="prank-card">
-            <img
-              class="card-bg-thumb"
-              src="https://i.ibb.co/9G8q5nR/grinch-poster-ref.jpg"
-              alt=""
-              aria-hidden="true"
-              onerror="this.style.display='none'"
-            />
             <div>
-              <div class="card-kicker">Гринч-протокол • Мем</div>
-              <div class="prank-banner grinch" id="grinchPrankBanner">Гринч: «План был лечь пораньше, но открылся бар» 🎄😒</div>
-              <p class="stat-sub" id="grinchPrankSub">Классика «ожидание против реальности».</p>
+              <div class="meme-quote" id="memeQuoteText">На носу уже новый год</div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="nextMemeBtn">Следующий кот 🐱</button>
+                <button type="button" class="btn btn-paper btn-sm" id="copyMemeBtn">Скопировать фразу 📋</button>
+              </div>
             </div>
-            <button type="button" class="btn btn-pine btn-sm" id="nextGrinchBtn">Ещё мем 🎄</button>
-          </article>
+          </div>
 
-          <article class="prank-card">
-            <img
-              class="card-bg-thumb"
-              src="https://i.ibb.co/4W6k2xP/home-alone-ref.jpg"
-              alt=""
-              aria-hidden="true"
-              onerror="this.style.display='none'"
-            />
-            <div>
-              <div class="card-kicker">Один дома • Катка и чилл</div>
-              <div class="prank-banner alone" id="alonePrankBanner">«Враг не пройдёт: периметр занят пледом и коктейлями» ⭐</div>
-              <p class="stat-sub" id="alonePrankSub">Уровень тревоги: нулевой. Уровень уюта: 100%.</p>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="nextAloneBtn">Новый прикол ⭐</button>
-          </article>
-        </div>
-
-        <!-- Стикер-пак для быстрого копирования -->
-        <div class="paper-card" style="margin-top:14px;">
-          <div class="card-kicker">Стикеры на выбор (тапни, чтобы скопировать в чат)</div>
           <div class="sticker-strip" id="stickerStrip">
-            <button type="button" class="sticker-chip" data-sticker="🍌🥥 Ланабанана &amp; Кокосик APPROVED">🍌🥥 APPROVED</button>
-            <button type="button" class="sticker-chip" data-sticker="🐐🔴 Ну ты лупилка ❤️">🐐🔴 Ну ты лупилка ❤️</button>
-            <button type="button" class="sticker-chip" data-sticker="🎄😒 Режим Гринча: не трогать">🎄😒 Режим Гринча</button>
-            <button type="button" class="sticker-chip" data-sticker="🎯🥂 Точка эвакуации — бар и диван">🎯🥂 Эвакуация в бар</button>
-            <button type="button" class="sticker-chip" data-sticker="⭐🎬 Один дома: план выполнен">⭐🎬 Один дома</button>
+            <button type="button" class="sticker-chip" data-sticker="🐱🎄 На носу уже новый год">🐱🎄 На носу новый год</button>
+            <button type="button" class="sticker-chip" data-sticker="💫🐱 Что-то я замотался в конце года">💫🐱 Замотался</button>
+            <button type="button" class="sticker-chip" data-sticker="🎆🐱 С наступающим, смешнявчики">🎆🐱 Смешнявчики</button>
+            <button type="button" class="sticker-chip" data-sticker="✋🐱 А можно вопрос?">✋🐱 А можно вопрос?</button>
+            <button type="button" class="sticker-chip" data-sticker="🥂✨ Вайб бенгальского огня">🥂✨ Бенгальский огонь</button>
           </div>
         </div>
       </section>
 
-      <div class="visual-divider">
-        <img
-          src="https://i.ibb.co/4W6k2xP/home-alone-ref.jpg"
-          alt=""
-          aria-hidden="true"
-          onerror="this.style.display='none'"
-        />
-        <span>✦ МИНИ-ИГРА: ПОЙМАЙ ШАРИК ✦</span>
-      </div>
+      <div class="clean-divider">✦ МИНИ-ИГРА: ПОЙМАЙ ШАРИК ✦</div>
 
       <!-- Мини-игра -->
       <section class="block-section" id="gameSection">
@@ -1311,7 +1243,7 @@
           <span class="section-kicker-light">Быстрый раунд на 20 секунд</span>
           <h2 class="section-title-light">Лови шарики и игристое</h2>
           <p class="section-desc-light">
-            Жми по 🔴, 🥂 и 🐐 за очки, а будильник ⏰ не трогай — он снимает 2 очка.
+            Жми по 🔴, 🥂 и ✨ за очки, а будильник ⏰ не трогай — он снимает 2 очка.
           </p>
         </div>
 
@@ -1344,15 +1276,7 @@
         </div>
       </section>
 
-      <div class="visual-divider">
-        <img
-          src="https://i.ibb.co/7x6wJ1b/christmas-news-ref.jpg"
-          alt=""
-          aria-hidden="true"
-          onerror="this.style.display='none'"
-        />
-        <span>✦ ЦВЕТОЧКИ, ЗАПИСКИ И МОМЕНТЫ ✦</span>
-      </div>
+      <div class="clean-divider">✦ ЦВЕТОЧКИ, ЗАПИСКИ И МОМЕНТЫ ✦</div>
 
       <!-- Букетики и записки -->
       <section class="block-section" id="loveSection">
@@ -1402,6 +1326,18 @@
       </section>
     </main>
 
+    <!-- Бегущая строка №4 (в самом низу перед футером) -->
+    <div class="marquee-wrap secondary" aria-hidden="true">
+      <div class="marquee-track">
+        <span>❤️ ЛАНАБАНАНА &amp; КОКОСИК • С 28.12.2025 ❤️</span>
+        <span>🎄 ПРАЗДНИЧНЫЙ БАР ДЛЯ ДВОИХ 🥂</span>
+        <span>🐱 КОТЫ ОДОБРЯЮТ ВАШ ВЕЧЕР ✨</span>
+        <span>❤️ ЛАНАБАНАНА &amp; КОКОСИК • С 28.12.2025 ❤️</span>
+        <span>🎄 ПРАЗДНИЧНЫЙ БАР ДЛЯ ДВОИХ 🥂</span>
+        <span>🐱 КОТЫ ОДОБРЯЮТ ВАШ ВЕЧЕР ✨</span>
+      </div>
+    </div>
+
     <footer>
       <div>Ланабанана &amp; Кокосик Holiday Edition • Сделано с любовью ❤️</div>
       <div class="footer-links">
@@ -1450,7 +1386,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v5';
+      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v7';
       const START_DATE = new Date('2025-12-28T00:00:00');
 
       const COCKTAILS = [
@@ -1464,23 +1400,79 @@
         { id: 'midnight-royale', name: 'MIDNIGHT ROYALE', collection: 'sparkling', collectionLabel: 'Коллекция с игристым', emoji: '🍇', ingredients: 'игристое brut, вишнёвый сок, джин, сахарный сироп, малина', price: '5 поцелуйчиков и признание ❤️' }
       ];
 
-      const GOAT_PRANKS = [
-        { title: 'Козлёнок: «Ну ты лупилка ❤️, а мандарины где?» 🐐🔴', sub: 'Выдаётся за самый честный вид в кадре.' },
-        { title: 'Козлёнок в шарах: «Снова красные шары вместо вкусняшек?» 🐐✨', sub: 'Имеет право на внеочередной поцелуйчик.' },
-        { title: 'Козлёнок-эксперт: «Настроение — 10 из 10 по шкале уюта» 🐐❤️', sub: 'Подтверждено редакцией бара.' }
+      // Безопасная векторная/SVG-зарисовка или эмодзи-карточка для каждого присланного кота, чтобы работало в одном файле без внешних URL
+      const CAT_MEMES = [
+        {
+          tag: 'Кот с красным носом',
+          text: 'На носу уже новый год',
+          badge: '🐱🔴',
+          caption: 'Нос светится ярче гирлянды'
+        },
+        {
+          tag: 'Кот в гирлянде',
+          text: 'Что-то я замотался в конце года',
+          badge: '🐱✨',
+          caption: 'Режим запутанного проводка'
+        },
+        {
+          tag: 'Кот под ёлкой',
+          text: 'С наступающим вас новым годом, мои дорогие смешнявчики',
+          badge: '🐱🎄',
+          caption: 'Поздравление от главного смешнявчика'
+        },
+        {
+          tag: 'Кот с поднятой лапой',
+          text: 'А можно вопрос: что тут творится',
+          badge: '🐱✋',
+          caption: 'Срочный вопрос на повестке'
+        },
+        {
+          tag: 'Кот в шарфе с колой',
+          text: 'Взял напитки, готов к празднику',
+          badge: '🐱🥤',
+          caption: 'Полосатый шарф и ледяная кола'
+        },
+        {
+          tag: 'Кот в колпаке на снегу',
+          text: 'Зимний вечер в самом разгаре',
+          badge: '🐱🎅',
+          caption: 'Снег за окном, красный колпак на голове'
+        },
+        {
+          tag: 'Кот с бенгальским огнём',
+          text: 'Искры летят, настроение супер',
+          badge: '🐱🎆',
+          caption: 'Праздничный салют в лапе'
+        },
+        {
+          tag: 'Поп-коты под снегопадом',
+          text: 'Смотрим на снежок и удивляемся',
+          badge: '🐱❄️',
+          caption: 'Два кота в снежном вихре'
+        }
       ];
 
-      const GRINCH_PRANKS = [
-        { title: 'Гринч: «План был лечь пораньше, но открылся бар» 🎄😒', sub: 'Классика «ожидание против реальности».' },
-        { title: 'Гринч на связи: «Срочные дела отложены до следующей катки» 🎄🌿', sub: 'Разрешено только чиллить и пить коктейли.' },
-        { title: 'Гринч предупреждает: «Не поделишься игристым — украду плед» 🎄🤗', sub: 'Ультиматум в силе весь вечер.' }
-      ];
+      function buildCatSvgDataUri(meme) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+          <rect width="400" height="400" rx="28" fill="#2b0910"/>
+          <rect x="14" y="14" width="372" height="372" rx="20" fill="#f6ede0" stroke="#1d1513" stroke-width="4"/>
+          <circle cx="200" cy="145" r="78" fill="#efe2cf" stroke="#1d1513" stroke-width="4"/>
+          <text x="200" y="172" text-anchor="middle" font-size="76">${meme.badge}</text>
+          <text x="200" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#b81d24">${escapeXml(meme.tag)}</text>
+          <text x="200" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#5c4942">${escapeXml(meme.caption)}</text>
+          <line x1="56" y1="316" x2="344" y2="316" stroke="#1d1513" stroke-dasharray="6 6" stroke-width="2"/>
+          <text x="200" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d1513">ЛАНАБАНАНА &amp; КОКОСИК</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
 
-      const ALONE_PRANKS = [
-        { title: '«Враг не пройдёт: периметр занят пледом и коктейлями» ⭐', sub: 'Уровень тревоги: нулевой. Уровень уюта: 100%.' },
-        { title: '«Один дома»: «Операция “Плед и вкусняшки” прошла успешно» ⭐🎬', sub: 'Точка сбора — мягкий тыл.' },
-        { title: 'Срочно: «Обнаружен избыток милоты в зоне респавна» ⭐💥', sub: 'Выписать порцию обнимашек.' }
-      ];
+      function escapeXml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
 
       const LOVE_NOTES = [
         'Ланабанана и Кокосик — лучшая команда с 28.12.2025 ❤️',
@@ -1489,14 +1481,12 @@
         'Точка эвакуации — там, где мы вдвоём 🎄'
       ];
 
-      const GOOD_ICONS = ['🔴', '🥂', '🐐', '✨'];
+      const GOOD_ICONS = ['🔴', '🥂', '✨'];
 
       const DEFAULT_STATE = {
         bouquets: 0,
         noteIndex: 0,
-        goatIndex: 0,
-        grinchIndex: 0,
-        aloneIndex: 0,
+        memeIndex: 0,
         bestGameScore: 0,
         orders: [],
         moments: [
@@ -1533,9 +1523,7 @@
           return {
             bouquets: Number(parsed.bouquets) || 0,
             noteIndex: Number(parsed.noteIndex) || 0,
-            goatIndex: Number(parsed.goatIndex) || 0,
-            grinchIndex: Number(parsed.grinchIndex) || 0,
-            aloneIndex: Number(parsed.aloneIndex) || 0,
+            memeIndex: Number(parsed.memeIndex) || 0,
             bestGameScore: Number(parsed.bestGameScore) || 0,
             orders: Array.isArray(parsed.orders) ? parsed.orders : [],
             moments: Array.isArray(parsed.moments) && parsed.moments.length ? parsed.moments : structuredClone(DEFAULT_STATE.moments)
@@ -1635,24 +1623,18 @@
         addOrderItem(drink.name, drink.price);
       }
 
-      function renderPranks() {
-        const goat = GOAT_PRANKS[Math.abs(state.goatIndex) % GOAT_PRANKS.length];
-        const grinch = GRINCH_PRANKS[Math.abs(state.grinchIndex) % GRINCH_PRANKS.length];
-        const alone = ALONE_PRANKS[Math.abs(state.aloneIndex) % ALONE_PRANKS.length];
+      function renderMeme() {
+        const meme = CAT_MEMES[Math.abs(state.memeIndex) % CAT_MEMES.length];
+        const catEl = document.getElementById('memeCategoryLabel');
+        const txtEl = document.getElementById('memeQuoteText');
+        const imgEl = document.getElementById('memeImageEl');
 
-        const goatB = document.getElementById('goatPrankBanner');
-        const goatS = document.getElementById('goatPrankSub');
-        const grinchB = document.getElementById('grinchPrankBanner');
-        const grinchS = document.getElementById('grinchPrankSub');
-        const aloneB = document.getElementById('alonePrankBanner');
-        const aloneS = document.getElementById('alonePrankSub');
-
-        if (goatB) goatB.textContent = goat.title;
-        if (goatS) goatS.textContent = goat.sub;
-        if (grinchB) grinchB.textContent = grinch.title;
-        if (grinchS) grinchS.textContent = grinch.sub;
-        if (aloneB) aloneB.textContent = alone.title;
-        if (aloneS) aloneS.textContent = alone.sub;
+        if (catEl) catEl.textContent = meme.tag;
+        if (txtEl) txtEl.textContent = meme.text;
+        if (imgEl) {
+          imgEl.src = buildCatSvgDataUri(meme);
+          imgEl.alt = meme.text;
+        }
       }
 
       function renderStats() {
@@ -1669,11 +1651,7 @@
         if (bestEl) bestEl.textContent = String(state.bestGameScore);
 
         if (lastEl) {
-          if (state.orders.length > 0) {
-            lastEl.textContent = state.orders[0].name;
-          } else {
-            lastEl.textContent = 'Ждёт заказа';
-          }
+          lastEl.textContent = state.orders.length > 0 ? state.orders[0].name : 'Ждёт заказа';
         }
 
         if (bqStatEl) bqStatEl.textContent = `${state.bouquets} 🌷`;
@@ -1870,7 +1848,7 @@
             grinchChaosActive = !grinchChaosActive;
             document.body.classList.toggle('grinch-chaos', grinchChaosActive);
             grinchModeBtn.textContent = grinchChaosActive ? 'Обычный режим 🎄' : 'Вредный режим 🎄';
-            showToast(grinchChaosActive ? 'Включён вредный режим Гринча!' : 'Вернули классический праздничный стиль');
+            showToast(grinchChaosActive ? 'Включён вредный режим!' : 'Вернули обычный праздничный фон');
           });
         }
 
@@ -1935,30 +1913,20 @@
           });
         }
 
-        const nextGoatBtn = document.getElementById('nextGoatBtn');
-        if (nextGoatBtn) {
-          nextGoatBtn.addEventListener('click', () => {
-            state.goatIndex = (state.goatIndex + 1) % GOAT_PRANKS.length;
+        const nextMemeBtn = document.getElementById('nextMemeBtn');
+        if (nextMemeBtn) {
+          nextMemeBtn.addEventListener('click', () => {
+            state.memeIndex = (state.memeIndex + 1) % CAT_MEMES.length;
             saveState();
-            renderPranks();
+            renderMeme();
           });
         }
 
-        const nextGrinchBtn = document.getElementById('nextGrinchBtn');
-        if (nextGrinchBtn) {
-          nextGrinchBtn.addEventListener('click', () => {
-            state.grinchIndex = (state.grinchIndex + 1) % GRINCH_PRANKS.length;
-            saveState();
-            renderPranks();
-          });
-        }
-
-        const nextAloneBtn = document.getElementById('nextAloneBtn');
-        if (nextAloneBtn) {
-          nextAloneBtn.addEventListener('click', () => {
-            state.aloneIndex = (state.aloneIndex + 1) % ALONE_PRANKS.length;
-            saveState();
-            renderPranks();
+        const copyMemeBtn = document.getElementById('copyMemeBtn');
+        if (copyMemeBtn) {
+          copyMemeBtn.addEventListener('click', () => {
+            const m = CAT_MEMES[Math.abs(state.memeIndex) % CAT_MEMES.length];
+            copyText(m.text, 'Фраза скопирована 📋');
           });
         }
 
@@ -2160,16 +2128,14 @@
                 state = {
                   bouquets: Number(imported.bouquets) || 0,
                   noteIndex: Number(imported.noteIndex) || 0,
-                  goatIndex: Number(imported.goatIndex) || 0,
-                  grinchIndex: Number(imported.grinchIndex) || 0,
-                  aloneIndex: Number(imported.aloneIndex) || 0,
+                  memeIndex: Number(imported.memeIndex) || 0,
                   bestGameScore: Number(imported.bestGameScore) || 0,
                   orders: Array.isArray(imported.orders) ? imported.orders : [],
                   moments: Array.isArray(imported.moments) && imported.moments.length ? imported.moments : state.moments
                 };
                 saveState();
                 renderStats();
-                renderPranks();
+                renderMeme();
                 renderMoments();
                 renderOrdersModal();
                 const area = document.getElementById('jsonPreviewArea');
@@ -2192,7 +2158,7 @@
 
       renderMenu();
       renderStats();
-      renderPranks();
+      renderMeme();
       renderMoments();
       updateTimer();
       setInterval(updateTimer, 1000);
