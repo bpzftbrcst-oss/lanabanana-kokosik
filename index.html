@@ -710,7 +710,7 @@
       margin: 4px 0;
     }
 
-    /* Компактный блок мемов с картинками-котами и стикерами */
+    /* Блок мемов с реальными картинками котов и стикерами */
     .meme-line-box {
       background: var(--paper-cream);
       border: 1.5px solid var(--ink-dark);
@@ -721,8 +721,8 @@
 
     .meme-stage {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
       align-items: center;
       margin: 10px 0 12px;
     }
@@ -732,14 +732,14 @@
       border: 1.5px solid var(--ink-dark);
       border-radius: var(--radius-md);
       padding: 8px;
-      max-width: 280px;
+      max-width: 320px;
       width: 100%;
       margin: 0 auto;
     }
 
     .meme-photo-frame img {
       width: 100%;
-      max-height: 250px;
+      max-height: 320px;
       object-fit: cover;
       border-radius: 10px;
       display: block;
@@ -1027,7 +1027,7 @@
 </head>
 <body>
   <div class="page-shell" id="top">
-    <!-- Бегущая строка №1 (вверх) -->
+    <!-- Бегущая строка №1 -->
     <div class="marquee-wrap" aria-hidden="true">
       <div class="marquee-track">
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
@@ -1114,7 +1114,7 @@
         </div>
       </section>
 
-      <!-- Бегущая строка №2 (обратное направление) -->
+      <!-- Бегущая строка №2 -->
       <div class="marquee-wrap secondary" aria-hidden="true">
         <div class="marquee-track reverse">
           <span>🐱 НА НОСУ УЖЕ НОВЫЙ ГОД 🎄</span>
@@ -1159,7 +1159,7 @@
         </div>
       </section>
 
-      <!-- Бегущая строка №3 (золотая быстрая) -->
+      <!-- Бегущая строка №3 -->
       <div class="marquee-wrap gold-strip" aria-hidden="true">
         <div class="marquee-track fast">
           <span>🎲 КРУТИ РУЛЕТКУ — ВЫБИРАЙ НАСТРОЕНИЕ 🍸</span>
@@ -1203,7 +1203,7 @@
 
       <div class="clean-divider">✦ МЕМЫ С КОТАМИ И СТИКЕРЫ ✦</div>
 
-      <!-- Блок мемов с котами и стикерами -->
+      <!-- Блок мемов с картинками котов и стикерами -->
       <section class="block-section" id="pranksSection">
         <div class="section-head">
           <span class="section-kicker-light">Коты в деле</span>
@@ -1214,7 +1214,7 @@
           <div class="card-kicker" id="memeCategoryLabel">Кот #1</div>
           <div class="meme-stage">
             <div class="meme-photo-frame">
-              <img id="memeImageEl" src="" alt="Мем с котом" />
+              <img id="memeImageEl" src="./IMG_8072.jpeg" alt="На носу уже новый год" />
             </div>
             <div>
               <div class="meme-quote" id="memeQuoteText">На носу уже новый год</div>
@@ -1326,7 +1326,7 @@
       </section>
     </main>
 
-    <!-- Бегущая строка №4 (в самом низу перед футером) -->
+    <!-- Бегущая строка №4 -->
     <div class="marquee-wrap secondary" aria-hidden="true">
       <div class="marquee-track">
         <span>❤️ ЛАНАБАНАНА &amp; КОКОСИК • С 28.12.2025 ❤️</span>
@@ -1386,7 +1386,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v7';
+      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v8';
       const START_DATE = new Date('2025-12-28T00:00:00');
 
       const COCKTAILS = [
@@ -1400,79 +1400,16 @@
         { id: 'midnight-royale', name: 'MIDNIGHT ROYALE', collection: 'sparkling', collectionLabel: 'Коллекция с игристым', emoji: '🍇', ingredients: 'игристое brut, вишнёвый сок, джин, сахарный сироп, малина', price: '5 поцелуйчиков и признание ❤️' }
       ];
 
-      // Безопасная векторная/SVG-зарисовка или эмодзи-карточка для каждого присланного кота, чтобы работало в одном файле без внешних URL
       const CAT_MEMES = [
-        {
-          tag: 'Кот с красным носом',
-          text: 'На носу уже новый год',
-          badge: '🐱🔴',
-          caption: 'Нос светится ярче гирлянды'
-        },
-        {
-          tag: 'Кот в гирлянде',
-          text: 'Что-то я замотался в конце года',
-          badge: '🐱✨',
-          caption: 'Режим запутанного проводка'
-        },
-        {
-          tag: 'Кот под ёлкой',
-          text: 'С наступающим вас новым годом, мои дорогие смешнявчики',
-          badge: '🐱🎄',
-          caption: 'Поздравление от главного смешнявчика'
-        },
-        {
-          tag: 'Кот с поднятой лапой',
-          text: 'А можно вопрос: что тут творится',
-          badge: '🐱✋',
-          caption: 'Срочный вопрос на повестке'
-        },
-        {
-          tag: 'Кот в шарфе с колой',
-          text: 'Взял напитки, готов к празднику',
-          badge: '🐱🥤',
-          caption: 'Полосатый шарф и ледяная кола'
-        },
-        {
-          tag: 'Кот в колпаке на снегу',
-          text: 'Зимний вечер в самом разгаре',
-          badge: '🐱🎅',
-          caption: 'Снег за окном, красный колпак на голове'
-        },
-        {
-          tag: 'Кот с бенгальским огнём',
-          text: 'Искры летят, настроение супер',
-          badge: '🐱🎆',
-          caption: 'Праздничный салют в лапе'
-        },
-        {
-          tag: 'Поп-коты под снегопадом',
-          text: 'Смотрим на снежок и удивляемся',
-          badge: '🐱❄️',
-          caption: 'Два кота в снежном вихре'
-        }
+        { src: './IMG_8072.jpeg', tag: 'Кот #1 • IMG_8072', text: 'На носу уже новый год' },
+        { src: './IMG_8073.jpeg', tag: 'Кот #2 • IMG_8073', text: 'Что-то я замотался в конце года' },
+        { src: './IMG_8074.jpeg', tag: 'Кот #3 • IMG_8074', text: 'С наступающим вас новым годом, мои дорогие смешнявчики' },
+        { src: './IMG_8075.jpeg', tag: 'Кот #4 • IMG_8075', text: 'А можно вопрос: что тут творится' },
+        { src: './IMG_8076.jpeg', tag: 'Кот #5 • IMG_8076', text: 'Праздничный бенгальский огонь' },
+        { src: './IMG_8077.jpeg', tag: 'Кот #6 • IMG_8077', text: 'Снежок идёт, настроение топ' },
+        { src: './IMG_8078.jpeg', tag: 'Кот #7 • IMG_8078', text: 'В колпаке на зимнем вайбе' },
+        { src: './IMG_8079.jpeg', tag: 'Кот #8 • IMG_8079', text: 'В шарфе и с колой наготове' }
       ];
-
-      function buildCatSvgDataUri(meme) {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-          <rect width="400" height="400" rx="28" fill="#2b0910"/>
-          <rect x="14" y="14" width="372" height="372" rx="20" fill="#f6ede0" stroke="#1d1513" stroke-width="4"/>
-          <circle cx="200" cy="145" r="78" fill="#efe2cf" stroke="#1d1513" stroke-width="4"/>
-          <text x="200" y="172" text-anchor="middle" font-size="76">${meme.badge}</text>
-          <text x="200" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#b81d24">${escapeXml(meme.tag)}</text>
-          <text x="200" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#5c4942">${escapeXml(meme.caption)}</text>
-          <line x1="56" y1="316" x2="344" y2="316" stroke="#1d1513" stroke-dasharray="6 6" stroke-width="2"/>
-          <text x="200" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d1513">ЛАНАБАНАНА &amp; КОКОСИК</text>
-        </svg>`;
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      }
-
-      function escapeXml(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
 
       const LOVE_NOTES = [
         'Ланабанана и Кокосик — лучшая команда с 28.12.2025 ❤️',
@@ -1632,7 +1569,7 @@
         if (catEl) catEl.textContent = meme.tag;
         if (txtEl) txtEl.textContent = meme.text;
         if (imgEl) {
-          imgEl.src = buildCatSvgDataUri(meme);
+          imgEl.src = meme.src;
           imgEl.alt = meme.text;
         }
       }
