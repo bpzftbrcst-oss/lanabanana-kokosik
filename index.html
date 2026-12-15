@@ -45,6 +45,14 @@
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
       scroll-behavior: smooth;
+      transition: filter 0.25s ease;
+    }
+
+    body.grinch-chaos {
+      background-image:
+        linear-gradient(156deg, transparent 0%, transparent 34%, rgba(47, 82, 51, 0.65) 34%, rgba(47, 82, 51, 0.65) 62%, transparent 62%),
+        radial-gradient(circle at 20% 15%, rgba(184, 29, 36, 0.55) 0%, transparent 45%),
+        linear-gradient(180deg, #1b381e 0%, #3d060e 55%, #162918 100%);
     }
 
     .page-shell {
@@ -61,7 +69,7 @@
       padding: 0 16px;
     }
 
-    /* Праздничная строка в духе новогодней газеты */
+    /* Бегущая строка */
     .marquee-wrap {
       width: 100%;
       max-width: 100%;
@@ -76,6 +84,11 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 8px 0;
+    }
+
+    body.grinch-chaos .marquee-wrap {
+      background: #e2ede3;
+      color: var(--pine-acc);
     }
 
     .marquee-track {
@@ -94,7 +107,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Шапка в стиле редакционного выпуска */
+    /* Шапка */
     .topbar {
       position: sticky;
       top: 0;
@@ -225,20 +238,20 @@
     .btn-primary {
       background: var(--crimson-acc);
       color: var(--paper-cream);
-      padding: 12px 22px;
-      font-size: 14px;
-      box-shadow: 0 6px 0 var(--ink-dark);
+      padding: 12px 20px;
+      font-size: 13px;
+      box-shadow: 0 5px 0 var(--ink-dark);
     }
 
     .btn-primary:active {
       transform: translateY(3px);
-      box-shadow: 0 3px 0 var(--ink-dark);
+      box-shadow: 0 2px 0 var(--ink-dark);
     }
 
     .btn-paper {
       background: var(--paper-cream);
       color: var(--ink-dark);
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-size: 13px;
       box-shadow: 0 4px 0 rgba(29, 22, 20, 0.35);
     }
@@ -246,7 +259,7 @@
     .btn-pine {
       background: var(--pine-acc);
       color: var(--paper-cream);
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-size: 13px;
       box-shadow: 0 4px 0 var(--ink-dark);
     }
@@ -273,9 +286,9 @@
       font-weight: 800;
     }
 
-    /* Главный постер-баннер */
+    /* Главный постер */
     .hero {
-      padding: 28px 0 22px;
+      padding: 26px 0 18px;
       text-align: center;
     }
 
@@ -283,9 +296,8 @@
       background: var(--paper-cream);
       border: 2px solid var(--ink-dark);
       border-radius: var(--radius-lg);
-      padding: 26px 18px;
+      padding: 24px 18px;
       box-shadow: var(--shadow-card);
-      position: relative;
     }
 
     .edition-strip {
@@ -306,10 +318,9 @@
 
     .hero-display {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(40px, 9vw, 76px);
+      font-size: clamp(38px, 8.8vw, 74px);
       font-weight: 700;
       line-height: 0.96;
-      letter-spacing: -0.01em;
       text-transform: uppercase;
       color: var(--ink-dark);
       margin: 0;
@@ -325,8 +336,8 @@
     }
 
     .hero-lead {
-      max-width: 620px;
-      margin: 0 auto 20px;
+      max-width: 640px;
+      margin: 0 auto 18px;
       font-size: clamp(14px, 3.5vw, 16px);
       line-height: 1.55;
       color: var(--ink-muted);
@@ -340,7 +351,6 @@
       gap: 10px;
     }
 
-    /* Разделитель секций в стиле постеров */
     .section-divider {
       display: flex;
       align-items: center;
@@ -368,7 +378,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .paper-card {
@@ -432,9 +442,8 @@
       font-weight: 700;
     }
 
-    /* Секции */
     section.block-section {
-      padding: 20px 0 12px;
+      padding: 18px 0 10px;
     }
 
     .section-head {
@@ -466,13 +475,13 @@
     }
 
     .section-desc-light {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
       font-size: 14px;
-      color: rgba(244, 234, 216, 0.84);
+      color: rgba(244, 234, 216, 0.85);
     }
 
-    /* Фильтры меню */
+    /* Фильтры и коктейли */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -496,7 +505,6 @@
       box-shadow: 0 4px 0 var(--ink-dark);
     }
 
-    /* Карточки коктейлей */
     .drinks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -574,6 +582,14 @@
       color: var(--crimson-acc);
     }
 
+    /* Кастомный заказ в чек */
+    .custom-order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
     /* Рулетка */
     .roulette-box {
       background: var(--paper-cream);
@@ -589,8 +605,8 @@
 
     .wheel-stage {
       position: relative;
-      width: 244px;
-      height: 244px;
+      width: 240px;
+      height: 240px;
       max-width: 100%;
       margin: 0 auto;
       display: grid;
@@ -608,7 +624,6 @@
       border-left: 13px solid transparent;
       border-right: 13px solid transparent;
       border-top: 24px solid var(--crimson-acc);
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
     }
 
     .wheel-disc {
@@ -616,7 +631,6 @@
       height: 100%;
       border-radius: 50%;
       border: 5px solid var(--ink-dark);
-      box-shadow: 0 10px 24px rgba(29, 22, 20, 0.22);
       background: conic-gradient(
         #b81d24 0deg 45deg,
         #f4ead8 45deg 90deg,
@@ -642,7 +656,6 @@
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 800;
       font-size: 12px;
-      color: var(--ink-dark);
       z-index: 4;
     }
 
@@ -662,7 +675,7 @@
       margin: 4px 0;
     }
 
-    /* Блок приколов по референсам */
+    /* Приколы */
     .pranks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -691,22 +704,82 @@
       line-height: 1.15;
     }
 
-    .prank-banner.goat {
-      background: #f9e4e2;
+    .prank-banner.goat { background: #f9e4e2; color: var(--crimson-acc); }
+    .prank-banner.grinch { background: #e2ede3; color: var(--pine-acc); }
+    .prank-banner.alone { background: #fff1e6; color: #8f161c; }
+
+    /* Мини-игра «Поймай шарик / Анти-будильник Гринча» */
+    .game-card {
+      background: var(--paper-cream);
+      border: 2px solid var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--paper-warm);
+      border: 1px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .game-stat {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .game-stat span {
       color: var(--crimson-acc);
+      font-size: 16px;
     }
 
-    .prank-banner.grinch {
-      background: #e2ede3;
-      color: var(--pine-acc);
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto 14px;
     }
 
-    .prank-banner.alone {
-      background: #fff1e6;
-      color: #8f161c;
+    .hole-btn {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid var(--ink-dark);
+      background: var(--paper-warm);
+      font-size: 30px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.14s ease;
+      user-select: none;
     }
 
-    /* Карточки любви, букетики и моменты */
+    .hole-btn.active-good {
+      background: #ffe0e0;
+      box-shadow: inset 0 0 0 2px var(--crimson-acc);
+      transform: scale(1.02);
+    }
+
+    .hole-btn.active-bad {
+      background: #dceadf;
+      box-shadow: inset 0 0 0 2px var(--pine-acc);
+    }
+
+    .hole-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Букетики, записки, моменты */
     .love-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -878,17 +951,17 @@
 </head>
 <body>
   <div class="page-shell" id="top">
-    <!-- Газетно-праздничная бегущая строка -->
+    <!-- Бегущая строка -->
     <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
+      <div class="marquee-track" id="marqueeTrack">
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
         <span>ВМЕСТЕ С 28.12.2025 🎄</span>
         <span>ПУСТЬ ЖИЗНЬ БУДЕТ КАК ИГРИСТОЕ ✨</span>
-        <span>ПРИКОЛЫ • КОКТЕЙЛИ • ЧЕКИ ★</span>
+        <span>ПРИКОЛЫ • КОКТЕЙЛИ • МИНИ-ИГРА • ЧЕКИ ★</span>
         <span>★ ЛАНАБАНАНА И КОКОСИК ★</span>
         <span>ВМЕСТЕ С 28.12.2025 🎄</span>
         <span>ПУСТЬ ЖИЗНЬ БУДЕТ КАК ИГРИСТОЕ ✨</span>
-        <span>ПРИКОЛЫ • КОКТЕЙЛИ • ЧЕКИ ★</span>
+        <span>ПРИКОЛЫ • КОКТЕЙЛИ • МИНИ-ИГРА • ЧЕКИ ★</span>
       </div>
     </div>
 
@@ -931,19 +1004,20 @@
           <h1 class="hero-display">Ланабанана &amp; Кокосик</h1>
           <div class="hero-script-sub">Пусть всё будет как игристое — лёгким и бьющим через край ✨</div>
           <p class="hero-lead">
-            Праздничный бар и сборник домашних приколов для двоих: авторские коктейли, рулетка настроения,
-            счётчик букетиков и тёплые моменты.
+            Праздничный бар, домашние приколы, свой заказ в чек и мини-игра на скорость.
           </p>
 
           <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary" id="scrollMenuBtn">Открыть меню 🍸</button>
-            <button type="button" class="btn btn-paper" id="scrollRouletteBtn">Крутить рулетку 🎡</button>
+            <button type="button" class="btn btn-primary" id="scrollMenuBtn">Меню 🍸</button>
+            <button type="button" class="btn btn-paper" id="scrollRouletteBtn">Рулетка 🎡</button>
             <button type="button" class="btn btn-paper" id="scrollPranksBtn">Приколы 🐐</button>
-            <button type="button" class="btn btn-paper" id="openBackupBtn">💾 Бэкап / JSON</button>
+            <button type="button" class="btn btn-paper" id="scrollGameBtn">Мини-игра 🎮</button>
+            <button type="button" class="btn btn-pine" id="grinchModeBtn">Вредный режим 🎄</button>
+            <button type="button" class="btn btn-paper" id="openBackupBtn">💾 JSON</button>
           </div>
         </div>
 
-        <!-- Счётчики и таймер с 28.12.2025 -->
+        <!-- Таймер и счётчики -->
         <div class="stats-grid">
           <div class="paper-card">
             <div class="card-kicker">Таймер с 28.12.2025</div>
@@ -957,7 +1031,7 @@
           </div>
 
           <div class="paper-card">
-            <div class="card-kicker">Заказано напитков</div>
+            <div class="card-kicker">Заказано напитков и штук</div>
             <div class="stat-value" id="totalOrdersCount">0</div>
             <div class="stat-sub" id="lastOrderSummary">Пока заказов нет — выбери коктейль ниже</div>
           </div>
@@ -978,7 +1052,7 @@
           <span class="section-kicker-light">MIDNIGHT • Новогодний коктейльный бар</span>
           <h2 class="section-title-light">Коктейльное меню</h2>
           <p class="section-desc-light">
-            Основная коллекция и коллекция с игристым. Нажимай «Заказать» — позиция сразу попадёт в ваш чек.
+            Основная коллекция и коллекция с игристым — плюс можно собрать свой заказ прямо в чек.
           </p>
         </div>
 
@@ -989,6 +1063,16 @@
         </div>
 
         <div class="drinks-grid" id="drinksGrid"></div>
+
+        <!-- Конструктор своего заказа в чек -->
+        <div class="paper-card" style="margin-top:16px;">
+          <div class="card-kicker">Свой заказ в чек</div>
+          <div class="custom-order-grid">
+            <input type="text" class="input-field" id="customOrderTitle" placeholder="Название (например, Тёплый мандарин)" />
+            <input type="text" class="input-field" id="customOrderPrice" placeholder="Оплата (например, 3 поцелуйчика 💋)" />
+            <button type="button" class="btn btn-primary btn-sm" id="addCustomOrderBtn">+ В чек</button>
+          </div>
+        </div>
       </section>
 
       <div class="section-divider">✦ РУЛЕТКА НАСТРОЕНИЯ ✦</div>
@@ -1025,14 +1109,11 @@
 
       <div class="section-divider">✦ ПРИКОЛЫ И ПОСТЕР-ШТУКИ ✦</div>
 
-      <!-- Блок приколов по референсным картинкам -->
+      <!-- Блок приколов -->
       <section class="block-section" id="pranksSection">
         <div class="section-head">
           <span class="section-kicker-light">Праздничный угар и вайб</span>
           <h2 class="section-title-light">Приколы</h2>
-          <p class="section-desc-light">
-            Козлёнок среди красных шаров, вредный Гринч и режим «Один дома» — крути карточки под настроение.
-          </p>
         </div>
 
         <div class="pranks-grid">
@@ -1065,6 +1146,47 @@
         </div>
       </section>
 
+      <div class="section-divider">✦ МИНИ-ИГРА: ПОЙМАЙ ШАРИК ✦</div>
+
+      <!-- Мини-игра «Поймай шарик / Не задень будильник» -->
+      <section class="block-section" id="gameSection">
+        <div class="section-head">
+          <span class="section-kicker-light">Быстрый раунд на 20 секунд</span>
+          <h2 class="section-title-light">Лови шарики и игристое</h2>
+          <p class="section-desc-light">
+            Жми по 🔴, 🥂 и 🐐 за очки, а будильник ⏰ не трогай — он сбивает серию.
+          </p>
+        </div>
+
+        <div class="game-card">
+          <div class="game-hud">
+            <div class="game-stat">Очки: <span id="gameScore">0</span></div>
+            <div class="game-stat">Рекорд: <span id="gameBest">0</span></div>
+            <div class="game-stat">Время: <span id="gameTimeLeft">20</span>с</div>
+          </div>
+
+          <div class="game-board" id="gameBoard">
+            <button type="button" class="hole-btn" data-hole="0">•</button>
+            <button type="button" class="hole-btn" data-hole="1">•</button>
+            <button type="button" class="hole-btn" data-hole="2">•</button>
+            <button type="button" class="hole-btn" data-hole="3">•</button>
+            <button type="button" class="hole-btn" data-hole="4">•</button>
+            <button type="button" class="hole-btn" data-hole="5">•</button>
+            <button type="button" class="hole-btn" data-hole="6">•</button>
+            <button type="button" class="hole-btn" data-hole="7">•</button>
+            <button type="button" class="hole-btn" data-hole="8">•</button>
+          </div>
+
+          <div class="btn-row" style="justify-content:space-between;">
+            <div class="stat-sub" id="gameVerdict">Нажми «Старт» и набей комбо!</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="startGameBtn">Старт раунда ▶</button>
+              <button type="button" class="btn btn-paper btn-sm" id="claimPrizeBtn">Приз в чек 🎁</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="section-divider">✦ ЦВЕТОЧКИ, ЗАПИСКИ И МОМЕНТЫ ✦</div>
 
       <!-- Букетики и записки -->
@@ -1084,7 +1206,10 @@
             <div class="love-note-box" id="loveNoteText">
               Ланабанана и Кокосик — лучшая команда с 28.12.2025 ❤️
             </div>
-            <button type="button" class="btn btn-paper btn-sm" id="nextLoveNoteBtn">Другая записка ✨</button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-paper btn-sm" id="nextLoveNoteBtn">Другая записка ✨</button>
+              <button type="button" class="btn btn-pine btn-sm" id="copyLoveNoteBtn">Скопировать 📋</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1157,82 +1282,18 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'lanabanana_kokosik_holiday_v3';
+      const STORAGE_KEY = 'lanabanana_kokosik_holiday_all_v4';
       const START_DATE = new Date('2025-12-28T00:00:00');
 
       const COCKTAILS = [
-        {
-          id: 'ruby-kiss',
-          name: 'RUBY KISS',
-          collection: 'main',
-          collectionLabel: 'Основная коллекция',
-          emoji: '🍒',
-          ingredients: 'джин, клюквенный морс, лимонный сок, сахарный сироп',
-          price: '3 поцелуйчика 💋'
-        },
-        {
-          id: 'golden-passion',
-          name: 'GOLDEN PASSION',
-          collection: 'main',
-          collectionLabel: 'Основная коллекция',
-          emoji: '🥭',
-          ingredients: 'джин, манговый сок, апельсиновый сок, лимонный сок',
-          price: '2 крепких обнимашки 🤗'
-        },
-        {
-          id: 'red-flame',
-          name: 'RED FLAME',
-          collection: 'main',
-          collectionLabel: 'Основная коллекция',
-          emoji: '🌶️',
-          ingredients: 'водка, томатный сок, лимонный сок, табаско, вустерский соус, соль, перец',
-          price: '4 улыбки 😊'
-        },
-        {
-          id: 'velvet-snow',
-          name: 'VELVET SNOW',
-          collection: 'main',
-          collectionLabel: 'Основная коллекция',
-          emoji: '🥥',
-          ingredients: 'джин, ананасовый сок, кокосовое молоко, сливки, ваниль',
-          price: '5 поцелуйчиков в щёчку 😘'
-        },
-        {
-          id: 'midnight-berry',
-          name: 'MIDNIGHT BERRY',
-          collection: 'main',
-          collectionLabel: 'Основная коллекция',
-          emoji: '🍓',
-          ingredients: 'джин, вишнёвый сок, малина, лимонный сок, сахарный сироп',
-          price: '3 обнимашки + комплимент 💕'
-        },
-        {
-          id: 'ruby-spark',
-          name: 'RUBY SPARK',
-          collection: 'sparkling',
-          collectionLabel: 'Коллекция с игристым',
-          emoji: '🥂',
-          ingredients: 'игристое brut, клюквенный морс, джин, лимонный сок',
-          price: '4 поцелуйчика 💋'
-        },
-        {
-          id: 'golden-bubbles',
-          name: 'GOLDEN BUBBLES',
-          collection: 'sparkling',
-          collectionLabel: 'Коллекция с игристым',
-          emoji: '✨',
-          ingredients: 'игристое brut, апельсиновый сок, джин',
-          price: '3 улыбки + обнимашка 🥰'
-        },
-        {
-          id: 'midnight-royale',
-          name: 'MIDNIGHT ROYALE',
-          collection: 'sparkling',
-          collectionLabel: 'Коллекция с игристым',
-          emoji: '🍇',
-          ingredients: 'игристое brut, вишнёвый сок, джин, сахарный сироп, малина',
-          price: '5 поцелуйчиков и признание ❤️'
-        }
+        { id: 'ruby-kiss', name: 'RUBY KISS', collection: 'main', collectionLabel: 'Основная коллекция', emoji: '🍒', ingredients: 'джин, клюквенный морс, лимонный сок, сахарный сироп', price: '3 поцелуйчика 💋' },
+        { id: 'golden-passion', name: 'GOLDEN PASSION', collection: 'main', collectionLabel: 'Основная коллекция', emoji: '🥭', ingredients: 'джин, манговый сок, апельсиновый сок, лимонный сок', price: '2 крепких обнимашки 🤗' },
+        { id: 'red-flame', name: 'RED FLAME', collection: 'main', collectionLabel: 'Основная коллекция', emoji: '🌶️', ingredients: 'водка, томатный сок, лимонный сок, табаско, вустерский соус, соль, перец', price: '4 улыбки 😊' },
+        { id: 'velvet-snow', name: 'VELVET SNOW', collection: 'main', collectionLabel: 'Основная коллекция', emoji: '🥥', ingredients: 'джин, ананасовый сок, кокосовое молоко, сливки, ваниль', price: '5 поцелуйчиков в щёчку 😘' },
+        { id: 'midnight-berry', name: 'MIDNIGHT BERRY', collection: 'main', collectionLabel: 'Основная коллекция', emoji: '🍓', ingredients: 'джин, вишнёвый сок, малина, лимонный сок, сахарный сироп', price: '3 обнимашки + комплимент 💕' },
+        { id: 'ruby-spark', name: 'RUBY SPARK', collection: 'sparkling', collectionLabel: 'Коллекция с игристым', emoji: '🥂', ingredients: 'игристое brut, клюквенный морс, джин, лимонный сок', price: '4 поцелуйчика 💋' },
+        { id: 'golden-bubbles', name: 'GOLDEN BUBBLES', collection: 'sparkling', collectionLabel: 'Коллекция с игристым', emoji: '✨', ingredients: 'игристое brut, апельсиновый сок, джин', price: '3 улыбки + обнимашка 🥰' },
+        { id: 'midnight-royale', name: 'MIDNIGHT ROYALE', collection: 'sparkling', collectionLabel: 'Коллекция с игристым', emoji: '🍇', ingredients: 'игристое brut, вишнёвый сок, джин, сахарный сироп, малина', price: '5 поцелуйчиков и признание ❤️' }
       ];
 
       const GOAT_PRANKS = [
@@ -1260,12 +1321,15 @@
         'В этом баре главный ингредиент — любовь без срока годности 🎄'
       ];
 
+      const GOOD_ICONS = ['🔴', '🥂', '🐐', '✨'];
+
       const DEFAULT_STATE = {
         bouquets: 0,
         noteIndex: 0,
         goatIndex: 0,
         grinchIndex: 0,
         aloneIndex: 0,
+        bestGameScore: 0,
         orders: [],
         moments: [
           {
@@ -1283,6 +1347,16 @@
       let wheelRotation = 0;
       let isSpinning = false;
       let pendingPhotoData = '';
+      let grinchChaosActive = false;
+
+      // Состояние мини-игры
+      let gameRunning = false;
+      let gameScore = 0;
+      let gameTimeLeft = 20;
+      let activeHole = -1;
+      let activeIsBad = false;
+      let gameTickTimer = null;
+      let holeSpawnTimer = null;
 
       function loadState() {
         try {
@@ -1295,6 +1369,7 @@
             goatIndex: Number(parsed.goatIndex) || 0,
             grinchIndex: Number(parsed.grinchIndex) || 0,
             aloneIndex: Number(parsed.aloneIndex) || 0,
+            bestGameScore: Number(parsed.bestGameScore) || 0,
             orders: Array.isArray(parsed.orders) ? parsed.orders : [],
             moments: Array.isArray(parsed.moments) && parsed.moments.length ? parsed.moments : structuredClone(DEFAULT_STATE.moments)
           };
@@ -1323,7 +1398,7 @@
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => {
           toast.classList.remove('show');
-        }, 2200);
+        }, 2300);
       }
 
       function updateTimer() {
@@ -1379,22 +1454,24 @@
         `).join('');
       }
 
-      function orderCocktail(drinkId) {
-        const drink = COCKTAILS.find(d => d.id === drinkId);
-        if (!drink) return;
-
+      function addOrderItem(name, price) {
         const timeLabel = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         state.orders.unshift({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          name: drink.name,
-          price: drink.price,
+          name,
+          price,
           time: timeLabel
         });
-
         saveState();
         renderStats();
         renderOrdersModal();
-        showToast(`Добавлено в чек: ${drink.name} 🍸`);
+        showToast(`В чеке: ${name} 🧾`);
+      }
+
+      function orderCocktail(drinkId) {
+        const drink = COCKTAILS.find(d => d.id === drinkId);
+        if (!drink) return;
+        addOrderItem(drink.name, drink.price);
       }
 
       function renderPranks() {
@@ -1424,9 +1501,11 @@
         const bqStatEl = document.getElementById('bouquetsStatValue');
         const bqCounterEl = document.getElementById('bouquetCounter');
         const noteEl = document.getElementById('loveNoteText');
+        const bestEl = document.getElementById('gameBest');
 
         if (totalEl) totalEl.textContent = String(state.orders.length);
         if (badgeEl) badgeEl.textContent = String(state.orders.length);
+        if (bestEl) bestEl.textContent = String(state.bestGameScore);
 
         if (lastEl) {
           if (state.orders.length > 0) {
@@ -1458,8 +1537,8 @@
         container.innerHTML = state.orders.map(order => `
           <div class="order-item">
             <div>
-              <strong>${order.name}</strong>
-              <div class="stat-sub">${order.price} • ${order.time}</div>
+              <strong>${escapeHtml(order.name)}</strong>
+              <div class="stat-sub">${escapeHtml(order.price)} • ${escapeHtml(order.time)}</div>
             </div>
             <button type="button" class="btn btn-paper btn-sm" data-remove-order="${order.id}">✕</button>
           </div>
@@ -1500,9 +1579,7 @@
         const delta = ((targetAngle - currentMod) + 360) % 360;
 
         wheelRotation += 1440 + delta;
-        if (disc) {
-          disc.style.transform = `rotate(${wheelRotation}deg)`;
-        }
+        if (disc) disc.style.transform = `rotate(${wheelRotation}deg)`;
 
         currentWheelDrink = chosen;
         showToast('Рулетка крутится...');
@@ -1521,6 +1598,90 @@
         }, 3250);
       }
 
+      // Мини-игра
+      function clearHoles() {
+        activeHole = -1;
+        activeIsBad = false;
+        document.querySelectorAll('#gameBoard .hole-btn').forEach(btn => {
+          btn.textContent = '•';
+          btn.classList.remove('active-good', 'active-bad');
+        });
+      }
+
+      function spawnNextTarget() {
+        clearHoles();
+        if (!gameRunning) return;
+
+        const nextIdx = Math.floor(Math.random() * 9);
+        const isBad = Math.random() < 0.25;
+        const btn = document.querySelector(`#gameBoard [data-hole="${nextIdx}"]`);
+
+        activeHole = nextIdx;
+        activeIsBad = isBad;
+
+        if (btn) {
+          if (isBad) {
+            btn.textContent = '⏰';
+            btn.classList.add('active-bad');
+          } else {
+            btn.textContent = GOOD_ICONS[Math.floor(Math.random() * GOOD_ICONS.length)];
+            btn.classList.add('active-good');
+          }
+        }
+      }
+
+      function startMiniGame() {
+        clearInterval(gameTickTimer);
+        clearInterval(holeSpawnTimer);
+        clearHoles();
+
+        gameRunning = true;
+        gameScore = 0;
+        gameTimeLeft = 20;
+
+        const scoreEl = document.getElementById('gameScore');
+        const timeEl = document.getElementById('gameTimeLeft');
+        const verdictEl = document.getElementById('gameVerdict');
+        if (scoreEl) scoreEl.textContent = '0';
+        if (timeEl) timeEl.textContent = '20';
+        if (verdictEl) verdictEl.textContent = 'Раунд пошёл! Лови шарики и коктейли!';
+
+        spawnNextTarget();
+        holeSpawnTimer = setInterval(spawnNextTarget, 760);
+
+        gameTickTimer = setInterval(() => {
+          gameTimeLeft -= 1;
+          const tEl = document.getElementById('gameTimeLeft');
+          if (tEl) tEl.textContent = String(Math.max(0, gameTimeLeft));
+
+          if (gameTimeLeft <= 0) {
+            finishMiniGame();
+          }
+        }, 1000);
+      }
+
+      function finishMiniGame() {
+        gameRunning = false;
+        clearInterval(gameTickTimer);
+        clearInterval(holeSpawnTimer);
+        clearHoles();
+
+        if (gameScore > state.bestGameScore) {
+          state.bestGameScore = gameScore;
+          saveState();
+        }
+        renderStats();
+
+        const verdictEl = document.getElementById('gameVerdict');
+        const rank = gameScore >= 14
+          ? 'Легенда праздничного бара!'
+          : gameScore >= 7
+            ? 'Отличный улов для двоих!'
+            : 'Разминка засчитана!';
+        if (verdictEl) verdictEl.textContent = `Итог: ${gameScore} очков — ${rank}`;
+        showToast(`Раунд окончен: ${gameScore} очков!`);
+      }
+
       function openModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('open');
@@ -1532,6 +1693,35 @@
       }
 
       function bindEvents() {
+        // Вредный режим Гринча
+        const grinchModeBtn = document.getElementById('grinchModeBtn');
+        if (grinchModeBtn) {
+          grinchModeBtn.addEventListener('click', () => {
+            grinchChaosActive = !grinchChaosActive;
+            document.body.classList.toggle('grinch-chaos', grinchChaosActive);
+            grinchModeBtn.textContent = grinchChaosActive ? 'Обычный режим 🎄' : 'Вредный режим 🎄';
+            showToast(grinchChaosActive ? 'Включён вредный режим Гринча!' : 'Вернули классический праздничный стиль');
+          });
+        }
+
+        // Навигация
+        const navMap = [
+          ['scrollMenuBtn', 'menuSection'],
+          ['scrollRouletteBtn', 'rouletteSection'],
+          ['scrollPranksBtn', 'pranksSection'],
+          ['scrollGameBtn', 'gameSection']
+        ];
+        navMap.forEach(([btnId, secId]) => {
+          const b = document.getElementById(btnId);
+          if (b) {
+            b.addEventListener('click', () => {
+              const s = document.getElementById(secId);
+              if (s) s.scrollIntoView({ behavior: 'smooth' });
+            });
+          }
+        });
+
+        // Фильтры и заказ коктейлей
         const filterBar = document.getElementById('menuFilters');
         if (filterBar) {
           filterBar.addEventListener('click', (e) => {
@@ -1554,30 +1744,21 @@
           });
         }
 
-        const scrollMenuBtn = document.getElementById('scrollMenuBtn');
-        if (scrollMenuBtn) {
-          scrollMenuBtn.addEventListener('click', () => {
-            const sec = document.getElementById('menuSection');
-            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        // Свой заказ в чек
+        const addCustomOrderBtn = document.getElementById('addCustomOrderBtn');
+        if (addCustomOrderBtn) {
+          addCustomOrderBtn.addEventListener('click', () => {
+            const titleEl = document.getElementById('customOrderTitle');
+            const priceEl = document.getElementById('customOrderPrice');
+            const title = (titleEl && titleEl.value.trim()) || 'Особый заказ';
+            const price = (priceEl && priceEl.value.trim()) || 'поцелуйчик 💋';
+            addOrderItem(title, price);
+            if (titleEl) titleEl.value = '';
+            if (priceEl) priceEl.value = '';
           });
         }
 
-        const scrollRouletteBtn = document.getElementById('scrollRouletteBtn');
-        if (scrollRouletteBtn) {
-          scrollRouletteBtn.addEventListener('click', () => {
-            const sec = document.getElementById('rouletteSection');
-            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-          });
-        }
-
-        const scrollPranksBtn = document.getElementById('scrollPranksBtn');
-        if (scrollPranksBtn) {
-          scrollPranksBtn.addEventListener('click', () => {
-            const sec = document.getElementById('pranksSection');
-            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-          });
-        }
-
+        // Рулетка
         const spinBtn = document.getElementById('spinWheelBtn');
         if (spinBtn) spinBtn.addEventListener('click', spinWheel);
 
@@ -1588,6 +1769,7 @@
           });
         }
 
+        // Приколы
         const nextGoatBtn = document.getElementById('nextGoatBtn');
         if (nextGoatBtn) {
           nextGoatBtn.addEventListener('click', () => {
@@ -1615,6 +1797,40 @@
           });
         }
 
+        // Мини-игра
+        const startGameBtn = document.getElementById('startGameBtn');
+        if (startGameBtn) startGameBtn.addEventListener('click', startMiniGame);
+
+        const gameBoard = document.getElementById('gameBoard');
+        if (gameBoard) {
+          gameBoard.addEventListener('click', (e) => {
+            const holeBtn = e.target.closest('[data-hole]');
+            if (!holeBtn || !gameRunning) return;
+            const idx = Number(holeBtn.getAttribute('data-hole'));
+            if (idx !== activeHole) return;
+
+            if (activeIsBad) {
+              gameScore = Math.max(0, gameScore - 2);
+              showToast('Будильник! -2 очка ⏰');
+            } else {
+              gameScore += 1;
+            }
+
+            const scoreEl = document.getElementById('gameScore');
+            if (scoreEl) scoreEl.textContent = String(gameScore);
+            spawnNextTarget();
+          });
+        }
+
+        const claimPrizeBtn = document.getElementById('claimPrizeBtn');
+        if (claimPrizeBtn) {
+          claimPrizeBtn.addEventListener('click', () => {
+            const rewardLabel = gameScore > 0 ? `Приз за игру (${gameScore} очков)` : 'Праздничный приз';
+            addOrderItem(rewardLabel, 'обнимашки и вкусняшки 🎁');
+          });
+        }
+
+        // Букетики и записки
         const addBouquetBtn = document.getElementById('addBouquetBtn');
         if (addBouquetBtn) {
           addBouquetBtn.addEventListener('click', () => {
@@ -1644,6 +1860,23 @@
           });
         }
 
+        const copyLoveNoteBtn = document.getElementById('copyLoveNoteBtn');
+        if (copyLoveNoteBtn) {
+          copyLoveNoteBtn.addEventListener('click', () => {
+            const text = LOVE_NOTES[Math.abs(state.noteIndex) % LOVE_NOTES.length];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(() => {
+                showToast('Записка скопирована 📋');
+              }).catch(() => {
+                showToast(text);
+              });
+            } else {
+              showToast(text);
+            }
+          });
+        }
+
+        // Моменты
         const photoInput = document.getElementById('momentPhotoInput');
         if (photoInput) {
           photoInput.addEventListener('change', (e) => {
@@ -1686,6 +1919,7 @@
           });
         }
 
+        // Чеки
         const openReceiptsBtn = document.getElementById('openReceiptsBtn');
         if (openReceiptsBtn) {
           openReceiptsBtn.addEventListener('click', () => {
@@ -1723,6 +1957,7 @@
           });
         }
 
+        // Бэкап JSON
         const openBackupBtn = document.getElementById('openBackupBtn');
         if (openBackupBtn) {
           openBackupBtn.addEventListener('click', () => {
@@ -1766,6 +2001,7 @@
                   goatIndex: Number(imported.goatIndex) || 0,
                   grinchIndex: Number(imported.grinchIndex) || 0,
                   aloneIndex: Number(imported.aloneIndex) || 0,
+                  bestGameScore: Number(imported.bestGameScore) || 0,
                   orders: Array.isArray(imported.orders) ? imported.orders : [],
                   moments: Array.isArray(imported.moments) && imported.moments.length ? imported.moments : state.moments
                 };
