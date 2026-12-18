@@ -67,6 +67,20 @@
     .hero-anim-2 { animation: heroFadeUp 0.95s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero-anim-3 { animation: heroFadeUp 0.95s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-text,
+      .hero-anim-1,
+      .hero-anim-2,
+      .hero-anim-3,
+      .shimmer-gold,
+      .hero-date {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     .wrap {
       max-width: 540px;
       margin: 0 auto;
@@ -77,7 +91,7 @@
       padding: 0 14px;
       position: relative;
       z-index: 3;
-      margin-top: -18px;
+      margin-top: -22px;
     }
 
     .btn {
@@ -109,14 +123,16 @@
       letter-spacing: 0.04em;
     }
 
-    /* Сплошной постер без верхней панели и без рамок */
+    /* Сплошной постер без верхней строки и без рамок */
     .hero-full {
       position: relative;
       width: 100%;
       min-height: 100svh;
       max-height: 920px;
       overflow: hidden;
-      background: #16070b;
+      background:
+        radial-gradient(circle at 50% 65%, rgba(143, 29, 36, 0.35) 0%, transparent 65%),
+        #16070b;
     }
 
     .hero-full-img {
@@ -138,7 +154,7 @@
         rgba(22, 7, 11, 0.45) 0%,
         rgba(22, 7, 11, 0.08) 38%,
         rgba(22, 7, 11, 0.08) 72%,
-        rgba(22, 7, 11, 0.68) 89%,
+        rgba(22, 7, 11, 0.72) 89%,
         #16070b 100%
       );
       pointer-events: none;
@@ -149,7 +165,7 @@
       position: relative;
       z-index: 2;
       min-height: inherit;
-      padding: 46px 20px 245px;
+      padding: 46px 20px 255px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -617,7 +633,14 @@
   <main class="wrap">
     <!-- Сплошной постер без верхней строки и без рамок -->
     <section class="hero-full" id="top">
-      <img class="hero-full-img" src="./hero-31-12.jpg" alt="Новогодний вечер 31.12.2026" onerror="this.style.display='none'" />
+      <img
+        class="hero-full-img"
+        id="heroImg"
+        src="./hero-31-12.jpg"
+        alt="Новогодний вечер 31.12.2026"
+        data-fallbacks='["./hero-31-12.jpeg","./hero-31-12.png","./HERO-31-12.JPG"]'
+        onerror="handleHeroFallback(this)"
+      />
       <div class="hero-full-vignette"></div>
       <div class="hero-full-inner">
         <div class="hero-anim-1">
@@ -626,7 +649,7 @@
         </div>
 
         <div class="hero-anim-2">
-          <div class="kicker" style="letter-spacing:0.15em;">Уютный вечер • Живой джаз • Бар Ксении</div>
+          <div class="kicker" style="letter-spacing:0.15em;">Уютный вечер • Тёплый свет • Бар Ксении</div>
           <h1 class="shimmer-gold">Новогодний вечер</h1>
           <p class="hero-sub">
             Коктейли от спешалти бармена Ксении, тёплые тосты и ночь до курантов.
@@ -667,7 +690,7 @@
             <div class="letter-sheet">
               <p>Дорогие гости и наши самые близкие люди,</p>
               <p>
-                Мы закрываем этот год без суеты — в тёплом свете гирлянд, под мягкий джаз и звон бокалов.
+                Мы закрываем этот год без суеты — в тёплом свете гирлянд, под мягкую музыку и звон бокалов.
                 Никаких скучных тостов по бумажке: только разговоры до утра, любимые люди рядом и бар, где знают толк в деталях.
               </p>
               <p>
@@ -688,7 +711,7 @@
           <div class="kicker">Тайминг ночи</div>
           <h2 class="sec-title shimmer-gold">Программа вечера</h2>
         </div>
-        <img class="sec-photo" src="./program-jazz.jpg" alt="" onerror="this.style.display='none'" />
+        <img class="sec-photo" src="./program-evening.jpg" alt="" onerror="this.style.display='none'" />
         <div class="timeline" id="programList"></div>
         <div style="text-align:center;margin-top:12px;">
           <button type="button" class="btn" id="switchScheduleBtn">Сдвинуть старт на 19:30</button>
@@ -702,7 +725,7 @@
           <div class="kicker">Специальный гость вечера</div>
           <div class="guest-name shimmer-gold">Бармен Ксения</div>
           <p class="guest-text">
-            Уютный вечер с живым джазом, где классика встречается с зимними специями: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.
+            Тёплый вечер с винилом и зимними акцентами: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.
           </p>
         </div>
       </section>
@@ -762,6 +785,16 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    function handleHeroFallback(img) {
+      let list = [];
+      try { list = JSON.parse(img.getAttribute('data-fallbacks') || '[]'); } catch (e) {}
+      const idx = Number(img.getAttribute('data-fb-idx') || '0');
+      if (idx < list.length) {
+        img.setAttribute('data-fb-idx', String(idx + 1));
+        img.src = list[idx];
+      }
+    }
+
     (function () {
       // Не даём странице перескакивать на #letter при открытии
       if ('scrollRestoration' in history) {
@@ -780,19 +813,19 @@
         late: [
           { time: '20:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
           { time: '21:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
-          { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и живой джаз.' },
+          { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и тёплый свет.' },
           { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
         ],
         early: [
           { time: '19:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
           { time: '20:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
-          { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и живой джаз.' },
+          { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и тёплый свет.' },
           { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
         ]
       };
 
       const DRINKS = [
-        { id: 'ruby-jazz', name: 'Ruby Jazz', notes: 'Джин, клюква, лайм, розмарин' },
+        { id: 'ruby-night', name: 'Ruby Velvet', notes: 'Джин, клюква, лайм, розмарин' },
         { id: 'velvet-brut', name: 'Velvet Brut', notes: 'Игристое, груша, ваниль' },
         { id: 'gold-spice', name: 'Gold Spice', notes: 'Манго, апельсин, кардамон' },
         { id: 'midnight-00', name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' }
