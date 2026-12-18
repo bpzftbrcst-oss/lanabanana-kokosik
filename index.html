@@ -8,553 +8,77 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-noir: #16070b;
-      --bg-card: #1b0b0f;
-      --gold: #d8b57c;
-      --gold-bright: #f0d7a7;
-      --cream: #f5ecde;
-      --muted: #cbb79e;
-      --crimson: #8f1d24;
-      --border-gold: rgba(216, 181, 124, 0.36);
-      --radius-lg: 22px;
-      --radius-md: 14px;
-    }
-
+    :root { --bg-noir: #16070b; --bg-card: #1b0b0f; --gold: #d8b57c; --gold-bright: #f0d7a7; --cream: #f5ecde; --muted: #cbb79e; --crimson: #8f1d24; --border-gold: rgba(216, 181, 124, 0.36); --radius-lg: 22px; --radius-md: 14px; }
     *, *::before, *::after { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: clip;
-      background:
-        radial-gradient(circle at 15% 45%, rgba(143, 29, 36, 0.22) 0%, transparent 50%),
-        linear-gradient(180deg, #16070b 0%, #22090f 45%, #110608 100%);
-      color: var(--cream);
-      font-family: 'Manrope', -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .reveal-text {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-
-    .reveal-text.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes goldShimmer {
-      0%, 100% {
-        text-shadow: 0 0 10px rgba(240, 215, 167, 0.14), 0 8px 24px rgba(0, 0, 0, 0.75);
-      }
-      50% {
-        text-shadow: 0 0 22px rgba(240, 215, 167, 0.42), 0 8px 26px rgba(0, 0, 0, 0.85);
-      }
-    }
-
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    html, body { margin: 0; padding: 0; width: 100%; overflow-x: clip; background: radial-gradient(circle at 15% 45%, rgba(143, 29, 36, 0.22) 0%, transparent 50%), linear-gradient(180deg, #16070b 0%, #22090f 45%, #110608 100%); color: var(--cream); font-family: 'Manrope', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .reveal-text { opacity: 0; transform: translateY(14px); transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+    .reveal-text.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes goldShimmer { 0%, 100% { text-shadow: 0 0 10px rgba(240, 215, 167, 0.14), 0 8px 24px rgba(0, 0, 0, 0.75); } 50% { text-shadow: 0 0 22px rgba(240, 215, 167, 0.42), 0 8px 26px rgba(0, 0, 0, 0.85); } }
+    @keyframes heroFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     .hero-anim-1 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero-anim-2 { animation: heroFadeUp 0.95s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero-anim-3 { animation: heroFadeUp 0.95s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-text, .hero-anim-1, .hero-anim-2, .hero-anim-3, .shimmer-gold, .hero-date {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
-    .wrap {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 0 0 108px;
-    }
-
-    .content-pad {
-      padding: 0 14px;
-      position: relative;
-      z-index: 3;
-      margin-top: 10px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--gold);
-      background: transparent;
-      color: var(--gold-bright);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 12px;
-      border-radius: 999px;
-      padding: 8px 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.14s ease, background 0.18s ease;
-    }
-
+    @media (prefers-reduced-motion: reduce) { .reveal-text, .hero-anim-1, .hero-anim-2, .hero-anim-3, .shimmer-gold, .hero-date { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; } }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 0 0 108px; }
+    .content-pad { padding: 0 14px; position: relative; z-index: 3; margin-top: 10px; }
+    .btn { appearance: none; border: 1px solid var(--gold); background: transparent; color: var(--gold-bright); font-family: inherit; font-weight: 700; font-size: 12px; border-radius: 999px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s ease, background 0.18s ease; }
     .btn:active { transform: scale(0.96); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #e7cb98 0%, #c89f60 100%);
-      color: #19090c;
-      border-color: var(--gold-bright);
-      padding: 12px 22px;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-    }
-
-    .hero-full {
-      position: relative;
-      width: 100%;
-      min-height: 92svh;
-      max-height: 880px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 60%, rgba(143, 29, 36, 0.36) 0%, transparent 65%),
-        #16070b;
-    }
-
-    .hero-full-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
-      display: block;
-      font-size: 0;
-      color: transparent;
-    }
-
-    /* Длинный плавный градиент в цвет фона страницы */
-    .hero-full-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(22, 7, 11, 0.56) 0%,
-        rgba(22, 7, 11, 0.06) 34%,
-        rgba(22, 7, 11, 0.04) 64%,
-        rgba(22, 7, 11, 0.32) 78%,
-        rgba(22, 7, 11, 0.76) 90%,
-        #16070b 100%
-      );
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hero-full-inner {
-      position: relative;
-      z-index: 2;
-      min-height: inherit;
-      padding: 36px 20px 235px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 64px;
-      text-align: center;
-    }
-
-    .kicker {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .hero-date {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 38px;
-      line-height: 1;
-      color: var(--gold-bright);
-      letter-spacing: 0.08em;
-      animation: goldShimmer 4.5s ease-in-out infinite;
-    }
-
+    .btn-gold { background: linear-gradient(135deg, #e7cb98 0%, #c89f60 100%); color: #19090c; border-color: var(--gold-bright); padding: 12px 22px; font-size: 13px; letter-spacing: 0.04em; }
+    .hero-full { position: relative; width: 100%; min-height: 92svh; max-height: 880px; overflow: hidden; background: radial-gradient(circle at 50% 60%, rgba(143, 29, 36, 0.36) 0%, transparent 65%), #16070b; }
+    .hero-full-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; font-size: 0; color: transparent; }
+    .hero-full-vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 7, 11, 0.56) 0%, rgba(22, 7, 11, 0.06) 34%, rgba(22, 7, 11, 0.04) 64%, rgba(22, 7, 11, 0.32) 78%, rgba(22, 7, 11, 0.76) 90%, #16070b 100%); pointer-events: none; z-index: 1; }
+    .hero-full-inner { position: relative; z-index: 2; min-height: inherit; padding: 36px 20px 235px; display: flex; flex-direction: column; justify-content: space-between; gap: 64px; text-align: center; }
+    .kicker { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; font-weight: 700; }
+    .hero-date { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; line-height: 1; color: var(--gold-bright); letter-spacing: 0.08em; animation: goldShimmer 4.5s ease-in-out infinite; }
     .shimmer-gold { animation: goldShimmer 4.5s ease-in-out infinite; }
-
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 34px;
-      line-height: 1.06;
-      margin: 4px 0 6px;
-      color: var(--cream);
-      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
-    }
-
-    .hero-sub {
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--cream);
-      margin: 0 auto 12px;
-      max-width: 340px;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
-    }
-
-    .btn-poster {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #edd3a3 0%, #c89d5b 100%);
-      color: #19090c;
-      font-weight: 800;
-      font-size: 12.5px;
-      letter-spacing: 0.03em;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      border: none;
-      cursor: pointer;
-    }
-
-    .countdown-box {
-      background: linear-gradient(180deg, rgba(22, 7, 11, 0.45) 0%, rgba(27, 11, 15, 0.98) 38%);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-lg);
-      padding: 16px 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .cd-cell {
-      background: rgba(216, 181, 124, 0.08);
-      border: 1px solid rgba(216, 181, 124, 0.22);
-      border-radius: 12px;
-      padding: 10px 4px;
-      text-align: center;
-    }
-
-    .cd-val {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      line-height: 1.1;
-    }
-
-    .cd-lbl {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    section.sec {
-      margin-top: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-    }
-
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.06; margin: 4px 0 6px; color: var(--cream); text-shadow: 0 8px 24px rgba(0, 0, 0, 0.85); }
+    .hero-sub { font-size: 12.5px; line-height: 1.45; color: var(--cream); margin: 0 auto 12px; max-width: 340px; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9); }
+    .btn-poster { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border-radius: 999px; background: linear-gradient(135deg, #edd3a3 0%, #c89d5b 100%); color: #19090c; font-weight: 800; font-size: 12.5px; letter-spacing: 0.03em; text-decoration: none; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55); border: none; cursor: pointer; }
+    .countdown-box { background: linear-gradient(180deg, rgba(22, 7, 11, 0.45) 0%, rgba(27, 11, 15, 0.98) 38%); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 16px 14px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .cd-cell { background: rgba(216, 181, 124, 0.08); border: 1px solid rgba(216, 181, 124, 0.22); border-radius: 12px; padding: 10px 4px; text-align: center; }
+    .cd-val { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--gold-bright); line-height: 1.1; }
+    .cd-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
+    section.sec { margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 18px 16px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
     .sec-head { text-align: center; margin-bottom: 14px; }
-
-    .sec-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
-      line-height: 1.05;
-      margin: 4px 0 0;
-      color: var(--gold-bright);
-    }
-
-    .sec-photo {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-gold);
-      margin-bottom: 14px;
-      display: block;
-      font-size: 0;
-    }
-
+    .sec-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.05; margin: 4px 0 0; color: var(--gold-bright); }
+    .sec-photo { width: 100%; height: 195px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-gold); margin-bottom: 14px; display: block; font-size: 0; }
     .envelope-stage { perspective: 900px; margin: 8px 0 14px; }
-
-    .envelope {
-      position: relative;
-      background: linear-gradient(160deg, #5c161d 0%, #3a0d12 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      padding: 20px 16px;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .envelope-flap {
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 92px;
-      background: linear-gradient(180deg, #741c24 0%, #4a1117 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid var(--gold);
-      transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-      z-index: 3;
-    }
-
-    .seal-btn {
-      position: relative;
-      z-index: 4;
-      width: 56px;
-      height: 56px;
-      margin: 26px auto 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #c92b35, #691218);
-      border: 2px solid var(--gold-bright);
-      color: var(--gold-bright);
-      display: grid;
-      place-items: center;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 800;
-      font-size: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .letter-sheet {
-      position: relative;
-      z-index: 2;
-      background: var(--cream);
-      color: #241416;
-      border-radius: 12px;
-      padding: 0 16px;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, padding 0.5s ease;
-    }
-
+    .envelope { position: relative; background: linear-gradient(160deg, #5c161d 0%, #3a0d12 100%); border: 1.5px solid var(--gold); border-radius: 16px; padding: 20px 16px; cursor: pointer; overflow: hidden; }
+    .envelope-flap { position: absolute; inset: 0 0 auto 0; height: 92px; background: linear-gradient(180deg, #741c24 0%, #4a1117 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 1px solid var(--gold); transform-origin: top center; transform: rotateX(0deg); transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; z-index: 3; }
+    .seal-btn { position: relative; z-index: 4; width: 56px; height: 56px; margin: 26px auto 12px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #c92b35, #691218); border: 2px solid var(--gold-bright); color: var(--gold-bright); display: grid; place-items: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .letter-sheet { position: relative; z-index: 2; background: var(--cream); color: #241416; border-radius: 12px; padding: 0 16px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, padding 0.5s ease; }
     .envelope.open .envelope-flap { transform: rotateX(-165deg); opacity: 0; pointer-events: none; }
     .envelope.open .seal-btn { display: none; }
     .envelope.open .letter-sheet { max-height: 560px; opacity: 1; padding: 18px 16px; }
-
     .letter-sheet p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; }
-
-    .letter-sign {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-style: italic;
-      color: var(--crimson);
-      margin-top: 8px;
-    }
-
+    .letter-sign { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-style: italic; color: var(--crimson); margin-top: 8px; }
     .timeline { display: flex; flex-direction: column; gap: 10px; }
-
-    .prog-item {
-      display: grid;
-      grid-template-columns: 68px 1fr;
-      gap: 12px;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(216, 181, 124, 0.25);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .prog-time {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      background: rgba(216, 181, 124, 0.12);
-      border: 1px solid rgba(216, 181, 124, 0.35);
-      border-radius: 10px;
-      padding: 7px 6px;
-      text-align: center;
-    }
-
+    .prog-item { display: grid; grid-template-columns: 68px 1fr; gap: 12px; align-items: center; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(216, 181, 124, 0.25); border-radius: var(--radius-md); padding: 12px; }
+    .prog-time { font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 700; color: var(--gold-bright); background: rgba(216, 181, 124, 0.12); border: 1px solid rgba(216, 181, 124, 0.35); border-radius: 10px; padding: 7px 6px; text-align: center; }
     .prog-title { font-weight: 700; font-size: 14px; color: var(--cream); }
     .prog-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-
-    .guest-box {
-      background: linear-gradient(160deg, rgba(143, 29, 36, 0.25) 0%, rgba(27, 11, 15, 0.9) 100%);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      text-align: center;
-    }
-
+    .guest-box { background: linear-gradient(160deg, rgba(143, 29, 36, 0.25) 0%, rgba(27, 11, 15, 0.9) 100%); border: 1px solid var(--gold); border-radius: var(--radius-md); padding: 16px; text-align: center; }
     .guest-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--gold-bright); margin: 4px 0 6px; }
     .guest-text { font-size: 13px; line-height: 1.55; color: var(--cream); margin: 0; }
-
-    .menu-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      font-weight: 700;
-      margin: 2px 0 9px;
-      text-align: center;
-    }
-
+    .menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; margin: 2px 0 9px; text-align: center; }
     .bar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-
-    .bar-item {
-      background: rgba(245, 236, 222, 0.05);
-      border: 1px solid rgba(216, 181, 124, 0.28);
-      border-radius: 13px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 7px;
-    }
-
+    .bar-item { background: rgba(245, 236, 222, 0.05); border: 1px solid rgba(216, 181, 124, 0.28); border-radius: 13px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
     .bar-name { font-family: 'Playfair Display', Georgia, serif; font-size: 14px; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
     .bar-notes { font-size: 11px; color: var(--muted); line-height: 1.3; }
     .bar-add { width: 100%; justify-content: center; padding: 6px 8px; font-size: 11px; }
-
-    .bonus-box {
-      margin-top: 14px;
-      background: linear-gradient(155deg, rgba(216, 181, 124, 0.14) 0%, rgba(143, 29, 36, 0.22) 100%);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .bonus-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .bonus-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 18px;
-      color: var(--gold-bright);
-      margin: 0;
-    }
-
-    .bonus-tag {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #19090c;
-      background: var(--gold-bright);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .chat-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 84px;
-      z-index: 70;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-bright);
-      background: linear-gradient(135deg, #6e1720 0%, #3a0b10 100%);
-      color: var(--gold-bright);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      transition: transform 0.16s ease;
-    }
-
+    .bonus-box { margin-top: 14px; background: linear-gradient(155deg, rgba(216, 181, 124, 0.14) 0%, rgba(143, 29, 36, 0.22) 100%); border: 1px solid var(--gold); border-radius: 16px; padding: 14px; }
+    .bonus-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .bonus-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-bright); margin: 0; }
+    .bonus-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #19090c; background: var(--gold-bright); border-radius: 999px; padding: 3px 9px; font-weight: 800; white-space: nowrap; }
+    .chat-fab { position: fixed; right: 16px; bottom: 84px; z-index: 70; width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--gold-bright); background: linear-gradient(135deg, #6e1720 0%, #3a0b10 100%); color: var(--gold-bright); display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); transition: transform 0.16s ease; }
     .chat-fab:active { transform: scale(0.92); }
-
-    .chat-fab-badge {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      min-width: 21px;
-      height: 21px;
-      border-radius: 999px;
-      background: var(--gold-bright);
-      color: #19090c;
-      font-size: 11px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      padding: 0 5px;
-      border: 1.5px solid #19090c;
-    }
-
-    .chat-drawer {
-      position: fixed;
-      right: 16px;
-      bottom: 148px;
-      z-index: 75;
-      width: min(320px, calc(100vw - 32px));
-      max-height: 58vh;
-      display: flex;
-      flex-direction: column;
-      background: #1d0a0e;
-      border: 1.5px solid var(--gold);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      transform: translateY(14px) scale(0.96);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
+    .chat-fab-badge { position: absolute; top: -3px; right: -3px; min-width: 21px; height: 21px; border-radius: 999px; background: var(--gold-bright); color: #19090c; font-size: 11px; font-weight: 800; display: grid; place-items: center; padding: 0 5px; border: 1.5px solid #19090c; }
+    .chat-drawer { position: fixed; right: 16px; bottom: 148px; z-index: 75; width: min(320px, calc(100vw - 32px)); max-height: 58vh; display: flex; flex-direction: column; background: #1d0a0e; border: 1.5px solid var(--gold); border-radius: 18px; padding: 14px; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65); opacity: 0; transform: translateY(14px) scale(0.96); pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
     .chat-drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-
     .chat-drawer-list { overflow-y: auto; max-height: 220px; margin: 8px 0 10px; }
-
-    .order-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(216, 181, 124, 0.2);
-      margin-bottom: 7px;
-      font-size: 13px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--cream);
-      color: #1b090c;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.22s ease;
-      z-index: 100;
-    }
-
+    .order-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(216, 181, 124, 0.2); margin-bottom: 7px; font-size: 13px; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--cream); color: #1b090c; font-weight: 700; font-size: 12px; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.22s ease; z-index: 100; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
@@ -564,30 +88,18 @@
       <img class="hero-full-img" src="./hero-31-12.JPG" alt="" />
       <div class="hero-full-vignette"></div>
       <div class="hero-full-inner">
-        <div class="hero-anim-1">
-          <div class="kicker">Частное приглашение</div>
-          <div class="hero-date">31.12.2026</div>
-        </div>
-
+        <div class="hero-anim-1"><div class="kicker">Частное приглашение</div><div class="hero-date">31.12.2026</div></div>
         <div class="hero-anim-2">
           <div class="kicker" style="letter-spacing:0.15em;">Уютный вечер • Тёплый свет • Бар Ксении</div>
           <h1 class="shimmer-gold">Новогодний вечер</h1>
-          <p class="hero-sub">
-            Коктейли от спешалти бармена Ксении, тёплые тосты и ночь до курантов.
-          </p>
-          <div class="hero-anim-3">
-            <button type="button" class="btn-poster" id="openInviteScrollBtn">Открыть приглашение</button>
-          </div>
+          <p class="hero-sub">Коктейли от спешалти бармена Ксении, тёплые тосты и ночь до курантов.</p>
+          <div class="hero-anim-3"><button type="button" class="btn-poster" id="openInviteScrollBtn">Открыть приглашение</button></div>
         </div>
       </div>
     </section>
-
     <div class="content-pad">
       <section class="countdown-box reveal-text">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span class="kicker" style="margin:0;">До боя курантов 31.12.2026</span>
-          <span id="sinceStartLabel" style="font-size:11px;color:var(--muted);"></span>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="kicker" style="margin:0;">До боя курантов 31.12.2026</span><span id="sinceStartLabel" style="font-size:11px;color:var(--muted);"></span></div>
         <div class="countdown-grid">
           <div class="cd-cell"><div class="cd-val" id="cdDays">00</div><div class="cd-lbl">дней</div></div>
           <div class="cd-cell"><div class="cd-val" id="cdHours">00</div><div class="cd-lbl">часов</div></div>
@@ -595,311 +107,122 @@
           <div class="cd-cell"><div class="cd-val" id="cdSecs">00</div><div class="cd-lbl">секунд</div></div>
         </div>
       </section>
-
       <section class="sec" id="letter">
-        <div class="sec-head reveal-text">
-          <div class="kicker">Конверт с печатью</div>
-          <h2 class="sec-title shimmer-gold">Письмо для вас</h2>
-        </div>
-        <img class="sec-photo" src="./letter-bg.jpg" alt="" onerror="this.style.display='none'" />
+        <div class="sec-head reveal-text"><div class="kicker">Конверт с печатью</div><h2 class="sec-title shimmer-gold">Письмо для вас</h2></div>
+        <img class="sec-photo" src="./letter-bg.JPG" alt="" onerror="this.style.display='none'" />
         <div class="envelope-stage">
           <div class="envelope" id="envelopeBox" role="button" tabindex="0" aria-expanded="false">
-            <div class="envelope-flap"></div>
-            <div class="seal-btn" id="sealBtn">OPEN</div>
+            <div class="envelope-flap"></div><div class="seal-btn" id="sealBtn">OPEN</div>
             <div class="letter-sheet">
               <p>Дорогие гости и наши самые близкие люди,</p>
-              <p>
-                Мы закрываем этот год без суеты — в тёплом свете гирлянд, под мягкую музыку и звон бокалов. Никаких скучных тостов по бумажке: только разговоры до утра, любимые люди рядом и бар, где знают толк в деталях.
-              </p>
-              <p>
-                За пультом вкусов в эту ночь — <strong>Ксения</strong>, так что смело доверяйте ей выбор первого и третьего бокала.
-              </p>
+              <p>Мы закрываем этот год без суеты — в тёплом свете гирлянд, под мягкую музыку и звон бокалов. Никаких скучных тостов по бумажке: только разговоры до утра, любимые люди рядом и бар, где знают толк в деталях.</p>
+              <p>За пультом вкусов в эту ночь — <strong>Ксения</strong>, так что смело доверяйте ей выбор первого и третьего бокала.</p>
               <div class="letter-sign">Ланабанана &amp; Кокосик</div>
             </div>
           </div>
         </div>
-        <div style="text-align:center;">
-          <button type="button" class="btn" id="toggleEnvelopeBtn">Открыть / закрыть конверт</button>
-        </div>
+        <div style="text-align:center;"><button type="button" class="btn" id="toggleEnvelopeBtn">Открыть / закрыть конверт</button></div>
       </section>
-
       <section class="sec" id="program">
-        <div class="sec-head reveal-text">
-          <div class="kicker">Тайминг ночи</div>
-          <h2 class="sec-title shimmer-gold">Программа вечера</h2>
-        </div>
-        <img class="sec-photo" src="./program-evening.jpg" alt="" onerror="this.style.display='none'" />
+        <div class="sec-head reveal-text"><div class="kicker">Тайминг ночи</div><h2 class="sec-title shimmer-gold">Программа вечера</h2></div>
+        <img class="sec-photo" src="./program-evening.JPG" alt="" onerror="this.style.display='none'" />
         <div class="timeline" id="programList"></div>
-        <div style="text-align:center;margin-top:12px;">
-          <button type="button" class="btn" id="switchScheduleBtn">Сдвинуть старт на 19:30</button>
-        </div>
+        <div style="text-align:center;margin-top:12px;"><button type="button" class="btn" id="switchScheduleBtn">Сдвинуть старт на 19:30</button></div>
       </section>
-
       <section class="sec" id="guest">
-        <img class="sec-photo" src="./ksenia-bar.jpg" alt="" onerror="this.style.display='none'" />
+        <img class="sec-photo" src="./ksenia-bar.JPG" alt="" onerror="this.style.display='none'" />
         <div class="guest-box reveal-text">
-          <div class="kicker">Специальный гость вечера</div>
-          <div class="guest-name shimmer-gold">Бармен Ксения</div>
-          <p class="guest-text">
-            Тёплый вечер под музыку и зимние акценты: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.
-          </p>
+          <div class="kicker">Специальный гость вечера</div><div class="guest-name shimmer-gold">Бармен Ксения</div>
+          <p class="guest-text">Тёплый вечер под музыку и зимние акценты: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.</p>
         </div>
       </section>
-
       <section class="sec" id="bar">
-        <div class="sec-head reveal-text">
-          <div class="kicker">Меню от Ксении</div>
-          <h2 class="sec-title shimmer-gold">Барная карта</h2>
-        </div>
-
+        <div class="sec-head reveal-text"><div class="kicker">Меню от Ксении</div><h2 class="sec-title shimmer-gold">Барная карта</h2></div>
         <div class="menu-label">Основное меню</div>
         <div class="bar-grid" id="mainBarGrid"></div>
-
         <div class="bonus-box reveal-text">
-          <div class="bonus-head">
-            <h3 class="bonus-title">Бонус с игристым</h3>
-            <span class="bonus-tag">Комплимент</span>
-          </div>
+          <div class="bonus-head"><h3 class="bonus-title">Бонус с игристым</h3><span class="bonus-tag">Комплимент</span></div>
           <div class="bar-grid" id="bonusBarGrid"></div>
         </div>
       </section>
-
       <section class="sec" style="text-align:center;">
-        <img class="sec-photo" src="./midnight-toast.jpg" alt="" onerror="this.style.display='none'" />
-        <div class="reveal-text">
-          <div class="kicker">До встречи 31.12.2026</div>
-          <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">
-            Отметьте в чеке напиток, который хотите попробовать первым.
-          </p>
-        </div>
+        <img class="sec-photo" src="./midnight-toast.JPG" alt="" onerror="this.style.display='none'" />
+        <div class="reveal-text"><div class="kicker">До встречи 31.12.2026</div><p style="margin:0 0 14px;font-size:13px;color:var(--muted);">Отметьте в чеке напиток, который хотите попробовать первым.</p></div>
         <button type="button" class="btn btn-gold" id="rsvpToastBtn">Забронировать бокал</button>
       </section>
     </div>
   </main>
-
   <button type="button" class="chat-fab" id="openOrdersBtn" aria-label="Открыть чек">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M5 3h14v18l-3.5-2-2.5 2-2.5-2-2.5 2L5 21V3z"/>
-      <path d="M9 8h6M9 12h6M9 16h4"/>
-    </svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-2.5 2-2.5-2-2.5 2L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
     <span class="chat-fab-badge" id="ordersCount">0</span>
   </button>
-
   <div class="chat-drawer" id="ordersDrawer" role="dialog" aria-label="Ваш чек">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-family:'Playfair Display',serif;color:var(--gold-bright);font-size:15px;">Ваш чек на вечер</strong>
-      <button type="button" class="btn" style="padding:4px 9px;" id="closeOrdersBtn">✕</button>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-family:'Playfair Display',serif;color:var(--gold-bright);font-size:15px;">Ваш чек на вечер</strong><button type="button" class="btn" style="padding:4px 9px;" id="closeOrdersBtn">✕</button></div>
     <div class="chat-drawer-list" id="ordersList"></div>
-    <div style="display:flex;justify-content:space-between;gap:8px;">
-      <button type="button" class="btn" style="padding:6px 12px;" id="clearOrdersBtn">Очистить</button>
-      <button type="button" class="btn btn-gold" style="padding:7px 14px;" id="doneOrdersBtn">Готово</button>
-    </div>
+    <div style="display:flex;justify-content:space-between;gap:8px;"><button type="button" class="btn" style="padding:6px 12px;" id="clearOrdersBtn">Очистить</button><button type="button" class="btn btn-gold" style="padding:7px 14px;" id="doneOrdersBtn">Готово</button></div>
   </div>
-
   <div class="toast" id="toast"></div>
-
   <script>
     (function () {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
       window.scrollTo(0, 0);
-
-      const STORAGE_KEY = 'ny_2026_invite_orders_v1';
-      const NY_TARGET = new Date('2026-12-31T23:59:59');
-      const COUPLE_START = new Date('2025-12-28T00:00:00');
-
+      const STORAGE_KEY = 'ny_2026_invite_orders_v1', NY_TARGET = new Date('2026-12-31T23:59:59'), COUPLE_START = new Date('2025-12-28T00:00:00');
       const SCHEDULES = {
-        late: [
-          { time: '20:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
-          { time: '21:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
-          { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' },
-          { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
-        ],
-        early: [
-          { time: '19:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
-          { time: '20:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
-          { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' },
-          { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
-        ]
+        late: [{ time: '20:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' }, { time: '21:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' }, { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' }, { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }],
+        early: [{ time: '19:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' }, { time: '20:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' }, { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' }, { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }]
       };
-
-      const MAIN_DRINKS = [
-        { id: 'ruby-velvet', name: 'Ruby Velvet', notes: 'Джин, клюква, лайм, розмарин' },
-        { id: 'espresso-noir', name: 'Espresso Noir', notes: 'Эспрессо, ликёр, ваниль, лёд' },
-        { id: 'gold-spice', name: 'Gold Spice', notes: 'Манго, апельсин, кардамон' },
-        { id: 'midnight-00', name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' },
-        { id: 'crimson-sour', name: 'Crimson Sour', notes: 'Гранат, цитрус, пена белка' },
-        { id: 'amber-smoke', name: 'Amber Smoke', notes: 'Пряный ром, карамель, цедра' }
-      ];
-
-      const BONUS_SPARKLING = [
-        { id: 'velvet-brut', name: 'Velvet Brut', notes: 'Охлаждённый брют, груша, ваниль' },
-        { id: 'golden-fizz', name: 'Golden Fizz', notes: 'Игристое, мандарин, золото' }
-      ];
-
-      let scheduleMode = 'late';
-      let orders = [];
-      try {
-        orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (!Array.isArray(orders)) orders = [];
-      } catch (e) { orders = []; }
-
-      function toast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove('show'), 2000);
-      }
-
-      function saveOrders() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
-        renderOrders();
-      }
-
-      function addOrder(name) {
-        orders.unshift({ id: Date.now() + Math.random(), name });
-        saveOrders();
-        toast(`Добавлено: ${name}`);
-      }
-
+      const MAIN_DRINKS = [{ name: 'Ruby Velvet', notes: 'Джин, клюква, лайм, розмарин' }, { name: 'Espresso Noir', notes: 'Эспрессо, ликёр, ваниль, лёд' }, { name: 'Gold Spice', notes: 'Манго, апельсин, кардамон' }, { name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' }, { name: 'Crimson Sour', notes: 'Гранат, цитрус, пена белка' }, { name: 'Amber Smoke', notes: 'Пряный ром, карамель, цедра' }];
+      const BONUS_SPARKLING = [{ name: 'Velvet Brut', notes: 'Охлаждённый брют, груша, ваниль' }, { name: 'Golden Fizz', notes: 'Игристое, мандарин, золото' }];
+      let scheduleMode = 'late', orders = [];
+      try { orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(orders)) orders = []; } catch (e) { orders = []; }
+      function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2000); }
+      function saveOrders() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); } catch (e) {} renderOrders(); }
+      function addOrder(name) { orders.unshift({ id: Date.now() + Math.random(), name }); saveOrders(); toast('Добавлено: ' + name); }
       function observeReveals() {
         const targets = document.querySelectorAll('.reveal-text');
-        if (!('IntersectionObserver' in window)) {
-          targets.forEach(el => el.classList.add('is-visible'));
-          return;
-        }
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry, i) => {
-            if (entry.isIntersecting) {
-              setTimeout(() => entry.target.classList.add('is-visible'), i * 65);
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.14 });
-        targets.forEach(el => observer.observe(el));
+        if (!('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('is-visible')); return; }
+        const obs = new IntersectionObserver((entries) => { entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('is-visible'), i * 65); obs.unobserve(entry.target); } }); }, { threshold: 0.14 });
+        targets.forEach(el => obs.observe(el));
       }
-
       function renderSchedule() {
-        const list = document.getElementById('programList');
-        const items = SCHEDULES[scheduleMode];
-        list.innerHTML = items.map(item => `
-          <div class="prog-item reveal-text">
-            <div class="prog-time">${item.time}</div>
-            <div>
-              <div class="prog-title">${item.title}</div>
-              <div class="prog-desc">${item.desc}</div>
-            </div>
-          </div>
-        `).join('');
-        document.getElementById('switchScheduleBtn').textContent =
-          scheduleMode === 'late' ? 'Сдвинуть старт на 19:30' : 'Вернуть старт на 20:30';
+        document.getElementById('programList').innerHTML = SCHEDULES[scheduleMode].map(item => `<div class="prog-item reveal-text"><div class="prog-time">${item.time}</div><div><div class="prog-title">${item.title}</div><div class="prog-desc">${item.desc}</div></div></div>`).join('');
+        document.getElementById('switchScheduleBtn').textContent = scheduleMode === 'late' ? 'Сдвинуть старт на 19:30' : 'Вернуть старт на 20:30';
         observeReveals();
       }
-
       function renderOrders() {
         document.getElementById('ordersCount').textContent = String(orders.length);
         const list = document.getElementById('ordersList');
-        if (!orders.length) {
-          list.innerHTML = '<div style="font-size:12px;color:var(--muted);">Пока пусто — выберите коктейль из карты Ксении.</div>';
-          return;
-        }
-        list.innerHTML = orders.map(o => `
-          <div class="order-row">
-            <span>${o.name}</span>
-            <button type="button" class="btn" style="padding:3px 8px;" data-del="${o.id}">✕</button>
-          </div>
-        `).join('');
+        list.innerHTML = orders.length ? orders.map(o => `<div class="order-row"><span>${o.name}</span><button type="button" class="btn" style="padding:3px 8px;" data-del="${o.id}">✕</button></div>`).join('') : '<div style="font-size:12px;color:var(--muted);">Пока пусто — выберите коктейль из карты Ксении.</div>';
       }
-
       function renderBar() {
-        const mainGrid = document.getElementById('mainBarGrid');
-        const bonusGrid = document.getElementById('bonusBarGrid');
-
-        mainGrid.innerHTML = MAIN_DRINKS.map(d => `
-          <div class="bar-item reveal-text">
-            <div>
-              <div class="bar-name">${d.name}</div>
-              <div class="bar-notes">${d.notes}</div>
-            </div>
-            <button type="button" class="btn bar-add" data-drink="${d.name}">+ В чек</button>
-          </div>
-        `).join('');
-
-        bonusGrid.innerHTML = BONUS_SPARKLING.map(d => `
-          <div class="bar-item reveal-text">
-            <div>
-              <div class="bar-name">${d.name}</div>
-              <div class="bar-notes">${d.notes}</div>
-            </div>
-            <button type="button" class="btn bar-add" data-drink="${d.name}">+ В чек</button>
-          </div>
-        `).join('');
-
+        document.getElementById('mainBarGrid').innerHTML = MAIN_DRINKS.map(d => `<div class="bar-item reveal-text"><div><div class="bar-name">${d.name}</div><div class="bar-notes">${d.notes}</div></div><button type="button" class="btn bar-add" data-drink="${d.name}">+ В чек</button></div>`).join('');
+        document.getElementById('bonusBarGrid').innerHTML = BONUS_SPARKLING.map(d => `<div class="bar-item reveal-text"><div><div class="bar-name">${d.name}</div><div class="bar-notes">${d.notes}</div></div><button type="button" class="btn bar-add" data-drink="${d.name}">+ В чек</button></div>`).join('');
         observeReveals();
       }
-
       function updateTimers() {
-        const now = new Date();
-        const diff = Math.max(0, NY_TARGET - now);
+        const now = new Date(), diff = Math.max(0, NY_TARGET - now);
         document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
         document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
         document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
         document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        const daysTogether = Math.max(0, Math.floor((now - COUPLE_START) / 86400000));
-        document.getElementById('sinceStartLabel').textContent = `Вместе ${daysTogether} дн.`;
+        document.getElementById('sinceStartLabel').textContent = 'Вместе ' + Math.max(0, Math.floor((now - COUPLE_START) / 86400000)) + ' дн.';
       }
-
-      document.getElementById('openInviteScrollBtn').addEventListener('click', () => {
-        document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
-      });
-
+      document.getElementById('openInviteScrollBtn').addEventListener('click', () => document.getElementById('letter').scrollIntoView({ behavior: 'smooth' }));
       const env = document.getElementById('envelopeBox');
-      function toggleEnvelope() {
-        const isOpen = env.classList.toggle('open');
-        env.setAttribute('aria-expanded', String(isOpen));
-      }
+      function toggleEnvelope() { env.setAttribute('aria-expanded', String(env.classList.toggle('open'))); }
       env.addEventListener('click', toggleEnvelope);
       document.getElementById('toggleEnvelopeBtn').addEventListener('click', toggleEnvelope);
-
-      document.getElementById('switchScheduleBtn').addEventListener('click', () => {
-        scheduleMode = scheduleMode === 'late' ? 'early' : 'late';
-        renderSchedule();
-        toast(scheduleMode === 'early' ? 'Тайминг сдвинут на 19:30' : 'Тайминг возвращён на 20:30');
-      });
-
-      document.getElementById('bar').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-drink]');
-        if (btn) addOrder(btn.getAttribute('data-drink'));
-      });
-
+      document.getElementById('switchScheduleBtn').addEventListener('click', () => { scheduleMode = scheduleMode === 'late' ? 'early' : 'late'; renderSchedule(); toast(scheduleMode === 'early' ? 'Тайминг сдвинут на 19:30' : 'Тайминг возвращён на 20:30'); });
+      document.getElementById('bar').addEventListener('click', (e) => { const btn = e.target.closest('[data-drink]'); if (btn) addOrder(btn.getAttribute('data-drink')); });
       document.getElementById('rsvpToastBtn').addEventListener('click', () => addOrder('Welcome-бокал от Ксении'));
-
       const drawer = document.getElementById('ordersDrawer');
       document.getElementById('openOrdersBtn').addEventListener('click', () => drawer.classList.toggle('open'));
       document.getElementById('closeOrdersBtn').addEventListener('click', () => drawer.classList.remove('open'));
       document.getElementById('doneOrdersBtn').addEventListener('click', () => drawer.classList.remove('open'));
-
-      document.getElementById('ordersList').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-del]');
-        if (!btn) return;
-        orders = orders.filter(o => o.id !== Number(btn.getAttribute('data-del')));
-        saveOrders();
-      });
-
-      document.getElementById('clearOrdersBtn').addEventListener('click', () => {
-        orders = [];
-        saveOrders();
-        toast('Чек очищен');
-      });
-
-      renderSchedule();
-      renderBar();
-      renderOrders();
-      observeReveals();
-      updateTimers();
-      setInterval(updateTimers, 1000);
+      document.getElementById('ordersList').addEventListener('click', (e) => { const btn = e.target.closest('[data-del]'); if (!btn) return; orders = orders.filter(o => o.id !== Number(btn.getAttribute('data-del'))); saveOrders(); });
+      document.getElementById('clearOrdersBtn').addEventListener('click', () => { orders = []; saveOrders(); toast('Чек очищен'); });
+      renderSchedule(); renderBar(); renderOrders(); observeReveals(); updateTimers(); setInterval(updateTimers, 1000);
     })();
   </script>
 </body>
