@@ -285,3 +285,11 @@
       const drawer = document.getElementById('ordersDrawer');
       document.getElementById('openOrdersBtn').addEventListener('click', () => drawer.classList.toggle('open'));
       document.getElementById('closeOrdersBtn').addEventListener('click', () => drawer.classList.remove('open'));
+      document.getElementById('doneOrdersBtn').addEventListener('click', () => drawer.classList.remove('open'));
+      document.getElementById('ordersList').addEventListener('click', (e) => { const btn = e.target.closest('[data-del]'); if (!btn) return; orders = orders.filter(o => o.id !== Number(btn.getAttribute('data-del'))); saveOrders(); });
+      document.getElementById('clearOrdersBtn').addEventListener('click', () => { orders = []; saveOrders(); toast('Чек очищен'); });
+      renderSchedule(); renderBar(); renderWheel(); renderOrders(); observeReveals(); updateTimers(); setInterval(updateTimers, 1000);
+    })();
+  </script>
+</body>
+</html>
