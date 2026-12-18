@@ -21,7 +21,7 @@
     @media (prefers-reduced-motion: reduce) { .reveal-text, .hero-anim-1, .hero-anim-2, .hero-anim-3, .shimmer-gold, .hero-date { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; } }
     .wrap { max-width: 540px; margin: 0 auto; padding: 0 0 108px; }
     .content-pad { padding: 0 14px; position: relative; z-index: 3; margin-top: 10px; }
-    .btn { appearance: none; border: 1px solid var(--gold); background: transparent; color: var(--gold-bright); font-family: inherit; font-weight: 700; font-size: 12px; border-radius: 999px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s ease, background 0.18s ease; }
+    .btn { appearance: none; border: 1px solid var(--gold); background: rgba(22, 7, 11, 0.65); color: var(--gold-bright); font-family: inherit; font-weight: 700; font-size: 12px; border-radius: 999px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s ease, background 0.18s ease; }
     .btn:active { transform: scale(0.96); }
     .btn-gold { background: linear-gradient(135deg, #e7cb98 0%, #c89f60 100%); color: #19090c; border-color: var(--gold-bright); padding: 12px 22px; font-size: 13px; letter-spacing: 0.04em; }
     .hero-full { position: relative; width: 100%; min-height: 92svh; max-height: 880px; overflow: hidden; background: radial-gradient(circle at 50% 60%, rgba(143, 29, 36, 0.36) 0%, transparent 65%), #16070b; }
@@ -40,6 +40,8 @@
     .cd-val { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--gold-bright); line-height: 1.1; }
     .cd-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
     section.sec { margin-top: 20px; background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 18px 16px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    section.sec-bar-bg { position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(22, 7, 11, 0.84) 0%, rgba(27, 11, 15, 0.90) 55%, rgba(17, 6, 8, 0.95) 100%), url('./bar-menu-bg.JPG') center / cover no-repeat; }
+    section.sec-bar-bg > * { position: relative; z-index: 1; }
     .sec-head { text-align: center; margin-bottom: 14px; }
     .sec-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.05; margin: 4px 0 0; color: var(--gold-bright); }
     .sec-photo { width: 100%; height: 195px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-gold); margin-bottom: 14px; display: block; font-size: 0; }
@@ -63,11 +65,11 @@
     .guest-text { font-size: 13px; line-height: 1.55; color: var(--cream); margin: 0; }
     .menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; margin: 2px 0 9px; text-align: center; }
     .bar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .bar-item { background: rgba(245, 236, 222, 0.05); border: 1px solid rgba(216, 181, 124, 0.28); border-radius: 13px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
+    .bar-item { background: rgba(22, 7, 11, 0.78); backdrop-filter: blur(4px); border: 1px solid rgba(216, 181, 124, 0.34); border-radius: 13px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
     .bar-name { font-family: 'Playfair Display', Georgia, serif; font-size: 14px; font-weight: 700; color: var(--gold-bright); line-height: 1.2; }
-    .bar-notes { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .bar-notes { font-size: 11px; color: var(--cream); opacity: 0.9; line-height: 1.3; }
     .bar-add { width: 100%; justify-content: center; padding: 6px 8px; font-size: 11px; }
-    .bonus-box { margin-top: 14px; background: linear-gradient(155deg, rgba(216, 181, 124, 0.14) 0%, rgba(143, 29, 36, 0.22) 100%); border: 1px solid var(--gold); border-radius: 16px; padding: 14px; }
+    .bonus-box { margin-top: 14px; background: linear-gradient(155deg, rgba(22, 7, 11, 0.84) 0%, rgba(143, 29, 36, 0.48) 100%); border: 1px solid var(--gold); border-radius: 16px; padding: 14px; }
     .bonus-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .bonus-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-bright); margin: 0; }
     .bonus-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #19090c; background: var(--gold-bright); border-radius: 999px; padding: 3px 9px; font-weight: 800; white-space: nowrap; }
@@ -136,12 +138,12 @@
           <p class="guest-text">Тёплый вечер под музыку и зимние акценты: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.</p>
         </div>
       </section>
-      <section class="sec" id="bar">
+      <section class="sec sec-bar-bg" id="bar">
         <div class="sec-head reveal-text"><div class="kicker">Меню от Ксении</div><h2 class="sec-title shimmer-gold">Барная карта</h2></div>
-        <div class="menu-label">Основное меню</div>
+        <div class="menu-label">Основная коллекция</div>
         <div class="bar-grid" id="mainBarGrid"></div>
         <div class="bonus-box reveal-text">
-          <div class="bonus-head"><h3 class="bonus-title">Бонус с игристым</h3><span class="bonus-tag">Комплимент</span></div>
+          <div class="bonus-head"><h3 class="bonus-title">Коллекция с игристым</h3><span class="bonus-tag">Бонус</span></div>
           <div class="bar-grid" id="bonusBarGrid"></div>
         </div>
       </section>
@@ -172,8 +174,18 @@
         late: [{ time: '20:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' }, { time: '21:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' }, { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' }, { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }],
         early: [{ time: '19:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' }, { time: '20:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' }, { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' }, { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }]
       };
-      const MAIN_DRINKS = [{ name: 'Ruby Velvet', notes: 'Джин, клюква, лайм, розмарин' }, { name: 'Espresso Noir', notes: 'Эспрессо, ликёр, ваниль, лёд' }, { name: 'Gold Spice', notes: 'Манго, апельсин, кардамон' }, { name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' }, { name: 'Crimson Sour', notes: 'Гранат, цитрус, пена белка' }, { name: 'Amber Smoke', notes: 'Пряный ром, карамель, цедра' }];
-      const BONUS_SPARKLING = [{ name: 'Velvet Brut', notes: 'Охлаждённый брют, груша, ваниль' }, { name: 'Golden Fizz', notes: 'Игристое, мандарин, золото' }];
+      const MAIN_DRINKS = [
+        { name: 'Ruby Kiss', notes: 'Джин, клюквенный морс, лимонный сок, сахарный сироп' },
+        { name: 'Golden Passion', notes: 'Джин, манговый сок, апельсиновый сок, лимонный сок' },
+        { name: 'Red Flame', notes: 'Водка, томатный сок, лимонный сок, табаско, вустерский соус, соль, перец' },
+        { name: 'Velvet Snow', notes: 'Джин, ананасовый сок, кокосовое молоко, сливки, ваниль' },
+        { name: 'Midnight Berry', notes: 'Джин, вишнёвый сок, малина, лимонный сок, сахарный сироп' }
+      ];
+      const BONUS_SPARKLING = [
+        { name: 'Ruby Spark', notes: 'Игристое brut, клюквенный морс, джин, лимонный сок' },
+        { name: 'Golden Bubbles', notes: 'Игристое brut, апельсиновый сок, джин' },
+        { name: 'Midnight Royale', notes: 'Игристое brut, вишнёвый сок, джин, сахарный сироп, малина' }
+      ];
       let scheduleMode = 'late', orders = [];
       try { orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!Array.isArray(orders)) orders = []; } catch (e) { orders = []; }
       function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2000); }
