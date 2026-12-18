@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-noir: #120709;
+      --bg-noir: #16070b;
       --bg-card: #1b0b0f;
       --gold: #d8b57c;
       --gold-bright: #f0d7a7;
@@ -29,12 +29,10 @@
       width: 100%;
       overflow-x: clip;
       background:
-        radial-gradient(circle at 50% 0%, rgba(216, 181, 124, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 15% 35%, rgba(143, 29, 36, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 15% 45%, rgba(143, 29, 36, 0.22) 0%, transparent 50%),
         linear-gradient(180deg, #16070b 0%, #22090f 45%, #110608 100%);
       color: var(--cream);
       font-family: 'Manrope', -apple-system, sans-serif;
-      scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -61,69 +59,25 @@
     }
 
     @keyframes heroFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero-anim-1 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero-anim-2 { animation: heroFadeUp 0.95s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .hero-anim-3 { animation: heroFadeUp 0.95s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-text,
-      .hero-anim-1,
-      .hero-anim-2,
-      .hero-anim-3 {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
-      }
-      .shimmer-gold { animation: none !important; }
-    }
-
     .wrap {
       max-width: 540px;
       margin: 0 auto;
-      padding: 0 0 48px;
+      padding: 0 0 96px;
     }
 
     .content-pad {
       padding: 0 14px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(18, 9, 11, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    .topbar-inner {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand-mini {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      white-space: nowrap;
+      position: relative;
+      z-index: 3;
+      margin-top: -18px;
     }
 
     .btn {
@@ -155,22 +109,14 @@
       letter-spacing: 0.04em;
     }
 
-    .badge-num {
-      background: var(--crimson);
-      color: var(--cream);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 11px;
-    }
-
-    /* Сплошной постер без рамок и уголков */
+    /* Сплошной постер без верхней панели и без рамок */
     .hero-full {
       position: relative;
       width: 100%;
-      min-height: 94svh;
-      max-height: 900px;
+      min-height: 100svh;
+      max-height: 920px;
       overflow: hidden;
-      background: #120709;
+      background: #16070b;
     }
 
     .hero-full-img {
@@ -183,11 +129,18 @@
       display: block;
     }
 
+    /* Плавный переход в цвет фона страницы снизу */
     .hero-full-vignette {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(180deg, rgba(12, 5, 7, 0.72) 0%, rgba(12, 5, 7, 0.16) 44%, rgba(12, 5, 7, 0.45) 78%, rgba(12, 5, 7, 0.92) 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(22, 7, 11, 0.45) 0%,
+        rgba(22, 7, 11, 0.08) 38%,
+        rgba(22, 7, 11, 0.08) 72%,
+        rgba(22, 7, 11, 0.68) 89%,
+        #16070b 100%
+      );
       pointer-events: none;
       z-index: 1;
     }
@@ -196,7 +149,7 @@
       position: relative;
       z-index: 2;
       min-height: inherit;
-      padding: 34px 20px 176px;
+      padding: 46px 20px 245px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -248,7 +201,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
       padding: 13px 20px;
       border-radius: 8px;
       background: linear-gradient(135deg, #edd3a3 0%, #c89d5b 100%);
@@ -257,15 +210,17 @@
       font-size: 14px;
       text-decoration: none;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      border: none;
+      cursor: pointer;
     }
 
     /* Таймер */
     .countdown-box {
-      margin-top: 18px;
-      background: rgba(27, 11, 15, 0.92);
+      background: linear-gradient(180deg, rgba(27, 11, 15, 0.86) 0%, rgba(27, 11, 15, 0.98) 100%);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 16px 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     .countdown-grid {
@@ -551,29 +506,75 @@
       margin-bottom: 4px;
     }
 
-    /* Модалка чека */
-    .modal {
+    /* Плавающий виджет чека (как мини-чат справа внизу) */
+    .chat-fab {
       position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      right: 16px;
+      bottom: 18px;
+      z-index: 70;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-bright);
+      background: linear-gradient(135deg, #6e1720 0%, #3a0b10 100%);
+      color: var(--gold-bright);
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      transition: transform 0.16s ease;
     }
 
-    .modal.open { display: flex; }
+    .chat-fab:active { transform: scale(0.92); }
 
-    .modal-box {
-      width: 100%;
-      max-width: 420px;
-      max-height: 82vh;
-      overflow-y: auto;
+    .chat-fab-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      color: #19090c;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+      border: 1.5px solid #19090c;
+    }
+
+    .chat-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 75;
+      width: min(320px, calc(100vw - 32px));
+      max-height: 62vh;
+      display: flex;
+      flex-direction: column;
       background: #1d0a0e;
       border: 1.5px solid var(--gold);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .chat-drawer.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .chat-drawer-list {
+      overflow-y: auto;
+      max-height: 220px;
+      margin: 8px 0 10px;
     }
 
     .order-row {
@@ -581,17 +582,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(216, 181, 124, 0.2);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 13px;
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: var(--cream);
@@ -613,22 +614,10 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mini">31.12.2026 • NOIR BAR</div>
-      <div style="display:flex;gap:6px;">
-        <a class="btn" href="#bar">Бар</a>
-        <button type="button" class="btn" id="openOrdersBtn">
-          Чек <span class="badge-num" id="ordersCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
   <main class="wrap">
-    <!-- Сплошной постер -->
-    <section class="hero-full">
-      <img class="hero-full-img" src="./hero-31-12.jpg" alt="Новогодний вечер 31.12.2026" onerror="this.style.display='none'" />
+    <!-- Сплошной постер без верхней строки и без рамок -->
+    <section class="hero-full" id="top">
+      <img class="hero-full-img" src="./hero-31-12.jpg?v=2" alt="Новогодний вечер 31.12.2026" onerror="this.style.display='none'" />
       <div class="hero-full-vignette"></div>
       <div class="hero-full-inner">
         <div class="hero-anim-1">
@@ -643,7 +632,7 @@
             Коктейли от спешалти бармена Ксении, тёплые тосты и ночь до курантов.
           </p>
           <div class="hero-anim-3">
-            <a class="btn-poster" href="#letter">Открыть приглашение</a>
+            <button type="button" class="btn-poster" id="openInviteScrollBtn">Открыть приглашение</button>
           </div>
         </div>
       </div>
@@ -752,18 +741,21 @@
     </div>
   </main>
 
-  <!-- Модалка чека -->
-  <div class="modal" id="ordersModal">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong style="font-family:'Playfair Display',serif;color:var(--gold-bright);">Ваш заказ на вечер</strong>
-        <button type="button" class="btn" id="closeOrdersBtn">✕</button>
-      </div>
-      <div id="ordersList"></div>
-      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
-        <button type="button" class="btn" id="clearOrdersBtn">Очистить</button>
-        <button type="button" class="btn btn-gold" style="padding:8px 14px;" id="doneOrdersBtn">Готово</button>
-      </div>
+  <!-- Плавающий виджет чека справа внизу -->
+  <button type="button" class="chat-fab" id="openOrdersBtn" aria-label="Открыть чек">
+    🧾
+    <span class="chat-fab-badge" id="ordersCount">0</span>
+  </button>
+
+  <div class="chat-drawer" id="ordersDrawer" role="dialog" aria-label="Ваш чек">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-family:'Playfair Display',serif;color:var(--gold-bright);font-size:15px;">Ваш чек на вечер</strong>
+      <button type="button" class="btn" style="padding:4px 9px;" id="closeOrdersBtn">✕</button>
+    </div>
+    <div class="chat-drawer-list" id="ordersList"></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;">
+      <button type="button" class="btn" style="padding:6px 12px;" id="clearOrdersBtn">Очистить</button>
+      <button type="button" class="btn btn-gold" style="padding:7px 14px;" id="doneOrdersBtn">Готово</button>
     </div>
   </div>
 
@@ -771,6 +763,15 @@
 
   <script>
     (function () {
+      // Не даём странице перескакивать на #letter при открытии
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+
       const STORAGE_KEY = 'ny_2026_invite_orders_v1';
       const NY_TARGET = new Date('2026-12-31T23:59:59');
       const COUPLE_START = new Date('2025-12-28T00:00:00');
@@ -871,7 +872,7 @@
         list.innerHTML = orders.map(o => `
           <div class="order-row">
             <span>${o.name}</span>
-            <button type="button" class="btn" style="padding:4px 9px;" data-del="${o.id}">✕</button>
+            <button type="button" class="btn" style="padding:3px 8px;" data-del="${o.id}">✕</button>
           </div>
         `).join('');
       }
@@ -907,6 +908,10 @@
         document.getElementById('sinceStartLabel').textContent = `Вместе ${daysTogether} дн.`;
       }
 
+      document.getElementById('openInviteScrollBtn').addEventListener('click', () => {
+        document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+      });
+
       const env = document.getElementById('envelopeBox');
       function toggleEnvelope() {
         const isOpen = env.classList.toggle('open');
@@ -931,11 +936,12 @@
         addOrder('Welcome-бокал от Ксении');
       });
 
-      const modal = document.getElementById('ordersModal');
-      document.getElementById('openOrdersBtn').addEventListener('click', () => modal.classList.add('open'));
-      document.getElementById('closeOrdersBtn').addEventListener('click', () => modal.classList.remove('open'));
-      document.getElementById('doneOrdersBtn').addEventListener('click', () => modal.classList.remove('open'));
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      const drawer = document.getElementById('ordersDrawer');
+      document.getElementById('openOrdersBtn').addEventListener('click', () => {
+        drawer.classList.toggle('open');
+      });
+      document.getElementById('closeOrdersBtn').addEventListener('click', () => drawer.classList.remove('open'));
+      document.getElementById('doneOrdersBtn').addEventListener('click', () => drawer.classList.remove('open'));
 
       document.getElementById('ordersList').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-del]');
