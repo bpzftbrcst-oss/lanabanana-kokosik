@@ -10,7 +10,6 @@
   <style>
     :root {
       --bg-noir: #12090b;
-      --bg-burgundy: #260a10;
       --bg-card: #1b0b0f;
       --gold: #d8b57c;
       --gold-bright: #f0d7a7;
@@ -45,12 +44,11 @@
       padding: 14px 14px 48px;
     }
 
-    /* Верхняя панель */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(18, 9, 11, 0.9);
+      background: rgba(18, 9, 11, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-gold);
     }
@@ -85,6 +83,7 @@
       border-radius: 999px;
       padding: 8px 14px;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -110,18 +109,18 @@
       font-size: 11px;
     }
 
-    /* Обложка 31.12.2026 */
+    /* Обложка 31.12.2026 с коллажем Кевина */
     .hero-card {
       position: relative;
       border-radius: 26px;
       overflow: hidden;
       border: 1.5px solid var(--border-gold);
       background: #1a090d;
-      min-height: 520px;
+      min-height: 540px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 26px 20px;
+      padding: 24px 18px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
@@ -136,64 +135,76 @@
       z-index: 2;
     }
 
-    .media-bg {
+    .hero-card .media-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.42;
+      object-position: center bottom;
+      opacity: 0.92;
       z-index: 0;
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(16, 6, 9, 0.35) 0%, rgba(16, 6, 9, 0.72) 55%, rgba(12, 4, 6, 0.95) 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(24, 6, 10, 0.55) 0%,
+        rgba(24, 6, 10, 0.18) 48%,
+        rgba(18, 5, 8, 0.72) 100%
+      );
       z-index: 1;
     }
 
     .hero-content {
       position: relative;
       z-index: 3;
+      background: rgba(24, 6, 10, 0.62);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(240, 215, 167, 0.38);
+      border-radius: 18px;
+      padding: 18px 15px;
+      margin-bottom: 92px;
     }
 
     .kicker {
       font-size: 11px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 700;
     }
 
     .date-big {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 46px;
+      font-size: 44px;
       line-height: 1;
       color: var(--gold-bright);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 34px;
-      line-height: 1.06;
-      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.08;
+      margin: 0 0 8px;
       color: var(--cream);
     }
 
     .hero-sub {
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.5;
-      color: var(--muted);
-      margin: 0 0 18px;
+      color: var(--cream);
+      margin: 0 0 16px;
     }
 
     /* Таймер */
     .countdown-box {
       margin-top: 14px;
-      background: rgba(27, 11, 15, 0.9);
+      background: rgba(27, 11, 15, 0.92);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
       padding: 14px;
@@ -232,7 +243,7 @@
 
     /* Секции */
     section.sec {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
@@ -277,7 +288,6 @@
       padding: 20px 16px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.25s ease;
     }
 
     .envelope-flap {
@@ -296,8 +306,8 @@
     .seal-btn {
       position: relative;
       z-index: 4;
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       margin: 26px auto 12px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #c92b35, #691218);
@@ -307,7 +317,7 @@
       place-items: center;
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
@@ -335,7 +345,7 @@
     }
 
     .envelope.open .letter-sheet {
-      max-height: 520px;
+      max-height: 560px;
       opacity: 1;
       padding: 18px 16px;
     }
@@ -397,7 +407,7 @@
       line-height: 1.4;
     }
 
-    /* Специальный гость Ксения */
+    /* Специальный гость */
     .guest-box {
       background: linear-gradient(160deg, rgba(143, 29, 36, 0.25) 0%, rgba(27, 11, 15, 0.9) 100%);
       border: 1px solid var(--gold);
@@ -420,7 +430,7 @@
       margin: 0;
     }
 
-    /* Компактная барная карта (умещается на экране телефона) */
+    /* Компактная барная карта */
     .bar-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -459,7 +469,6 @@
       font-size: 11px;
     }
 
-    /* Доп. детали: дресс-код и тост */
     .extras-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -486,7 +495,7 @@
       margin-bottom: 4px;
     }
 
-    /* Модалка чеков */
+    /* Модалка чека */
     .modal {
       position: fixed;
       inset: 0;
@@ -563,7 +572,7 @@
   <main class="wrap">
     <!-- Обложка -->
     <section class="hero-card">
-      <img class="media-bg" src="./hero-31-12.jpg" alt="" onerror="this.style.display='none'" />
+      <img class="media-bg" src="./hero-31-12.jpg" alt="Новогодний вечер 31.12.2026" onerror="this.style.display='none'" />
       <div class="hero-scrim"></div>
       <div class="hero-content">
         <div class="kicker">Частное новогоднее приглашение</div>
@@ -576,7 +585,7 @@
       </div>
     </section>
 
-    <!-- Таймер до Нового года -->
+    <!-- Таймер -->
     <section class="countdown-box">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <span class="kicker" style="margin:0;">До боя курантов 31.12.2026</span>
@@ -626,35 +635,9 @@
         <h2 class="sec-title">Программа вечера</h2>
       </div>
       <img class="sec-photo" src="./program-jazz.jpg" alt="" onerror="this.style.display='none'" />
-      <div class="timeline" id="programList">
-        <div class="prog-item">
-          <div class="prog-time">20:30</div>
-          <div>
-            <div class="prog-title">Сбор гостей</div>
-            <div class="prog-desc">Welcome-игристое, фото у ёлки и первые тёплые объятия.</div>
-          </div>
-        </div>
-        <div class="prog-item">
-          <div class="prog-time">21:30</div>
-          <div>
-            <div class="prog-title">Горячее</div>
-            <div class="prog-desc">Праздничная подача, закуски к столу и неспешные разговоры.</div>
-          </div>
-        </div>
-        <div class="prog-item">
-          <div class="prog-time">22:30</div>
-          <div>
-            <div class="prog-title">Коктейльный сет</div>
-            <div class="prog-desc">Авторская подача от Ксении под винил и живой джаз.</div>
-          </div>
-        </div>
-        <div class="prog-item">
-          <div class="prog-time">00:00</div>
-          <div>
-            <div class="prog-title">Новый год</div>
-            <div class="prog-desc">Куранты, бенгальские огни, общий тост и секретный коктейль ночи.</div>
-          </div>
-        </div>
+      <div class="timeline" id="programList"></div>
+      <div style="text-align:center;margin-top:12px;">
+        <button type="button" class="btn" id="switchScheduleBtn">Сдвинуть старт на 19:30</button>
       </div>
     </section>
 
@@ -724,6 +707,21 @@
       const NY_TARGET = new Date('2026-12-31T23:59:59');
       const COUPLE_START = new Date('2025-12-28T00:00:00');
 
+      const SCHEDULES = {
+        late: [
+          { time: '20:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
+          { time: '21:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
+          { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и живой джаз.' },
+          { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
+        ],
+        early: [
+          { time: '19:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
+          { time: '20:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
+          { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и живой джаз.' },
+          { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
+        ]
+      };
+
       const DRINKS = [
         { id: 'ruby-jazz', name: 'Ruby Jazz', notes: 'Джин, клюква, лайм, розмарин' },
         { id: 'velvet-brut', name: 'Velvet Brut', notes: 'Игристое, груша, ваниль' },
@@ -731,6 +729,7 @@
         { id: 'midnight-00', name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' }
       ];
 
+      let scheduleMode = 'late';
       let orders = [];
       try {
         orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -756,6 +755,23 @@
         orders.unshift({ id: Date.now() + Math.random(), name });
         saveOrders();
         toast(`Добавлено: ${name}`);
+      }
+
+      function renderSchedule() {
+        const list = document.getElementById('programList');
+        const items = SCHEDULES[scheduleMode];
+        list.innerHTML = items.map(item => `
+          <div class="prog-item">
+            <div class="prog-time">${item.time}</div>
+            <div>
+              <div class="prog-title">${item.title}</div>
+              <div class="prog-desc">${item.desc}</div>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('switchScheduleBtn').textContent =
+          scheduleMode === 'late' ? 'Сдвинуть старт на 19:30' : 'Вернуть старт на 20:30';
       }
 
       function renderOrders() {
@@ -812,6 +828,12 @@
       env.addEventListener('click', toggleEnvelope);
       document.getElementById('toggleEnvelopeBtn').addEventListener('click', toggleEnvelope);
 
+      document.getElementById('switchScheduleBtn').addEventListener('click', () => {
+        scheduleMode = scheduleMode === 'late' ? 'early' : 'late';
+        renderSchedule();
+        toast(scheduleMode === 'early' ? 'Тайминг сдвинут на 19:30' : 'Тайминг возвращён на 20:30');
+      });
+
       document.getElementById('barGrid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-drink]');
         if (btn) addOrder(btn.getAttribute('data-drink'));
@@ -841,6 +863,7 @@
         toast('Чек очищен');
       });
 
+      renderSchedule();
       renderBar();
       renderOrders();
       updateTimers();
