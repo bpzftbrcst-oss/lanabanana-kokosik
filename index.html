@@ -78,14 +78,14 @@
     .wrap {
       max-width: 540px;
       margin: 0 auto;
-      padding: 0 0 104px;
+      padding: 0 0 108px;
     }
 
     .content-pad {
       padding: 0 14px;
       position: relative;
       z-index: 3;
-      margin-top: -12px;
+      margin-top: 10px;
     }
 
     .btn {
@@ -120,8 +120,8 @@
     .hero-full {
       position: relative;
       width: 100%;
-      min-height: 86svh;
-      max-height: 820px;
+      min-height: 92svh;
+      max-height: 880px;
       overflow: hidden;
       background:
         radial-gradient(circle at 50% 60%, rgba(143, 29, 36, 0.36) 0%, transparent 65%),
@@ -140,15 +140,17 @@
       color: transparent;
     }
 
+    /* Длинный плавный градиент в цвет фона страницы */
     .hero-full-vignette {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(22, 7, 11, 0.48) 0%,
-        rgba(22, 7, 11, 0.08) 38%,
-        rgba(22, 7, 11, 0.12) 70%,
-        rgba(22, 7, 11, 0.72) 88%,
+        rgba(22, 7, 11, 0.56) 0%,
+        rgba(22, 7, 11, 0.06) 34%,
+        rgba(22, 7, 11, 0.04) 64%,
+        rgba(22, 7, 11, 0.32) 78%,
+        rgba(22, 7, 11, 0.76) 90%,
         #16070b 100%
       );
       pointer-events: none;
@@ -159,10 +161,11 @@
       position: relative;
       z-index: 2;
       min-height: inherit;
-      padding: 36px 20px 180px;
+      padding: 36px 20px 235px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 64px;
       text-align: center;
     }
 
@@ -188,19 +191,19 @@
 
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 38px;
-      line-height: 1.03;
-      margin: 6px 0 8px;
+      font-size: 34px;
+      line-height: 1.06;
+      margin: 4px 0 6px;
       color: var(--cream);
       text-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
     }
 
     .hero-sub {
-      font-size: 13px;
-      line-height: 1.48;
+      font-size: 12.5px;
+      line-height: 1.45;
       color: var(--cream);
-      margin: 0 auto 14px;
-      max-width: 390px;
+      margin: 0 auto 12px;
+      max-width: 340px;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
     }
 
@@ -208,22 +211,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      max-width: 380px;
-      padding: 13px 20px;
-      border-radius: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
       background: linear-gradient(135deg, #edd3a3 0%, #c89d5b 100%);
       color: #19090c;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
       text-decoration: none;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       border: none;
       cursor: pointer;
     }
 
     .countdown-box {
-      background: linear-gradient(180deg, rgba(27, 11, 15, 0.9) 0%, rgba(27, 11, 15, 0.99) 100%);
+      background: linear-gradient(180deg, rgba(22, 7, 11, 0.45) 0%, rgba(27, 11, 15, 0.98) 38%);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
       padding: 16px 14px;
@@ -400,6 +402,16 @@
     .guest-name { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--gold-bright); margin: 4px 0 6px; }
     .guest-text { font-size: 13px; line-height: 1.55; color: var(--cream); margin: 0; }
 
+    .menu-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 2px 0 9px;
+      text-align: center;
+    }
+
     .bar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 
     .bar-item {
@@ -417,25 +429,39 @@
     .bar-notes { font-size: 11px; color: var(--muted); line-height: 1.3; }
     .bar-add { width: 100%; justify-content: center; padding: 6px 8px; font-size: 11px; }
 
-    .extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
-
-    .extra-tile {
-      background: rgba(216, 181, 124, 0.07);
-      border: 1px solid rgba(216, 181, 124, 0.25);
-      border-radius: 13px;
-      padding: 11px;
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--muted);
+    .bonus-box {
+      margin-top: 14px;
+      background: linear-gradient(155deg, rgba(216, 181, 124, 0.14) 0%, rgba(143, 29, 36, 0.22) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
     }
 
-    .extra-tile strong {
-      display: block;
+    .bonus-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bonus-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
       color: var(--gold-bright);
-      font-size: 11px;
+      margin: 0;
+    }
+
+    .bonus-tag {
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 4px;
+      letter-spacing: 0.12em;
+      color: #19090c;
+      background: var(--gold-bright);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .chat-fab {
@@ -583,8 +609,7 @@
             <div class="letter-sheet">
               <p>Дорогие гости и наши самые близкие люди,</p>
               <p>
-                Мы закрываем этот год без суеты — в тёплом свете гирлянд, под мягкую музыку и звон бокалов.
-                Никаких скучных тостов по бумажке: только разговоры до утра, любимые люди рядом и бар, где знают толк в деталях.
+                Мы закрываем этот год без суеты — в тёплом свете гирлянд, под мягкую музыку и звон бокалов. Никаких скучных тостов по бумажке: только разговоры до утра, любимые люди рядом и бар, где знают толк в деталях.
               </p>
               <p>
                 За пультом вкусов в эту ночь — <strong>Ксения</strong>, так что смело доверяйте ей выбор первого и третьего бокала.
@@ -616,7 +641,7 @@
           <div class="kicker">Специальный гость вечера</div>
           <div class="guest-name shimmer-gold">Бармен Ксения</div>
           <p class="guest-text">
-            Тёплый вечер с винилом и зимними акцентами: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.
+            Тёплый вечер под музыку и зимние акценты: цитрусовая цедра, дымный лёд, игристый брют и баланс, который хочется повторить.
           </p>
         </div>
       </section>
@@ -626,17 +651,16 @@
           <div class="kicker">Меню от Ксении</div>
           <h2 class="sec-title shimmer-gold">Барная карта</h2>
         </div>
-        <div class="bar-grid" id="barGrid"></div>
 
-        <div class="extras-grid">
-          <div class="extra-tile reveal-text">
-            <strong>Дресс-код</strong>
-            Глубокий бордо, чёрный, бархат или одна золотая деталь.
+        <div class="menu-label">Основное меню</div>
+        <div class="bar-grid" id="mainBarGrid"></div>
+
+        <div class="bonus-box reveal-text">
+          <div class="bonus-head">
+            <h3 class="bonus-title">Бонус с игристым</h3>
+            <span class="bonus-tag">Комплимент</span>
           </div>
-          <div class="extra-tile reveal-text">
-            <strong>После 00:00</strong>
-            Секретный шот «Midnight Kiss» по кодовому слову у бара.
-          </div>
+          <div class="bar-grid" id="bonusBarGrid"></div>
         </div>
       </section>
 
@@ -689,22 +713,29 @@
         late: [
           { time: '20:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
           { time: '21:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
-          { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и тёплый свет.' },
+          { time: '22:30', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' },
           { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
         ],
         early: [
           { time: '19:30', title: 'Сбор гостей', desc: 'Welcome-игристое, фото у ёлки и первые тёплые объятия.' },
           { time: '20:30', title: 'Горячее', desc: 'Праздничная подача, закуски к столу и неспешные разговоры.' },
-          { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под винил и тёплый свет.' },
+          { time: '22:00', title: 'Коктейльный сет', desc: 'Авторская подача от Ксении под музыку и тёплый свет.' },
           { time: '00:00', title: 'Новый год', desc: 'Куранты, бенгальские огни, общий тост и секретный коктейль ночи.' }
         ]
       };
 
-      const DRINKS = [
+      const MAIN_DRINKS = [
         { id: 'ruby-velvet', name: 'Ruby Velvet', notes: 'Джин, клюква, лайм, розмарин' },
-        { id: 'velvet-brut', name: 'Velvet Brut', notes: 'Игристое, груша, ваниль' },
+        { id: 'espresso-noir', name: 'Espresso Noir', notes: 'Эспрессо, ликёр, ваниль, лёд' },
         { id: 'gold-spice', name: 'Gold Spice', notes: 'Манго, апельсин, кардамон' },
-        { id: 'midnight-00', name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' }
+        { id: 'midnight-00', name: 'Midnight 00:00', notes: 'Вишня, какао-биттер, лёд' },
+        { id: 'crimson-sour', name: 'Crimson Sour', notes: 'Гранат, цитрус, пена белка' },
+        { id: 'amber-smoke', name: 'Amber Smoke', notes: 'Пряный ром, карамель, цедра' }
+      ];
+
+      const BONUS_SPARKLING = [
+        { id: 'velvet-brut', name: 'Velvet Brut', notes: 'Охлаждённый брют, груша, ваниль' },
+        { id: 'golden-fizz', name: 'Golden Fizz', notes: 'Игристое, мандарин, золото' }
       ];
 
       let scheduleMode = 'late';
@@ -783,8 +814,10 @@
       }
 
       function renderBar() {
-        const grid = document.getElementById('barGrid');
-        grid.innerHTML = DRINKS.map(d => `
+        const mainGrid = document.getElementById('mainBarGrid');
+        const bonusGrid = document.getElementById('bonusBarGrid');
+
+        mainGrid.innerHTML = MAIN_DRINKS.map(d => `
           <div class="bar-item reveal-text">
             <div>
               <div class="bar-name">${d.name}</div>
@@ -793,6 +826,17 @@
             <button type="button" class="btn bar-add" data-drink="${d.name}">+ В чек</button>
           </div>
         `).join('');
+
+        bonusGrid.innerHTML = BONUS_SPARKLING.map(d => `
+          <div class="bar-item reveal-text">
+            <div>
+              <div class="bar-name">${d.name}</div>
+              <div class="bar-notes">${d.notes}</div>
+            </div>
+            <button type="button" class="btn bar-add" data-drink="${d.name}">+ В чек</button>
+          </div>
+        `).join('');
+
         observeReveals();
       }
 
@@ -825,7 +869,7 @@
         toast(scheduleMode === 'early' ? 'Тайминг сдвинут на 19:30' : 'Тайминг возвращён на 20:30');
       });
 
-      document.getElementById('barGrid').addEventListener('click', (e) => {
+      document.getElementById('bar').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-drink]');
         if (btn) addOrder(btn.getAttribute('data-drink'));
       });
